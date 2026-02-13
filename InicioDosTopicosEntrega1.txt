@@ -1,0 +1,68 @@
+O que será feito?
+
+Login (Gestão de acessos)
+CRUD Produtos
+CRUD Clientes
+CRUD Propostas
+
+lá na frente: ERP fiscal, estoque, faturamento,
+compras e vendas
+
+
+Feito em Java + Hibernate + Postgree
+
+
+Onde será implenentado?
+
+Empresa de manutenção de módulos eletrônicos
+e venda de produtos para automação industrial.
+
+Usa windows 11
+Sem limitação de espaço em disco
+Verificar quantidade de RAM usado na execução
+
+Servidor de banco de dados local (se der merda é
+problema dele)
+
+Efetivamente 3 usuários usam atualmente (Jean e seus 
+sócios)
+
+quem é concorrente ?????
+
+
+
+
+
+
+Bruno - vai de encontro com aspirações de
+desenvolvimento desktop
+
+Miguel - Sim
+
+Gustavo - Sim
+
+Jean - Sim
+
+
+Responsas:
+
+Jean - analista de negócio, gestor, documentador
+e testador
+
+Bruno - Desenvolvedor
+
+Gustavo - Desenvolvedor
+
+Miguel - Desenvolvedor e analista
+
+
+
+
+Líder - Miguel
+
+Membros tem conhecimento e interesse no sucesso.
+
+
+
+
+
