@@ -1,4 +1,4 @@
-# Equipe do Projeto - Loguinho TISAAGRO
+# Equipe do Projeto - Sales Manager for TISAAGRO
 
 ## 1. Identificação dos Membros
 * **Líder:** Jean.
