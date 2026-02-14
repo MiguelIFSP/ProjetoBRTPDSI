@@ -1,4 +1,4 @@
-# Equipe do Projeto - Sales Manager for TISAAGRO
+# Equipe do Projeto - ERP Comercial
 
 ## 1. Identificação dos Membros
 * **Líder:** Jean.
