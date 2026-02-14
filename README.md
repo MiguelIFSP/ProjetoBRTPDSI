@@ -3,3 +3,5 @@ Repositório criado para a documentação e organização do projeto, que será 
 
 Cliente: TISA AGROINDUSTRIAL
 Site: https://www.tisaagro.com.br/
+
+Obs.: Entregas serão feitas no Branch Main e demais branches serão para arquivos de apoio, anotações, desenvolvimento das entregas.
