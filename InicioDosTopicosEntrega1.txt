@@ -1,11 +1,12 @@
 O que será feito?
 
 Login (Gestão de acessos)
-CRUD Produtos
+CRUD Sementes/Mudas
 CRUD Clientes
-CRUD Propostas
+CRUD Cutivo
+CRUD Relatórios
 
-lá na frente: ERP fiscal, estoque, faturamento,
+lá na frente: Vendas, estoque, faturamento,
 compras e vendas
 
 
@@ -14,8 +15,7 @@ Feito em Java + Hibernate + Postgree
 
 Onde será implenentado?
 
-Empresa de manutenção de módulos eletrônicos
-e venda de produtos para automação industrial.
+Orquidário Ricardo Vilches Aprile
 
 Usa windows 11
 Sem limitação de espaço em disco
@@ -24,8 +24,7 @@ Verificar quantidade de RAM usado na execução
 Servidor de banco de dados local (se der merda é
 problema dele)
 
-Efetivamente 3 usuários usam atualmente (Jean e seus 
-sócios)
+Efetivamente 2 usuários usam atualmente (Ricardo e Sueli)
 
 quem é concorrente ?????
 
