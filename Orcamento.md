@@ -1,11 +1,11 @@
 # Pré-proposta de Desenvolvimento (Orçamento)
 
 ## 1. Dados do Cliente
-* **Nome da Empresa:** TISA Agroindustrial e Soluções Tecnológicas LTDA.
-* **Ramo de Atividade:** Empresa de manutenção de módulos eletrônicos e venda de produtos para automação industrial.
-* **Perfil:** Pequena empresa composta por 1 a 5 colaboradores.
-* **Usuários do Sistema:** Atualmente 3 usuários ativos.
-* **Necessidades:** Cadastro de clientes para controle de propostas e armazenamento de dados em banco local.
+* **Nome da Empresa:** ORQUIDÁRIO RICARDO VILCHES APRILE.
+* **Ramo de Atividade:** Orquidário Profissional
+* **Perfil:** Pequena empresa composta por 2 colaboradores.
+* **Usuários do Sistema:** Atualmente 2 usuários ativos.
+* **Necessidades:** Cadastro de mudas/sementes para controle de envio do laboratório e dar informações para os clientes e armazenamento de dados em banco local.
 
 ---
 
@@ -21,13 +21,13 @@
 ---
 
 ## 3. Esboços de Telas e Funcionalidades
-O sistema será estruturado para atuar como um ERP. As funcionalidades principais acordadas são:
+O sistema será estruturado para atuar como um Sistema de Gestão de Estoque Simples. As funcionalidades principais acordadas são:
 
 * **Gestão de Acessos:** Tela de Login para controle de usuários.
-* **CRUD de Clientes:** Cadastro, consulta, atualização e exclusão de dados como Nome, Contato, CPF/CNPJ.
-* **CRUD de Produtos:** Gestão de produtos e serviços vendidos.
-* **CRUD de Propostas:** Controle e acompanhamento de propostas comerciais.
-* **Status de Proposta:** Monitoramento de estágios como "Contrato em andamento", "Contrato fechado" ou "Abandonado".
+* **CRUD de Mudas/Sementes:** Cadastro com foto das Matrizes, Codigo, Data do encherto, Data de envio para o laboratório, data de retorno do Laboratorio, Nome da Nova Planta um campo de observação.
+* **CRUD de Clientes:** Cadastro, consulta, atualização e exclusão de dados comoNome, Contato, CPF/CNPJ.
+* **CRUD de Cultivo:** Acompanhar a evolução da nova Muda, se esta no laboratório a quanto tempo, se ja retornou.
+* **Relatorio:** Monitoramento, impressão com fotos e geração de pdfs para envio via whatsapp".
 
 ---
 
@@ -39,4 +39,4 @@ O sistema será estruturado para atuar como um ERP. As funcionalidades principai
 ---
 
 ## 5. Concorrência
-* **Análise:** A equipe deverá identificar softwares de ERP voltados para o setor agroindustrial e de automação que operem de forma local para preencher este tópico.
+* **Análise:** A equipe deverá identificar softwares voltados para orquidário que operem de forma local para preencher este tópico.
