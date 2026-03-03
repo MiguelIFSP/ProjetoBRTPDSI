@@ -34,6 +34,8 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBackground = new javax.swing.JPanel();
         pnlLogo = new javax.swing.JPanel();
         lblLogo = new javax.swing.JLabel();
+        pnlSeparador = new javax.swing.JPanel();
+        pnlLinhaDecorativa1 = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(10, 10, 10));
@@ -41,23 +43,66 @@ public class PaginaInicial extends javax.swing.JFrame {
         setSize(new java.awt.Dimension(1280, 720));
 
         pnlBackground.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBackground.setMinimumSize(new java.awt.Dimension(1280, 720));
         pnlBackground.setName("pnlBackground"); // NOI18N
         pnlBackground.setLayout(new java.awt.BorderLayout());
 
         pnlLogo.setBackground(new java.awt.Color(10, 10, 10));
+        pnlLogo.setMinimumSize(new java.awt.Dimension(256, 163));
         pnlLogo.setName("pnlLogo"); // NOI18N
         pnlLogo.setLayout(new java.awt.GridBagLayout());
 
         lblLogo.setBackground(new java.awt.Color(10, 10, 10));
-        lblLogo.setIcon(new javax.swing.ImageIcon("Y:\\GitHub\\ProjetoBRTPDSI\\Program\\orquidario\\img\\logo256.jpg")); // NOI18N
+        lblLogo.setIcon(new javax.swing.ImageIcon("E:\\GitHub\\ProjetoBRTPDSI\\Program\\orquidario\\img\\logo256.jpg")); // NOI18N
         lblLogo.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         lblLogo.setMaximumSize(new java.awt.Dimension(256, 256));
         lblLogo.setMinimumSize(new java.awt.Dimension(256, 256));
         lblLogo.setName("lblLogo"); // NOI18N
         gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
         pnlLogo.add(lblLogo, gridBagConstraints);
+
+        pnlSeparador.setBackground(new java.awt.Color(217, 175, 55));
+        pnlSeparador.setMinimumSize(new java.awt.Dimension(1280, 2));
+        pnlSeparador.setPreferredSize(new java.awt.Dimension(1280, 2));
+
+        javax.swing.GroupLayout pnlSeparadorLayout = new javax.swing.GroupLayout(pnlSeparador);
+        pnlSeparador.setLayout(pnlSeparadorLayout);
+        pnlSeparadorLayout.setHorizontalGroup(
+            pnlSeparadorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 1280, Short.MAX_VALUE)
+        );
+        pnlSeparadorLayout.setVerticalGroup(
+            pnlSeparadorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 2, Short.MAX_VALUE)
+        );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        pnlLogo.add(pnlSeparador, gridBagConstraints);
+
+        pnlLinhaDecorativa1.setBackground(new java.awt.Color(217, 175, 55));
+        pnlLinhaDecorativa1.setMinimumSize(new java.awt.Dimension(80, 10));
+
+        javax.swing.GroupLayout pnlLinhaDecorativa1Layout = new javax.swing.GroupLayout(pnlLinhaDecorativa1);
+        pnlLinhaDecorativa1.setLayout(pnlLinhaDecorativa1Layout);
+        pnlLinhaDecorativa1Layout.setHorizontalGroup(
+            pnlLinhaDecorativa1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 80, Short.MAX_VALUE)
+        );
+        pnlLinhaDecorativa1Layout.setVerticalGroup(
+            pnlLinhaDecorativa1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 10, Short.MAX_VALUE)
+        );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        pnlLogo.add(pnlLinhaDecorativa1, gridBagConstraints);
 
         pnlBackground.add(pnlLogo, java.awt.BorderLayout.CENTER);
 
@@ -75,7 +120,7 @@ public class PaginaInicial extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(41, 41, 41)
                 .addComponent(pnlBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(506, Short.MAX_VALUE))
         );
 
         pack();
@@ -109,6 +154,8 @@ public class PaginaInicial extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel lblLogo;
     private javax.swing.JPanel pnlBackground;
+    private javax.swing.JPanel pnlLinhaDecorativa1;
     private javax.swing.JPanel pnlLogo;
+    private javax.swing.JPanel pnlSeparador;
     // End of variables declaration//GEN-END:variables
 }
