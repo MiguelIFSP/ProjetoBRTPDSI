@@ -4,6 +4,8 @@
  */
 package View;
 import java.awt.Color;
+import java.awt.Font;
+import java.io.InputStream;
 
 /**
  *
@@ -12,12 +14,37 @@ import java.awt.Color;
 public class PaginaInicial extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PaginaInicial.class.getName());
-
+    
+    private void aplicarFonteCustomizada() {
+        try {
+            // 1. Aponta para o caminho onde a fonte está no seu projeto
+            // O caminho deve começar com "/" seguido da estrutura de pacotes
+            InputStream playFair = getClass().getResourceAsStream("/fonts/PlayFairDisplay-VariableFont_wght.ttf");
+            InputStream montSerrat = getClass().getResourceAsStream("/fonts/Montserrat-VariableFont_wght.ttf");
+            
+            // 2. Cria a fonte a partir do arquivo
+            Font fontePFBase = Font.createFont(Font.TRUETYPE_FONT, playFair);
+            Font fonteMSBase = Font.createFont(Font.TRUETYPE_FONT, montSerrat);
+            
+            // 3. Deriva a fonte para o tamanho e estilo desejados (ex: 36f é o tamanho em float)
+            Font fonteTitulo = fontePFBase.deriveFont(Font.BOLD, 48f);
+            Font fonteSubtitulo = fonteMSBase.deriveFont(Font.PLAIN, 17.25f);
+            
+            // 4. Aplica aos seus JLabels (substitua pelos nomes reais das suas variáveis)
+            lblSistemaGestao.setFont(fonteTitulo);
+            lblControleSementesClientes.setFont(fonteSubtitulo);
+            
+        } catch (Exception e) {
+            System.err.println("Erro ao carregar a fonte: " + e.getMessage());
+            // Se der erro, o Java continuará usando a fonte padrão do sistema
+        }
+    }
     /**
      * Creates new form NewJFrame
      */
     public PaginaInicial() {
         initComponents();
+        aplicarFonteCustomizada();
         getContentPane().setBackground(Color.decode("#0a0a0a"));
     }
 
@@ -35,11 +62,20 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlLogo = new javax.swing.JPanel();
         lblLogo = new javax.swing.JLabel();
         pnlSeparador = new javax.swing.JPanel();
+        lblSistemaGestao = new javax.swing.JLabel();
+        lblControleSementesClientes = new javax.swing.JLabel();
         pnlLinhaDecorativa1 = new javax.swing.JPanel();
+        pnlBotoesTelas = new javax.swing.JPanel();
+        pnlBtnSementes = new javax.swing.JPanel();
+        lblImagem = new javax.swing.JLabel();
+        lblTitulo = new javax.swing.JLabel();
+        lblSubtitulo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(10, 10, 10));
         setMinimumSize(new java.awt.Dimension(1280, 720));
+        setName("frmPaginaInicial"); // NOI18N
+        setPreferredSize(new java.awt.Dimension(1280, 720));
         setSize(new java.awt.Dimension(1280, 720));
 
         pnlBackground.setBackground(new java.awt.Color(10, 10, 10));
@@ -65,6 +101,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         gridBagConstraints.gridy = 0;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 10, 0);
         pnlLogo.add(lblLogo, gridBagConstraints);
 
         pnlSeparador.setBackground(new java.awt.Color(217, 175, 55));
@@ -87,6 +124,24 @@ public class PaginaInicial extends javax.swing.JFrame {
         gridBagConstraints.gridy = 1;
         pnlLogo.add(pnlSeparador, gridBagConstraints);
 
+        lblSistemaGestao.setBackground(new java.awt.Color(10, 10, 10));
+        lblSistemaGestao.setForeground(new java.awt.Color(212, 175, 55));
+        lblSistemaGestao.setText("Sistema de Gestão");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.insets = new java.awt.Insets(20, 0, 8, 0);
+        pnlLogo.add(lblSistemaGestao, gridBagConstraints);
+
+        lblControleSementesClientes.setBackground(new java.awt.Color(10, 10, 10));
+        lblControleSementesClientes.setForeground(new java.awt.Color(212, 175, 55));
+        lblControleSementesClientes.setText("Controle de Sementes e Clientes");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.insets = new java.awt.Insets(20, 0, 8, 0);
+        pnlLogo.add(lblControleSementesClientes, gridBagConstraints);
+
         pnlLinhaDecorativa1.setBackground(new java.awt.Color(217, 175, 55));
         pnlLinhaDecorativa1.setMinimumSize(new java.awt.Dimension(80, 10));
 
@@ -103,8 +158,49 @@ public class PaginaInicial extends javax.swing.JFrame {
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 1;
+        gridBagConstraints.gridy = 5;
         pnlLogo.add(pnlLinhaDecorativa1, gridBagConstraints);
+
+        pnlBotoesTelas.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBotoesTelas.setLayout(new java.awt.GridBagLayout());
+
+        pnlBtnSementes.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBtnSementes.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        pnlBtnSementes.setMaximumSize(new java.awt.Dimension(300, 300));
+        pnlBtnSementes.setMinimumSize(new java.awt.Dimension(250, 250));
+        pnlBtnSementes.setPreferredSize(new java.awt.Dimension(250, 250));
+        pnlBtnSementes.setLayout(new java.awt.GridBagLayout());
+
+        lblImagem.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo128.jpg"))); // NOI18N
+        lblImagem.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lblImagem.setIconTextGap(0);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        pnlBtnSementes.add(lblImagem, gridBagConstraints);
+
+        lblTitulo.setForeground(new java.awt.Color(212, 175, 55));
+        lblTitulo.setText("Sementes");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.insets = new java.awt.Insets(12, 0, 0, 0);
+        pnlBtnSementes.add(lblTitulo, gridBagConstraints);
+
+        lblSubtitulo.setForeground(new java.awt.Color(212, 175, 55));
+        lblSubtitulo.setText("Gerenciar catálogo de sementes e espécies");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 0);
+        pnlBtnSementes.add(lblSubtitulo, gridBagConstraints);
+
+        pnlBotoesTelas.add(pnlBtnSementes, new java.awt.GridBagConstraints());
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        pnlLogo.add(pnlBotoesTelas, gridBagConstraints);
 
         pnlBackground.add(pnlLogo, java.awt.BorderLayout.WEST);
 
@@ -113,7 +209,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(441, 441, 441)
+                .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(pnlBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -122,7 +218,7 @@ public class PaginaInicial extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(41, 41, 41)
                 .addComponent(pnlBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(343, Short.MAX_VALUE))
+                .addContainerGap(133, Short.MAX_VALUE))
         );
 
         pack();
@@ -154,8 +250,15 @@ public class PaginaInicial extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel lblControleSementesClientes;
+    private javax.swing.JLabel lblImagem;
     private javax.swing.JLabel lblLogo;
+    private javax.swing.JLabel lblSistemaGestao;
+    private javax.swing.JLabel lblSubtitulo;
+    private javax.swing.JLabel lblTitulo;
     private javax.swing.JPanel pnlBackground;
+    private javax.swing.JPanel pnlBotoesTelas;
+    private javax.swing.JPanel pnlBtnSementes;
     private javax.swing.JPanel pnlLinhaDecorativa1;
     private javax.swing.JPanel pnlLogo;
     private javax.swing.JPanel pnlSeparador;
