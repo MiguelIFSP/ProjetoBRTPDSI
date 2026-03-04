@@ -43,6 +43,8 @@ public class PaginaInicial extends javax.swing.JFrame {
         setSize(new java.awt.Dimension(1280, 720));
 
         pnlBackground.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBackground.setAlignmentX(0.0F);
+        pnlBackground.setAlignmentY(0.0F);
         pnlBackground.setMinimumSize(new java.awt.Dimension(1280, 720));
         pnlBackground.setName("pnlBackground"); // NOI18N
         pnlBackground.setLayout(new java.awt.BorderLayout());
@@ -53,7 +55,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlLogo.setLayout(new java.awt.GridBagLayout());
 
         lblLogo.setBackground(new java.awt.Color(10, 10, 10));
-        lblLogo.setIcon(new javax.swing.ImageIcon("E:\\GitHub\\ProjetoBRTPDSI\\Program\\orquidario\\img\\logo256.jpg")); // NOI18N
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo256.jpg"))); // NOI18N
         lblLogo.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         lblLogo.setMaximumSize(new java.awt.Dimension(256, 256));
         lblLogo.setMinimumSize(new java.awt.Dimension(256, 256));
@@ -104,7 +106,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         gridBagConstraints.gridy = 1;
         pnlLogo.add(pnlLinhaDecorativa1, gridBagConstraints);
 
-        pnlBackground.add(pnlLogo, java.awt.BorderLayout.CENTER);
+        pnlBackground.add(pnlLogo, java.awt.BorderLayout.WEST);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -120,7 +122,7 @@ public class PaginaInicial extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(41, 41, 41)
                 .addComponent(pnlBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(506, Short.MAX_VALUE))
+                .addContainerGap(343, Short.MAX_VALUE))
         );
 
         pack();
