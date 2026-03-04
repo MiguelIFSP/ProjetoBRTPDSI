@@ -42,7 +42,7 @@ Desenvolvimento de um SISTEMA EM AMBIENTE DESKTOP, com o objetivo de controle de
 
 ## 4. OBRIGAÇÕES DA EMPRESA DESENVOLVEDORA
 
-### 4.1 Funcionalidades Obrigatórias do Sistema**
+### 4.1 Funcionalidades Obrigatórias do Sistema
 
 -   **Cadastro de Usuários:** Cadastro, edição e exclusão de usuários com controle de níveis de acesso (Administrador e Operador).
     
@@ -57,17 +57,30 @@ Desenvolvimento de um SISTEMA EM AMBIENTE DESKTOP, com o objetivo de controle de
 
 ### 4.2 Telas Principais do Sistema
 
--   **Tela de Login:** Campos para usuário e senha com validação de acesso.
-    
--   **Tela Inicial (Dashboard):** Menu de navegação para as áreas de Sementes, Clientes, Cultivo e Relatórios.
-    
--   **Tela de Cadastro de Clientes:** Formulário completo com opções para Salvar, Editar e Excluir.
-    
--   **Tela de Cultivo:** Listagem utilizando código alfanumérico para identificação.
-    
--   **Tela de Relatórios:** Consultas por período e filtros específicos.
-    
+- #### **Tela de Login:** Campos para usuário e senha com validação de acesso.
+  
+    <img width="1919" height="1014" alt="login" src="https://github.com/user-attachments/assets/10f3c599-1b04-4c07-b32d-8389011b3f9d" />&nbsp;
 
+- #### **Tela Inicial (Dashboard):** Menu de navegação para as áreas de Sementes, Clientes, Cultivo e Relatórios.
+
+<img width="1899" height="1017" alt="paginaInicial" src="https://github.com/user-attachments/assets/777dc704-f104-411e-93c7-a4147c83b1ea" />&nbsp;
+    
+- #### **Tela de Cadastro de Clientes:** Formulário completo com opções para Salvar, Editar e Excluir.
+
+<img width="1917" height="1014" alt="CRUDclientes" src="https://github.com/user-attachments/assets/80318c60-63c4-4d1e-a09d-4656161417a8" />&nbsp;
+    
+- #### **Tela de Cultivo:** Listagem utilizando código alfanumérico para identificação.  
+
+<img width="1162" height="652" alt="CRUDcultivo1" src="https://github.com/user-attachments/assets/ff32a4ba-aca6-4c3a-9f87-52d788cbd926" />
+<img width="1088" height="440" alt="CRUDcultivo2" src="https://github.com/user-attachments/assets/a936fa14-dd5e-4583-98c7-ab71029d9438" />&nbsp;
+
+<img width="1183" height="666" alt="cruzamento1" src="https://github.com/user-attachments/assets/9c2e1474-0fa0-49f2-b40b-41abe49f3745" />
+<img width="1184" height="502" alt="cruzamento2" src="https://github.com/user-attachments/assets/a527e456-1652-4195-865e-9c504ad11153" />&nbsp;
+
+- #### **Tela de Relatórios:** Consultas por período e filtros específicos.
+
+<img width="1184" height="672" alt="relatorios" src="https://github.com/user-attachments/assets/e98906d9-63b5-4573-9420-54c87b54e947" />
+    
 ## 5. OBRIGAÇÕES DO CLIENTE
 
 -   Fornecer todas as informações necessárias para o desenvolvimento do sistema.
