@@ -2,21 +2,19 @@
 
 ## 1. DADOS DA EMPRESA DESENVOLVEDORA
 
--   **Razão Social:**
+-   **Razão Social:** NovaSoft 
     
--   **CNPJ:**
-    
--   **Endereço:**
+-   **Endereço:** Avenida C-1, 250 Bairro Ide Daher
     
 -   **Cidade:** Barretos – SP
     
--   **Telefone:**
+-   **Telefone:** +55 17 99178-1290
     
--   **E-mail:**
+-   **E-mail:** novasoft.contato@gmail.com
     
--   **Responsável Técnico:**
+-   **Responsável Técnico:** Bruno Soares Machado 
     
--   **Cargo:**
+-   **Cargo:** Desenvolvedor Frontend
     
 
 ## 2. DADOS DO CLIENTE
