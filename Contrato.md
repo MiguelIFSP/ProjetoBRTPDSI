@@ -21,13 +21,13 @@
 
 -   **Razão Social:** Orquidário – Ricardo Vilches Aprile
     
--   **CNPJ:**
+-   **CPF:** 218.615.168-51
     
 -   **Endereço:** Rua Manoel Gabriel de Oliveira, 44 – Est. Jockey Club
     
 -   **Cidade:** São José do Rio Preto – SP
     
--   **Telefone:**
+-   **Telefone:** 1799726-2632
     
 -   **Responsável:** Ricardo Vilches Aprile
     
@@ -97,7 +97,7 @@ Desenvolvimento de um SISTEMA EM AMBIENTE DESKTOP, com o objetivo de controle de
 
 ## 7. PRAZO DE ENTREGA
 
--   O prazo estimado para entrega do sistema é de XX dias, contados a partir da assinatura do contrato.
+-   O prazo estimado para entrega do sistema é 13/06/2026.
     
 
 ## 8. GARANTIA E SUPORTE
@@ -111,10 +111,12 @@ Desenvolvimento de um SISTEMA EM AMBIENTE DESKTOP, com o objetivo de controle de
 
 ## 9. CIDADE E DATA
 
-São José do Rio Preto – SP, 06 de março de 2026.
+São José do Rio Preto – SP, 05 de março de 2026.
 
 ## 10. ASSINATURA
 
-----------
+Imagem abaixo contém a última página do presente contrato assinado de forma física.
 
-Responsável Técnico
+<img width="816" height="1297" alt="contratoAssinado" src="https://github.com/user-attachments/assets/a86277c6-ae09-4fb5-bad5-23d1c6aa3618" />
+
+----------
