@@ -40,13 +40,12 @@ Miguel - Sim
 
 Gustavo - Sim
 
-Jean - Sim
+
 
 
 Responsas:
 
-Jean - analista de negócio, gestor, documentador
-e testador
+
 
 Bruno - Desenvolvedor
 
@@ -57,7 +56,7 @@ Miguel - Desenvolvedor e analista
 
 
 
-Líder - Miguel
+Líder - Bruno
 
 Membros tem conhecimento e interesse no sucesso.
 
