@@ -44,7 +44,6 @@ O sistema deve permitir o cadastro de clientes informando:
 - CPF ou CNPJ  
 - Telefone  
 - E-mail  
-- Endereço  
 - Cidade  
 - Estado  
 - Data de cadastro  
@@ -142,3 +141,119 @@ O sistema deve permitir gerar relatórios contendo a quantidade atual de estoque
 
 **RF25 – Relatório de clientes**  
 O sistema deve permitir gerar relatórios com a listagem de clientes cadastrados.
+
+---
+
+# 7. Registro de Cruzamentos Genéticos
+
+**RF26 – Registro de cruzamento entre plantas**
+
+O sistema deve permitir registrar cruzamentos genéticos entre duas plantas do orquidário, definindo uma planta matriz e uma planta doadora de pólen.
+
+---
+
+**RF27 – Seleção da planta matriz**
+
+O sistema deve permitir selecionar uma planta cadastrada no sistema como **planta matriz**, responsável por receber o pólen e produzir a cápsula.
+
+---
+
+**RF28 – Seleção da planta doadora**
+
+O sistema deve permitir selecionar uma planta cadastrada no sistema como **planta doadora**, responsável por fornecer o pólen para o cruzamento.
+
+---
+
+**RF29 – Registro de informações da planta**
+
+O sistema deve permitir registrar para cada planta envolvida no cruzamento as seguintes informações:
+
+- ID da planta
+- Espécie
+- Data de floração
+- Observações fenotípicas (características desejadas)
+
+---
+
+**RF30 – Registro de observações fenotípicas**
+
+O sistema deve permitir registrar observações sobre características fenotípicas desejadas nas plantas envolvidas no cruzamento, como:
+
+- Tamanho das flores
+- Coloração
+- Intensidade de perfume
+- Outras características relevantes
+
+---
+
+**RF31 – Identificação do híbrido**
+
+O sistema deve gerar automaticamente a identificação do híbrido resultante do cruzamento utilizando o padrão: 
+Planta Matriz x Planta Doadora
+Exemplo: Cattleya purpurata x Cattleya labiata
+
+---
+
+**RF32 – Registro do cruzamento**
+
+O sistema deve permitir registrar o cruzamento realizado, armazenando todas as informações relacionadas às plantas envolvidas.
+
+---
+
+**RF33 – Status do cruzamento**
+
+O sistema deve permitir definir o status do registro de cruzamento, podendo ser:
+
+- Rascunho
+- Confirmado
+- Cancelado
+
+---
+
+# 8. Relatórios
+
+**RF34 – Tela de relatórios**
+
+O sistema deve apresentar uma tela específica para geração e visualização de relatórios gerenciais.
+
+---
+
+**RF35 – Filtro por período**
+
+O sistema deve permitir que os relatórios sejam filtrados por período utilizando data inicial e data final.
+
+---
+
+**RF36 – Relatório de envios ao laboratório**
+
+O sistema deve permitir gerar relatórios contendo registros de envio de cápsulas ao laboratório.
+
+---
+
+**RF37 – Relatório de estoque**
+
+O sistema deve permitir gerar relatórios contendo a quantidade atual de frascos e mudas disponíveis em estoque.
+
+---
+
+**RF38 – Relatório de cultivos**
+
+O sistema deve permitir gerar relatórios contendo informações sobre os cultivos registrados no sistema.
+
+---
+
+**RF39 – Relatório de clientes**
+
+O sistema deve permitir gerar relatórios contendo os clientes cadastrados no sistema.
+
+---
+
+**RF40 – Filtros avançados**
+
+O sistema deve permitir aplicar filtros específicos nos relatórios, como:
+
+- Espécie
+- Código de cultivo
+- Período
+- Status do cultivo
+
