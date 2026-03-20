@@ -10,7 +10,7 @@
 * **Ação:** Validar credenciais no banco de dados.
 * **Pré-condição:** O usuário deve estar previamente cadastrado e ativo.
 * **Pós-condição:** Sessão do usuário é iniciada.
-* **Efeitos colaterais:** Registro de data/hora do último login.
+* **Efeitos colaterais:** Nenhum.
 
 **RF02 – Cadastro de usuários**
 -
@@ -22,8 +22,8 @@
 * **Ação:** Inserir novo registro de usuário.
 * **Pré-condição:** O e-mail informado não pode estar cadastrado.
 * **Pós-condição:** Novo usuário disponível para login.
-* **Efeitos colaterais:** Envio de e-mail de boas-vindas (se aplicável).
-
+* **Efeitos colaterais:** Nenhum.
+  
 **RF03 – Controle de níveis de acesso**
 -
 * **Descrição:** O sistema deve permitir a definição de níveis de acesso (Administrador e Operador) para os usuários.
@@ -117,7 +117,7 @@
 * **Efeitos colaterais:** Cascatas de exclusão em registros dependentes, se configurado.
 
 **RF10 – Listagem de clientes**
--
+-  
 * **Descrição:** O sistema deve exibir uma lista com todos os clientes cadastrados.
 * **Entradas:** Requisição da tela de clientes.
 * **Origem:** Usuário.
@@ -182,7 +182,7 @@
 * **Ação:** Inserir registro na tabela de cultivos.
 * **Pré-condição:** A espécie deve estar cadastrada (caso busque de uma lista).
 * **Pós-condição:** Lote de cultivo entra com status "Enviado ao laboratório".
-* **Efeitos colaterais:** Geração de alerta para acompanhamento futuro.
+* **Efeitos colaterais:** Nenhum.
 
 **RF15 – Registro de retorno do laboratório**
 -
