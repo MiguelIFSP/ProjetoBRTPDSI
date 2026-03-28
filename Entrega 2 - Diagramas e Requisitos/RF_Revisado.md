@@ -1,8 +1,8 @@
-### 1. Autenticação de Usuários
+# 1. Autenticação de Usuários
 
 **RF01 – Autenticação de usuário**
 -
-* **Descrição:** O sistema deve permitir que usuários autenticados acessem o sistema utilizando e-mail e senha.
+* **Descrição:** O sistema deve permitir que usuários cadastrados acessem o sistema utilizando e-mail e senha.
 * **Entradas:** E-mail e senha.
 * **Origem:** Usuário.
 * **Saída:** Liberação de acesso ou mensagem de erro.
@@ -10,17 +10,17 @@
 * **Ação:** Validar credenciais no banco de dados.
 * **Pré-condição:** O usuário deve estar previamente cadastrado e ativo.
 * **Pós-condição:** Sessão do usuário é iniciada.
-* **Efeitos colaterais:** Nenhum.
+* **Efeitos colaterais:** Inicia seção do usuário com os dados necessários para uso do sistema durante a execução.
 
 **RF02 – Cadastro de usuários**
 -
-* **Descrição:** O sistema deve permitir o cadastro de novos usuários informando nome, e-mail, senha e nível de acesso.
-* **Entradas:** Nome, e-mail, senha, nível de acesso.
+* **Descrição:** O sistema deve permitir o cadastro de novos usuários informando nome, e-mail, senha, nível de acesso e CPF.
+* **Entradas:** Nome, e-mail, senha, nível de acesso e CPF.
 * **Origem:** Administrador.
 * **Saída:** Mensagem de sucesso na criação.
 * **Destino:** Banco de dados.
 * **Ação:** Inserir novo registro de usuário.
-* **Pré-condição:** O e-mail informado não pode estar cadastrado.
+* **Pré-condição:** Os dados informados não podem estar cadastrados.
 * **Pós-condição:** Novo usuário disponível para login.
 * **Efeitos colaterais:** Nenhum.
   
@@ -62,7 +62,7 @@
 
 ---
 
-### 2. Tela Inicial / Navegação
+# 2. Tela Inicial / Navegação
 
 **RF06 – Dashboard do sistema**
 -
@@ -78,7 +78,7 @@
 
 ---
 
-### 3. Cadastro de Clientes
+# 3. Cadastro de Clientes
 
 **RF07 – Cadastro de clientes**
 -
@@ -88,7 +88,7 @@
 * **Saída:** Confirmação de cadastro.
 * **Destino:** Banco de dados.
 * **Ação:** Gravar as informações do novo cliente.
-* **Pré-condição:** CPF/CNPJ não deve estar previamente cadastrado.
+* **Pré-condição:** Os dados não deve estar previamente cadastrado.
 * **Pós-condição:** Cliente disponível para consultas e relatórios.
 * **Efeitos colaterais:** Nenhum.
 
@@ -108,7 +108,7 @@
 -
 * **Descrição:** O sistema deve permitir a exclusão de clientes cadastrados.
 * **Entradas:** Comando de exclusão e ID do cliente.
-* **Origem:** Administrador (ou Operador com permissão).
+* **Origem:** Administrador.
 * **Saída:** Mensagem de confirmação de exclusão.
 * **Destino:** Banco de dados.
 * **Ação:** Remover o registro (ou aplicar exclusão lógica/inativação).
@@ -130,13 +130,13 @@
 
 ---
 
-### 4. Cadastro de Sementes / Cápsulas
+# 4. Cadastro de Sementes / Plantas
 
-**RF11 – Cadastro de sementes ou cápsulas**
+**RF11 – Cadastro de Sementes ou Plantas**
 -
 * **Descrição:** O sistema deve permitir o cadastro informando Código, Espécie, Descrição, Coleção e Fotos.
 * **Entradas:** Dados do item e upload de imagem.
-* **Origem:** Usuário.
+* **Origem:** Operador ou Administrador.
 * **Saída:** Confirmação de item salvo.
 * **Destino:** Banco de dados e Servidor de arquivos (para fotos).
 * **Ação:** Salvar metadados no banco e armazenar arquivos de imagem.
@@ -144,11 +144,11 @@
 * **Pós-condição:** Semente/Cápsula fica disponível para vinculação a cultivos.
 * **Efeitos colaterais:** Consumo de espaço de armazenamento (fotos).
 
-**RF12 – Edição de sementes ou cápsulas**
+**RF12 – Edição de Sementes ou Plantas**
 -
 * **Descrição:** O sistema deve permitir a edição dos dados cadastrados.
 * **Entradas:** Dados atualizados ou novas fotos.
-* **Origem:** Usuário.
+* **Origem:** Operador ou Administrador.
 * **Saída:** Confirmação de edição.
 * **Destino:** Banco de dados / Servidor de arquivos.
 * **Ação:** Atualizar registro correspondente.
@@ -156,11 +156,11 @@
 * **Pós-condição:** Registro modificado no sistema.
 * **Efeitos colaterais:** Nenhum.
 
-**RF13 – Exclusão de sementes ou cápsulas**
+**RF13 – Exclusão de Sementes ou Plantas**
 -
 * **Descrição:** O sistema deve permitir a exclusão de registros.
 * **Entradas:** ID do registro a ser excluído.
-* **Origem:** Usuário (com permissão).
+* **Origem:** Operador ou Administrador.
 * **Saída:** Confirmação de exclusão.
 * **Destino:** Banco de dados.
 * **Ação:** Remover registro e as fotos vinculadas.
@@ -170,13 +170,13 @@
 
 ---
 
-### 5. Controle de Cultivo
+# 5. Controle de Cultivo / Cruzamento
 
-**RF14 – Cadastro de cultivo**
+**RF14 – Registro de Cultivo / Cruzamento**
 -
-* **Descrição:** O sistema deve permitir o cadastro com Código, Espécie, Quantidade de cápsulas e Data de envio ao laboratório.
+* **Descrição:** O sistema deve permitir o registro com Código, Espécie, Quantidade de cápsulas e Data de envio ao laboratório.
 * **Entradas:** Dados do lote de cultivo.
-* **Origem:** Usuário.
+* **Origem:** Operador ou Administrador.
 * **Saída:** Confirmação de registro de cultivo.
 * **Destino:** Banco de dados.
 * **Ação:** Inserir registro na tabela de cultivos.
@@ -222,7 +222,7 @@
 
 **RF18 – Listagem de cultivos**
 -
-* **Descrição:** O sistema deve apresentar uma listagem contendo todos os dados e métricas do cultivo.
+* **Descrição:** O sistema deve apresentar uma listagem contendo os registros de cultivo com opção para ver os detalhes.
 * **Entradas:** Requisição da tela.
 * **Origem:** Usuário.
 * **Saída:** Tabela com Código, Espécie, Envios, Retornos, Perdas e Estoques.
@@ -282,7 +282,7 @@
 
 ---
 
-### 6. Relatórios
+# 6. Relatórios
 
 **RF23 – Relatório de envio ao laboratório**
 -
@@ -311,7 +311,7 @@
 **RF25 – Relatório de clientes**
 -
 * **Descrição:** O sistema deve permitir gerar relatórios com a listagem de clientes cadastrados.
-* **Entradas:** Opções de status (Ativos/Inativos).
+* **Entradas:** .
 * **Origem:** Usuário.
 * **Saída:** Listagem consolidada de dados de contato.
 * **Destino:** Sistema (Visualização/Download).
@@ -322,7 +322,7 @@
 
 ---
 
-### 7. Registro de Cruzamentos Genéticos
+# 7. Registro de Cruzamentos Genéticos
 
 **RF26 – Registro de cruzamento entre plantas**
 -
@@ -422,7 +422,7 @@
 
 ---
 
-### 8. Relatórios
+# 8. Relatórios
 
 **RF34 – Tela de relatórios**
 -
