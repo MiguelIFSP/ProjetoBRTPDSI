@@ -284,171 +284,31 @@
 
 # 6. Relatórios
 
-**RF23 – Relatório de envio ao laboratório**
--
-* **Descrição:** O sistema deve permitir gerar relatórios de envios filtrados por período.
-* **Entradas:** Data de Início e Data de Fim.
-* **Origem:** Usuário.
-* **Saída:** Documento gerado (PDF, Excel ou Tela) com a lista de envios.
-* **Destino:** Sistema (Visualização/Download).
-* **Ação:** Compilar dados que se enquadram no período.
-* **Pré-condição:** Existência de dados no período selecionado.
-* **Pós-condição:** O relatório é disponibilizado ao usuário.
-* **Efeitos colaterais:** Nenhum.
-
-**RF24 – Relatório de estoque**
--
-* **Descrição:** O sistema deve permitir gerar relatórios contendo a quantidade atual de estoque.
-* **Entradas:** Filtros opcionais de espécie (opcional).
-* **Origem:** Usuário.
-* **Saída:** Tabela contendo a consolidação atual de estoques.
-* **Destino:** Sistema (Visualização/Download).
-* **Ação:** Executar rotina de soma total de saldos de frascos e mudas.
-* **Pré-condição:** Nenhuma.
-* **Pós-condição:** Visão geral do volume financeiro/material em estoque gerada.
-* **Efeitos colaterais:** Nenhum.
-
-**RF25 – Relatório de clientes**
--
-* **Descrição:** O sistema deve permitir gerar relatórios com a listagem de clientes cadastrados.
-* **Entradas:** .
-* **Origem:** Usuário.
-* **Saída:** Listagem consolidada de dados de contato.
-* **Destino:** Sistema (Visualização/Download).
-* **Ação:** Coletar base de clientes.
-* **Pré-condição:** Existência de clientes cadastrados.
-* **Pós-condição:** Relatório gerado com sucesso.
-* **Efeitos colaterais:** Nenhum.
-
----
-
-# 7. Registro de Cruzamentos Genéticos
-
-**RF26 – Registro de cruzamento entre plantas**
--
-* **Descrição:** O sistema deve permitir registrar cruzamentos genéticos definindo planta matriz e doadora de pólen.
-* **Entradas:** Comando para iniciar novo cruzamento.
-* **Origem:** Usuário.
-* **Saída:** Formulário de registro aberto.
-* **Destino:** Interface.
-* **Ação:** Preparar a tela para inserção de dados.
-* **Pré-condição:** Plantas devem existir no banco.
-* **Pós-condição:** Processo de cruzamento iniciado.
-* **Efeitos colaterais:** Nenhum.
-
-**RF27 – Seleção da planta matriz**
--
-* **Descrição:** O sistema deve permitir selecionar uma planta como planta matriz (recebedora).
-* **Entradas:** Busca/Seleção da planta no sistema.
-* **Origem:** Usuário.
-* **Saída:** Planta vinculada ao campo 'Matriz'.
-* **Destino:** Formulário de Cruzamento.
-* **Ação:** Associar a planta selecionada ao papel de Matriz.
-* **Pré-condição:** A planta deve estar em estado reprodutivo.
-* **Pós-condição:** Formulário preenchido com a origem matriz.
-* **Efeitos colaterais:** Nenhum.
-
-**RF28 – Seleção da planta doadora**
--
-* **Descrição:** O sistema deve permitir selecionar uma planta como planta doadora (pólen).
-* **Entradas:** Busca/Seleção da planta no sistema.
-* **Origem:** Usuário.
-* **Saída:** Planta vinculada ao campo 'Doadora'.
-* **Destino:** Formulário de Cruzamento.
-* **Ação:** Associar a planta ao papel de Doadora.
-* **Pré-condição:** A planta matriz já deve ter sido escolhida (para evitar auto-cruzamento acidental).
-* **Pós-condição:** Ambas as partes do cruzamento estão definidas.
-* **Efeitos colaterais:** Nenhum.
-
-**RF29 – Registro de informações da planta**
--
-* **Descrição:** O sistema deve permitir registrar ID, Espécie, Data de floração e Observações fenotípicas de cada planta.
-* **Entradas:** Dados contextuais do momento da floração.
-* **Origem:** Usuário.
-* **Saída:** Dados associados ao registro da planta.
-* **Destino:** Banco de dados.
-* **Ação:** Salvar metadados biológicos da planta matriz/doadora.
-* **Pré-condição:** A planta deve estar cadastrada no sistema.
-* **Pós-condição:** Histórico genético enriquecido.
-* **Efeitos colaterais:** Nenhum.
-
-**RF30 – Registro de observações fenotípicas**
--
-* **Descrição:** O sistema deve permitir registrar características fenotípicas (Tamanho, coloração, perfume, etc.).
-* **Entradas:** Textos descritivos e medidas das características.
-* **Origem:** Usuário.
-* **Saída:** Descritivo associado ao cruzamento.
-* **Destino:** Banco de dados.
-* **Ação:** Registrar tags/textos qualitativos.
-* **Pré-condição:** Nenhuma.
-* **Pós-condição:** Registro fenotípico finalizado.
-* **Efeitos colaterais:** Facilita filtros futuros de linhagem.
-
-**RF31 – Identificação do híbrido**
--
-* **Descrição:** O sistema deve gerar automaticamente a identificação do híbrido (Planta Matriz x Planta Doadora).
-* **Entradas:** Nomes científicos das plantas selecionadas (RF27 e RF28).
-* **Origem:** Sistema.
-* **Saída:** String concatenada "Espécie A x Espécie B".
-* **Destino:** Campo de Nome do Híbrido no formulário e Banco de dados.
-* **Ação:** Concatenar automaticamente as strings seguindo o padrão botânico.
-* **Pré-condição:** Matriz e Doadora devem ter suas espécies preenchidas.
-* **Pós-condição:** Nome padronizado é garantido no banco.
-* **Efeitos colaterais:** Evita erros de digitação na nomenclatura.
-
-**RF32 – Registro do cruzamento**
--
-* **Descrição:** O sistema deve permitir registrar e armazenar todas as informações do cruzamento realizado.
-* **Entradas:** Comando de submissão do formulário.
-* **Origem:** Usuário.
-* **Saída:** Confirmação de cruzamento salvo.
-* **Destino:** Banco de dados.
-* **Ação:** Validar dados e inserir na tabela de cruzamentos.
-* **Pré-condição:** Todos os campos obrigatórios devem estar preenchidos.
-* **Pós-condição:** Novo projeto genético cadastrado.
-* **Efeitos colaterais:** Geração de um ID único para o cruzamento.
-
-**RF33 – Status do cruzamento**
--
-* **Descrição:** O sistema deve permitir definir o status como Rascunho, Confirmado ou Cancelado.
-* **Entradas:** Seleção do status via dropdown ou botão.
-* **Origem:** Usuário.
-* **Saída:** Status atualizado na visualização.
-* **Destino:** Banco de dados.
-* **Ação:** Atualizar a coluna de status.
-* **Pré-condição:** O cruzamento deve existir.
-* **Pós-condição:** O fluxo de trabalho daquele cruzamento muda conforme o status.
-* **Efeitos colaterais:** Cruzamentos cancelados não avançam para envio ao laboratório.
-
----
-
-# 8. Relatórios
-
-**RF34 – Tela de relatórios**
+**RF23 – Tela de relatórios**
 -
 * **Descrição:** O sistema deve apresentar uma tela específica para geração e visualização de relatórios gerenciais.
 * **Entradas:** Acesso ao módulo.
 * **Origem:** Usuário.
 * **Saída:** Painel de opções de relatórios.
 * **Destino:** Interface.
-* **Ação:** Carregar tela principal de BI/Reports.
+* **Ação:** Carregar tela principal de Relatórios.
 * **Pré-condição:** Permissão de acesso a relatórios.
 * **Pós-condição:** O usuário visualiza as categorias de relatórios disponíveis.
 * **Efeitos colaterais:** Nenhum.
 
-**RF35 – Filtro por período**
+**RF24 – Filtragem**
 -
-* **Descrição:** O sistema deve permitir que os relatórios sejam filtrados utilizando data inicial e data final.
-* **Entradas:** Duas datas num componente de calendário.
+* **Descrição:** O sistema deve permitir que os relatórios sejam filtrados por data ou ID ou demais necessários.
+* **Entradas:** Datas/IDs/etc.
 * **Origem:** Usuário.
-* **Saída:** Dados restritos ao escopo de tempo fornecido.
+* **Saída:** Dados restritos ao escopo fornecido.
 * **Destino:** Query do Banco de Dados.
-* **Ação:** Adicionar cláusula temporal (BETWEEN) na consulta SQL.
-* **Pré-condição:** As datas devem ser válidas (inicial <= final).
+* **Ação:** Adicionar cláusula WHERE na consulta SQL.
+* **Pré-condição:** As entradas de filtragem devem ser válidas.
 * **Pós-condição:** O relatório é refinado com precisão.
 * **Efeitos colaterais:** Nenhum.
 
-**RF36 – Relatório de envios ao laboratório**
+**RF25 – Relatório de envios ao laboratório**
 -
 * **Descrição:** O sistema deve permitir gerar relatórios contendo registros de envio de cápsulas ao laboratório.
 * **Entradas:** Período ou laboratório (opcional).
@@ -460,7 +320,7 @@
 * **Pós-condição:** Relatório gerado.
 * **Efeitos colaterais:** Nenhum.
 
-**RF37 – Relatório de estoque**
+**RF26 – Relatório de estoque**
 -
 * **Descrição:** O sistema deve permitir gerar relatórios contendo a quantidade atual de frascos e mudas disponíveis.
 * **Entradas:** Filtro por espécie ou geral.
@@ -472,7 +332,7 @@
 * **Pós-condição:** Relatório gerado.
 * **Efeitos colaterais:** Nenhum.
 
-**RF38 – Relatório de cultivos**
+**RF27 – Relatório de cultivos**
 -
 * **Descrição:** O sistema deve permitir gerar relatórios contendo informações sobre os cultivos registrados.
 * **Entradas:** Filtros de status de cultivo.
@@ -484,7 +344,7 @@
 * **Pós-condição:** Relatório gerado.
 * **Efeitos colaterais:** Nenhum.
 
-**RF39 – Relatório de clientes**
+**RF28 – Relatório de clientes**
 -
 * **Descrição:** O sistema deve permitir gerar relatórios contendo os clientes cadastrados no sistema.
 * **Entradas:** Nenhum / Estado / Cidade.
@@ -496,14 +356,79 @@
 * **Pós-condição:** Relatório gerado.
 * **Efeitos colaterais:** Nenhum.
 
-**RF40 – Filtros avançados**
+# 7. Registro de Cruzamentos Genéticos
+
+**RF29 – Registro de cruzamento entre plantas**
 -
-* **Descrição:** O sistema deve permitir aplicar filtros específicos nos relatórios, como Espécie, Código, Período e Status.
-* **Entradas:** Múltiplas combinações de critérios.
+* **Descrição:** O sistema deve permitir registrar cruzamentos genéticos definindo planta matriz e doadora de pólen.
+* **Entradas:** Comando para iniciar novo cruzamento.
 * **Origem:** Usuário.
-* **Saída:** Dataset altamente customizado.
-* **Destino:** Lógica de negócio / Banco de dados.
-* **Ação:** Montar consultas SQL dinâmicas com base nas opções selecionadas.
-* **Pré-condição:** O usuário selecionou pelo menos um filtro avançado.
-* **Pós-condição:** A visualização de dados reflete o cruzamento de múltiplos critérios.
-* **Efeitos colaterais:** Aumento momentâneo no uso de processamento do banco de dados (se a busca for complexa).
+* **Saída:** Formulário de registro aberto.
+* **Destino:** Interface.
+* **Ação:** Preparar a tela para inserção de dados.
+* **Pré-condição:** Plantas devem existir no banco.
+* **Pós-condição:** Processo de cruzamento iniciado.
+* **Efeitos colaterais:** Nenhum.
+
+**RF30 – Seleção da planta matriz**
+-
+* **Descrição:** O sistema deve permitir selecionar uma planta como planta matriz (recebedora).
+* **Entradas:** Busca/Seleção da planta no sistema.
+* **Origem:** Usuário.
+* **Saída:** Planta vinculada ao campo 'Matriz'.
+* **Destino:** Formulário de Cruzamento.
+* **Ação:** Associar a planta selecionada ao papel de Matriz.
+* **Pré-condição:** A planta deve existir no sistema.
+* **Pós-condição:** Formulário preenchido com a origem matriz.
+* **Efeitos colaterais:** Nenhum.
+
+**RF31 – Seleção da planta doadora**
+-
+* **Descrição:** O sistema deve permitir selecionar uma planta como planta doadora (pólen).
+* **Entradas:** Busca/Seleção da planta no sistema.
+* **Origem:** Usuário.
+* **Saída:** Planta vinculada ao campo 'Doadora'.
+* **Destino:** Formulário de Cruzamento.
+* **Ação:** Associar a planta ao papel de Doadora.
+* **Pré-condição:** Caso a planta matriz seja a mesma da planta doadora, requisitar confirmação.
+* **Pós-condição:** Ambas as partes do cruzamento estão definidas.
+* **Efeitos colaterais:** Nenhum.
+
+**RF32 – Registro de informações da planta**
+-
+* **Descrição:** O sistema deve permitir registrar ID, Espécie, Data de floração e Observações fenotípicas de cada planta.
+* **Entradas:** Dados sobre a planta.
+* **Origem:** Usuário.
+* **Saída:** Dados associados ao registro da planta.
+* **Destino:** Banco de dados.
+* **Ação:** Salvar metadados biológicos da planta.
+* **Pré-condição:** A planta deve estar cadastrada no sistema.
+* **Pós-condição:** Histórico genético enriquecido.
+* **Efeitos colaterais:** Nenhum.
+
+**RF34 – Identificação do híbrido**
+-
+* **Descrição:** O sistema deve gerar automaticamente a identificação do híbrido (Planta Matriz x Planta Doadora).
+* **Entradas:** Nomes científicos das plantas selecionadas (RF30 e RF31).
+* **Origem:** Sistema.
+* **Saída:** String concatenada "Espécie A x Espécie B".
+* **Destino:** Campo de Nome do Híbrido no formulário e Banco de dados.
+* **Ação:** Concatenar automaticamente as strings seguindo o padrão botânico.
+* **Pré-condição:** Matriz e Doadora devem ter suas espécies preenchidas.
+* **Pós-condição:** Nome padronizado é garantido no banco.
+* **Efeitos colaterais:** Evita erros de digitação na nomenclatura.
+
+**RF35 – Registro do cruzamento**
+-
+* **Descrição:** O sistema deve permitir registrar e armazenar todas as informações do cruzamento realizado.
+* **Entradas:** Comando de submissão do formulário.
+* **Origem:** Usuário.
+* **Saída:** Confirmação de cruzamento salvo.
+* **Destino:** Banco de dados.
+* **Ação:** Validar dados e inserir na tabela de cruzamentos.
+* **Pré-condição:** Todos os campos obrigatórios devem estar preenchidos.
+* **Pós-condição:** Novo projeto genético cadastrado.
+* **Efeitos colaterais:** Geração de um ID único para o cruzamento.
+
+---
+
