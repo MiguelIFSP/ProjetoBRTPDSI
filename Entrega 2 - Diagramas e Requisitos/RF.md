@@ -66,7 +66,7 @@
 
 **RF06 – Dashboard do sistema**
 -
-* **Descrição:** O sistema deve apresentar uma tela inicial contendo o menu de navegação para Sementes, Clientes, Cultivo e Relatórios.
+* **Descrição:** O sistema deve apresentar uma tela inicial contendo o menu de navegação para Sementes / Plantas, Clientes, Cultivo, Cruzamentos e Relatórios.
 * **Entradas:** Requisição de acesso após login.
 * **Origem:** Sistema.
 * **Saída:** Tela renderizada com menus ativos.
@@ -170,9 +170,9 @@
 
 ---
 
-# 5. Controle de Cultivo / Cruzamento
+# 5. Controle de Cultivo
 
-**RF14 – Registro de Cultivo / Cruzamento**
+**RF14 – Registro de Cultivo**
 -
 * **Descrição:** O sistema deve permitir o registro com Código, Espécie, Quantidade de cápsulas e Data de envio ao laboratório.
 * **Entradas:** Dados do lote de cultivo.
