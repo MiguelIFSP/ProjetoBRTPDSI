@@ -160,7 +160,7 @@
 -
 * **Descrição:** O sistema deve permitir a exclusão de registros.
 * **Entradas:** ID do registro a ser excluído.
-* **Origem:** Operador ou Administrador.
+* **Origem:** Administrador.
 * **Saída:** Confirmação de exclusão.
 * **Destino:** Banco de dados.
 * **Ação:** Remover registro e as fotos vinculadas.
@@ -429,6 +429,19 @@
 * **Pré-condição:** Todos os campos obrigatórios devem estar preenchidos.
 * **Pós-condição:** Novo projeto genético cadastrado.
 * **Efeitos colaterais:** Geração de um ID único para o cruzamento.
+
+**RF36 – Exclusão de cruzamento**
+-
+* **Descrição:** O sistema deve permitir excluir registros de Cruzamento.
+* **Entradas:** Comando de exclusão e confirmação.
+* **Origem:** Administrador.
+* **Saída:** Remoção da tela.
+* **Destino:** Banco de dados.
+* **Ação:** Deletar cruzamento e movimentações filhas (Cascade).
+* **Pré-condição:** O usuário deve ter permissões altas de exclusão.
+* **Pós-condição:** Cruzamento removido permanentemente.
+* **Efeitos colaterais:** O estoque global daquele cruzamento será impactado.
+
 
 ---
 
