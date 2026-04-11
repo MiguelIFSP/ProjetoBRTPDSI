@@ -1,4 +1,4 @@
-**RF01 – Login**
+## **RF01 – Autenticação de usuário**
 
 ```mermaid
 sequenceDiagram
@@ -9,15 +9,15 @@ sequenceDiagram
 
     Usuario->>Frontend: Informar email e senha
     Frontend->>Backend: Enviar credenciais
-    Backend->>BancoDeDados: Buscar usuário
-    BancoDeDados-->>Backend: Retornar dados
+    Backend->>BancoDeDados: Buscar usuário por email
+    BancoDeDados-->>Backend: Retorna usuário
     Backend->>Backend: Validar senha
-    Backend-->>Frontend: Sucesso ou erro
+    Backend-->>Frontend: Token de acesso ou erro
 ```
 
 ---
 
-**RF02 – Cadastro de Usuário**
+## **RF02 – Cadastro de usuários**
 
 ```mermaid
 sequenceDiagram
@@ -26,15 +26,15 @@ sequenceDiagram
     participant Backend
     participant BancoDeDados
 
-    Administrador->>Frontend: Inserir dados
-    Frontend->>Backend: Enviar dados
-    Backend->>BancoDeDados: Verificar email
+    Administrador->>Frontend: Inserir dados do usuário
+    Frontend->>Backend: Enviar cadastro
+    Backend->>BancoDeDados: Verificar duplicidade (email/CPF)
     Backend->>BancoDeDados: Inserir usuário
 ```
 
 ---
 
-**RF03 – Controle de Nível de Acesso**
+## **RF03 – Controle de níveis de acesso**
 
 ```mermaid
 sequenceDiagram
@@ -43,14 +43,14 @@ sequenceDiagram
     participant Backend
     participant BancoDeDados
 
-    Administrador->>Frontend: Definir nível
-    Frontend->>Backend: Atualizar role
-    Backend->>BancoDeDados: Update nível
+    Administrador->>Frontend: Definir nível de acesso
+    Frontend->>Backend: Atualizar perfil
+    Backend->>BancoDeDados: Atualizar role do usuário
 ```
 
 ---
 
-**RF04 – Recuperação de Senha**
+## **RF04 – Recuperação de senha**
 
 ```mermaid
 sequenceDiagram
@@ -58,18 +58,18 @@ sequenceDiagram
     participant Frontend
     participant Backend
     participant BancoDeDados
-    participant ServidorEmail
+    participant EmailService
 
-    Usuario->>Frontend: Informar email
-    Frontend->>Backend: Solicitar recuperação
-    Backend->>BancoDeDados: Verificar email
-    Backend->>BancoDeDados: Salvar token
-    Backend->>ServidorEmail: Enviar link
+    Usuario->>Frontend: Solicitar recuperação
+    Frontend->>Backend: Enviar email
+    Backend->>BancoDeDados: Validar email
+    Backend->>BancoDeDados: Gerar token
+    Backend->>EmailService: Enviar link de redefinição
 ```
 
 ---
 
-**RF05 – Logout do Sistema**
+## **RF05 – Logout do sistema**
 
 ```mermaid
 sequenceDiagram
@@ -77,13 +77,14 @@ sequenceDiagram
     participant Frontend
     participant Backend
 
-    Usuario->>Frontend: Clicar em sair
-    Frontend->>Backend: Invalidar sessão
+    Usuario->>Frontend: Solicitar logout
+    Frontend->>Backend: Encerrar sessão
+    Backend-->>Frontend: Confirmar logout
 ```
 
 ---
 
-**RF06 – Dashboard do Sistema**
+## **RF06 – Dashboard**
 
 ```mermaid
 sequenceDiagram
@@ -93,12 +94,12 @@ sequenceDiagram
 
     Usuario->>Frontend: Acessar sistema
     Frontend->>Backend: Solicitar dashboard
-    Backend-->>Frontend: Retornar menus conforme permissão
+    Backend-->>Frontend: Retorna módulos conforme permissão
 ```
 
 ---
 
-**RF07 – Cadastro de Clientes**
+## **RF07 – Gerenciamento de clientes**
 
 ```mermaid
 sequenceDiagram
@@ -107,14 +108,32 @@ sequenceDiagram
     participant Backend
     participant BancoDeDados
 
-    Usuario->>Frontend: Inserir dados cliente
+    Usuario->>Frontend: Cadastrar/editar cliente
     Frontend->>Backend: Enviar dados
-    Backend->>BancoDeDados: Inserir cliente
+    Backend->>BancoDeDados: Inserir ou atualizar cliente
 ```
 
 ---
 
-**RF08 – Edição de Clientes**
+## **RF08 – Gerenciamento de plantas**
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Frontend
+    participant Backend
+    participant Storage
+    participant BancoDeDados
+
+    Usuario->>Frontend: Enviar dados da planta
+    Frontend->>Backend: Criar/editar planta
+    Backend->>Storage: Salvar imagens
+    Backend->>BancoDeDados: Persistir dados da planta
+```
+
+---
+
+## **RF09 – Registro de cultivo**
 
 ```mermaid
 sequenceDiagram
@@ -123,14 +142,14 @@ sequenceDiagram
     participant Backend
     participant BancoDeDados
 
-    Usuario->>Frontend: Editar cliente
-    Frontend->>Backend: Atualizar dados
-    Backend->>BancoDeDados: Update cliente
+    Usuario->>Frontend: Registrar cultivo
+    Frontend->>Backend: Enviar dados do cultivo
+    Backend->>BancoDeDados: Inserir cultivo (status: Enviado)
 ```
 
 ---
 
-**RF09 – Exclusão de Clientes**
+## **RF10 – Movimentações de cultivo**
 
 ```mermaid
 sequenceDiagram
@@ -139,14 +158,28 @@ sequenceDiagram
     participant Backend
     participant BancoDeDados
 
-    Usuario->>Frontend: Excluir cliente
-    Frontend->>Backend: Solicitar exclusão
-    Backend->>BancoDeDados: Delete/Inativar cliente
+    Usuario->>Frontend: Registrar movimentação
+    Frontend->>Backend: Enviar tipo e quantidade
+    Backend->>BancoDeDados: Atualizar estoque do cultivo
 ```
 
 ---
 
-**RF10 – Listagem de Clientes**
+## **RF11 – Controle de estoque**
+
+```mermaid
+sequenceDiagram
+    participant Backend
+    participant BancoDeDados
+
+    Backend->>BancoDeDados: Consultar entradas e saídas
+    BancoDeDados-->>Backend: Retorna dados
+    Backend->>Backend: Calcular estoque disponível
+```
+
+---
+
+## **RF12 – Consulta de cultivos**
 
 ```mermaid
 sequenceDiagram
@@ -155,32 +188,16 @@ sequenceDiagram
     participant Backend
     participant BancoDeDados
 
-    Usuario->>Frontend: Abrir listagem
-    Frontend->>Backend: Solicitar dados
-    Backend->>BancoDeDados: Select clientes
+    Usuario->>Frontend: Pesquisar cultivos
+    Frontend->>Backend: Enviar filtros
+    Backend->>BancoDeDados: Consultar cultivos
+    BancoDeDados-->>Backend: Retorna resultados
+    Backend-->>Frontend: Lista de cultivos
 ```
 
 ---
 
-**RF11 – Cadastro de Sementes ou Cápsulas**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Frontend
-    participant Backend
-    participant BancoDeDados
-    participant ServidorArquivos
-
-    Usuario->>Frontend: Inserir dados + foto
-    Frontend->>Backend: Enviar
-    Backend->>ServidorArquivos: Salvar imagem
-    Backend->>BancoDeDados: Inserir registro
-```
-
----
-
-**RF12 – Edição de Sementes ou Cápsulas**
+## **RF13 – Manutenção de cultivo**
 
 ```mermaid
 sequenceDiagram
@@ -189,32 +206,14 @@ sequenceDiagram
     participant Backend
     participant BancoDeDados
 
-    Usuario->>Frontend: Editar registro
-    Frontend->>Backend: Atualizar
-    Backend->>BancoDeDados: Update item
+    Usuario->>Frontend: Editar/Inativar cultivo
+    Frontend->>Backend: Enviar alteração
+    Backend->>BancoDeDados: Atualizar ou inativar cultivo
 ```
 
 ---
 
-**RF13 – Exclusão de Sementes ou Cápsulas**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Frontend
-    participant Backend
-    participant BancoDeDados
-    participant ServidorArquivos
-
-    Usuario->>Frontend: Excluir item
-    Frontend->>Backend: Solicitar exclusão
-    Backend->>ServidorArquivos: Remover imagens
-    Backend->>BancoDeDados: Delete registro
-```
-
----
-
-**RF14 – Cadastro de Cultivo**
+## **RF14 – Geração de relatórios**
 
 ```mermaid
 sequenceDiagram
@@ -223,14 +222,31 @@ sequenceDiagram
     participant Backend
     participant BancoDeDados
 
-    Usuario->>Frontend: Inserir cultivo
-    Frontend->>Backend: Enviar
-    Backend->>BancoDeDados: Insert cultivo
+    Usuario->>Frontend: Solicitar relatório
+    Frontend->>Backend: Enviar filtros
+    Backend->>BancoDeDados: Consultar dados
+    BancoDeDados-->>Backend: Retorna dados
+    Backend-->>Frontend: Relatório gerado
 ```
 
 ---
 
-**RF15 – Registro de Retorno do Laboratório**
+## **RF15 – Tipos de relatórios**
+
+```mermaid
+sequenceDiagram
+    actor Usuario
+    participant Frontend
+    participant Backend
+
+    Usuario->>Frontend: Selecionar tipo de relatório
+    Frontend->>Backend: Solicitar estrutura
+    Backend-->>Frontend: Retornar modelo de relatório
+```
+
+---
+
+## **RF16 – Registro de cruzamentos**
 
 ```mermaid
 sequenceDiagram
@@ -239,14 +255,27 @@ sequenceDiagram
     participant Backend
     participant BancoDeDados
 
-    Usuario->>Frontend: Informar retorno
-    Frontend->>Backend: Atualizar cultivo
-    Backend->>BancoDeDados: Update estoque
+    Usuario->>Frontend: Selecionar plantas (cruzamento)
+    Frontend->>Backend: Enviar dados do cruzamento
+    Backend->>Backend: Gerar híbrido automaticamente
+    Backend->>BancoDeDados: Salvar cruzamento
 ```
 
 ---
 
-**RF16 – Registro de Perdas**
+## **RF17 – Identificação automática de híbrido**
+
+```mermaid
+sequenceDiagram
+    participant Backend
+
+    Backend->>Backend: Ler espécie A e espécie B
+    Backend->>Backend: Gerar nome "A x B"
+```
+
+---
+
+## **RF18 – Gerenciamento de cruzamentos**
 
 ```mermaid
 sequenceDiagram
@@ -255,330 +284,8 @@ sequenceDiagram
     participant Backend
     participant BancoDeDados
 
-    Usuario->>Frontend: Informar perdas
-    Frontend->>Backend: Enviar
-    Backend->>BancoDeDados: Subtrair estoque
+    Usuario->>Frontend: Visualizar ou excluir cruzamento
+    Frontend->>Backend: Solicitar ação
+    Backend->>BancoDeDados: Consultar ou remover registro
 ```
 
----
-
-**RF17 – Controle de Estoque do Cultivo**
-
-```mermaid
-sequenceDiagram
-    participant Backend
-    participant BancoDeDados
-
-    Backend->>BancoDeDados: Calcular entradas - perdas - vendas
-```
-
----
-
-**RF18 – Listagem de Cultivos**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Solicitar cultivos
-    Backend->>BancoDeDados: Select cultivos
-```
-
----
-
-**RF19 – Pesquisa de Cultivos**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Aplicar filtros
-    Backend->>BancoDeDados: Select com WHERE
-```
-
----
-
-**RF20 – Visualização de Detalhes**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Solicitar detalhes por ID
-    Backend->>BancoDeDados: Select completo
-```
-
----
-
-**RF21 – Edição de Cultivo**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Atualizar cultivo
-    Backend->>BancoDeDados: Update cultivo
-```
-
----
-
-**RF22 – Exclusão de Cultivo**
-
-```mermaid
-sequenceDiagram
-    actor Administrador
-    participant Backend
-    participant BancoDeDados
-
-    Administrador->>Backend: Excluir cultivo
-    Backend->>BancoDeDados: Delete cascade
-```
-
----
-
-**RF23 – Relatório de Envio ao Laboratório**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Informar período
-    Backend->>BancoDeDados: Select envios BETWEEN datas
-```
-
----
-
-**RF24 – Relatório de Estoque**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Solicitar estoque
-    Backend->>BancoDeDados: SUM quantidades
-```
-
----
-
-**RF25 – Relatório de Clientes**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Solicitar clientes
-    Backend->>BancoDeDados: Select clientes
-```
-
----
-
-**RF26 – Registro de Cruzamento entre Plantas**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-
-    Usuario->>Backend: Iniciar cruzamento
-```
-
----
-
-**RF27 – Seleção da Planta Matriz**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-
-    Usuario->>Backend: Selecionar matriz
-```
-
----
-
-**RF28 – Seleção da Planta Doadora**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-
-    Usuario->>Backend: Selecionar doadora
-```
-
----
-
-**RF29 – Registro de Informações da Planta**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Inserir dados planta
-    Backend->>BancoDeDados: Salvar informações
-```
-
----
-
-**RF30 – Registro de Observações Fenotípicas**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Inserir características
-    Backend->>BancoDeDados: Salvar fenótipo
-```
-
----
-
-**RF31 – Identificação do Híbrido**
-
-```mermaid
-sequenceDiagram
-    participant Backend
-
-    Backend->>Backend: Gerar "Espécie A x Espécie B"
-```
-
----
-
-**RF32 – Registro do Cruzamento**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Salvar cruzamento
-    Backend->>BancoDeDados: Insert cruzamento
-```
-
----
-
-**RF33 – Status do Cruzamento**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Alterar status
-    Backend->>BancoDeDados: Update status
-```
-
----
-
-**RF34 – Tela de Relatórios**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-
-    Usuario->>Backend: Acessar módulo relatórios
-```
-
----
-
-**RF35 – Filtro por Período**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Informar datas
-    Backend->>BancoDeDados: Select BETWEEN
-```
-
----
-
-**RF36 – Relatório de Envios ao Laboratório**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Solicitar relatório envios
-    Backend->>BancoDeDados: Select cultivos enviados
-```
-
----
-
-**RF37 – Relatório de Estoque**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Solicitar inventário
-    Backend->>BancoDeDados: Agregar quantidades
-```
-
----
-
-**RF38 – Relatório de Cultivos**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Solicitar cultivos
-    Backend->>BancoDeDados: Select produção
-```
-
----
-
-**RF39 – Relatório de Clientes**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Solicitar diretório
-    Backend->>BancoDeDados: Select clientes
-```
-
----
-
-**RF40 – Filtros Avançados**
-
-```mermaid
-sequenceDiagram
-    actor Usuario
-    participant Backend
-    participant BancoDeDados
-
-    Usuario->>Backend: Aplicar múltiplos filtros
-    Backend->>BancoDeDados: Montar SQL dinâmica
-```
