@@ -5,8 +5,8 @@ flowchart LR
     classDef usecase fill:#fff9c4,stroke:#fbc02d,stroke-width:2px,color:#555
 
     %% Atores
-    F["👤 Operador (Funcionário)"]:::actor
-    A["👤 Administrador"]:::actor
+    F["Operador (Funcionário)"]:::actor
+    A["Administrador"]:::actor
 
     %% Herança (Administrador herda acessos do Operador)
     A -. "Herda de" .-> F
@@ -19,47 +19,47 @@ flowchart LR
         UC_Dash(["Acessar Dashboard (RF06)"]):::usecase
     end
 
-    subgraph Administracao ["Administração"]
+    subgraph Administracao ["Administração (Acesso Restrito)"]
         direction TB
         UC20(["Gerenciar Usuários e Acessos (RF02, RF03)"]):::usecase
-        UC_ExcCli(["Excluir Clientes (RF09)"]):::usecase
-        UC_ExcCul(["Excluir Cultivos (RF22)"]):::usecase
-        UC_ExcSem(["Excluir Sementes/Plantas (RF13)"]):::usecase
-        UC_ExcCru(["Excluir Cruzamentos (RF36)"]):::usecase
+        UC_ExcCli(["Excluir Clientes (RF07)"]):::usecase
+        UC_ExcCul(["Excluir Cultivos (RF13)"]):::usecase
+        UC_ExcSem(["Excluir Sementes/Plantas (RF08)"]):::usecase
+        UC_ExcCru(["Excluir Cruzamentos (RF18)"]):::usecase
     end
 
     subgraph Clientes ["3. Clientes"]
         direction TB
         UC3(["Cadastrar Cliente (RF07)"]):::usecase
-        UC4(["Editar e Listar Clientes (RF08, RF10)"]):::usecase
+        UC4(["Editar e Listar Clientes (RF07)"]):::usecase
     end
 
     subgraph Sementes ["4. Sementes / Plantas"]
         direction TB
-        UC7(["Cadastrar Semente/Planta (RF11)"]):::usecase
-        UC8(["Editar Sementes/Plantas (RF12)"]):::usecase
+        UC7(["Cadastrar Semente/Planta (RF08)"]):::usecase
+        UC8(["Editar Sementes/Plantas (RF08)"]):::usecase
     end
 
     subgraph Cultivo ["5. Cultivo"]
         direction TB
-        UC11(["Registrar Cultivo (RF14)"]):::usecase
-        UC12(["Registrar Retorno Lab (RF15)"]):::usecase
-        UC13(["Registrar Perdas (RF16)"]):::usecase
-        UC14(["Controle de Estoque e Listagem (RF17, RF18)"]):::usecase
-        UC15(["Pesquisar e Visualizar Detalhes (RF19, RF20)"]):::usecase
-        UC16(["Editar Cultivo (RF21)"]):::usecase
+        UC11(["Registrar Cultivo (RF09)"]):::usecase
+        UC12(["Registrar Retorno Lab (RF10)"]):::usecase
+        UC13(["Registrar Perdas (RF10)"]):::usecase
+        UC14(["Controle de Estoque e Listagem (RF11, RF12)"]):::usecase
+        UC15(["Pesquisar e Visualizar Detalhes (RF12)"]):::usecase
+        UC16(["Editar Cultivo (RF13)"]):::usecase
     end
 
     subgraph Relatorios ["6. Relatórios"]
         direction TB
-        UC19(["Gerar Relatórios Gerenciais (RF23, RF24, RF25, RF26, RF27, RF28)"]):::usecase
+        UC19(["Gerar Relatórios Gerenciais (RF14, RF15)"]):::usecase
     end
 
     subgraph Cruzamentos ["7. Cruzamentos Genéticos"]
         direction TB
-        UC18(["Registrar Cruzamento e Híbrido (RF29, RF34, RF35)"]):::usecase
-        UC21(["Selecionar Matriz e Doadora (RF30, RF31)"]):::usecase
-        UC22(["Registrar Info Fenotípicas (RF32)"]):::usecase
+        UC18(["Registrar Cruzamento e Híbrido (RF16, RF17)"]):::usecase
+        UC21(["Selecionar Matriz e Doadora (RF16)"]):::usecase
+        UC22(["Registrar Info Fenotípicas (RF16)"]):::usecase
     end
 
     %% Ligações do Funcionário (Operador)
