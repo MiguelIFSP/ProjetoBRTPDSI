@@ -106,7 +106,7 @@
 - **Ação:** Gerenciar cadastro de plantas.
 - **Pré-condição:** Código deve ser único.
 - **Pós-condição:** Plantas disponíveis para cultivo e cruzamentos.
-- **Efeitos colaterais:** Exclusão remove imagens associadas.
+- **Efeitos colaterais:** Exclusão de plantas é permitida apenas para Administrador e remove imagens associadas.
 
 ---
 
@@ -154,7 +154,7 @@
 ## RF12 – Consulta de cultivos
 - **Descrição:** O sistema deve permitir listar, visualizar detalhes e pesquisar cultivos por código ou espécie.
 - **Entradas:** Filtros de busca.
-- **Origem:** Usuário.
+- **Origem:** Operador ou Administrador.
 - **Saída:** Lista ou detalhe do cultivo.
 - **Destino:** Interface.
 - **Ação:** Consultar dados.
@@ -182,7 +182,7 @@
 ## RF14 – Geração de relatórios
 - **Descrição:** O sistema deve permitir gerar relatórios com filtros por período, espécie, cliente ou status.
 - **Entradas:** Parâmetros de filtro.
-- **Origem:** Usuário.
+- **Origem:** Operador ou Administrador.
 - **Saída:** Dados exibidos ou exportados.
 - **Destino:** Interface ou arquivo.
 - **Ação:** Gerar relatórios.
@@ -195,7 +195,7 @@
 ## RF15 – Tipos de relatórios
 - **Descrição:** O sistema deve disponibilizar relatórios de cultivos, estoque, envios ao laboratório e clientes.
 - **Entradas:** Seleção do tipo.
-- **Origem:** Usuário.
+- **Origem:** Operador ou Administrador.
 - **Saída:** Relatório correspondente.
 - **Destino:** Interface.
 - **Ação:** Selecionar fonte de dados.
@@ -236,10 +236,11 @@
 ## RF18 – Gerenciamento de cruzamentos
 - **Descrição:** O sistema deve permitir visualizar e excluir registros de cruzamentos.
 - **Entradas:** Ação do usuário.
-- **Origem:** Administrador ou Operador.
+- **Origem:** Operador ou Administrador.
 - **Saída:** Lista atualizada.
 - **Destino:** Banco de dados.
 - **Ação:** Consultar ou remover registro.
 - **Pré-condição:** Cruzamento existente.
 - **Pós-condição:** Dados atualizados.
-- **Efeitos colaterais:** Exclusão pode afetar rastreabilidade histórica.
+- **Efeitos colaterais:** Exclusão de cruzamentos é permitida apenas para Administrador e pode afetar rastreabilidade histórica.
+```
