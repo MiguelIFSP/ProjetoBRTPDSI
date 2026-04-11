@@ -1,447 +1,245 @@
 # 1. Autenticação de Usuários
 
-**RF01 – Autenticação de usuário**
--
-* **Descrição:** O sistema deve permitir que usuários cadastrados acessem o sistema utilizando e-mail e senha.
-* **Entradas:** E-mail e senha.
-* **Origem:** Usuário.
-* **Saída:** Liberação de acesso ou mensagem de erro.
-* **Destino:** Sistema (Dashboard inicial).
-* **Ação:** Validar credenciais no banco de dados.
-* **Pré-condição:** O usuário deve estar previamente cadastrado e ativo.
-* **Pós-condição:** Sessão do usuário é iniciada.
-* **Efeitos colaterais:** Inicia seção do usuário com os dados necessários para uso do sistema durante a execução.
-
-**RF02 – Cadastro de usuários**
--
-* **Descrição:** O sistema deve permitir o cadastro de novos usuários informando nome, e-mail, senha, nível de acesso e CPF.
-* **Entradas:** Nome, e-mail, senha, nível de acesso e CPF.
-* **Origem:** Administrador.
-* **Saída:** Mensagem de sucesso na criação.
-* **Destino:** Banco de dados.
-* **Ação:** Inserir novo registro de usuário.
-* **Pré-condição:** Os dados informados não podem estar cadastrados.
-* **Pós-condição:** Novo usuário disponível para login.
-* **Efeitos colaterais:** Nenhum.
-  
-**RF03 – Controle de níveis de acesso**
--
-* **Descrição:** O sistema deve permitir a definição de níveis de acesso (Administrador e Operador) para os usuários.
-* **Entradas:** Seleção do nível de acesso.
-* **Origem:** Administrador.
-* **Saída:** Permissões de menu e ações atualizadas.
-* **Destino:** Banco de dados (tabela de usuários).
-* **Ação:** Associar o papel (role) ao usuário.
-* **Pré-condição:** O usuário base deve existir.
-* **Pós-condição:** Funcionalidades da interface são restritas com base no nível.
-* **Efeitos colaterais:** Nenhum.
-
-**RF04 – Recuperação de senha**
--
-* **Descrição:** O sistema deve permitir que o usuário solicite a redefinição de senha através do e-mail cadastrado.
-* **Entradas:** E-mail cadastrado.
-* **Origem:** Usuário (não logado).
-* **Saída:** Envio de link de redefinição para o e-mail.
-* **Destino:** Servidor de e-mail e Banco de dados (token).
-* **Ação:** Gerar token temporário e enviar por e-mail.
-* **Pré-condição:** O e-mail deve existir na base de dados.
-* **Pós-condição:** Senha do usuário é alterada após uso do link.
-* **Efeitos colaterais:** A senha antiga é invalidada.
-
-**RF05 – Logout do sistema**
--
-* **Descrição:** O sistema deve permitir que o usuário encerre sua sessão de uso.
-* **Entradas:** Comando de clique em "Sair".
-* **Origem:** Usuário logado.
-* **Saída:** Redirecionamento para a tela de login.
-* **Destino:** Sistema (Frontend/Backend).
-* **Ação:** Invalidar o token ou sessão atual.
-* **Pré-condição:** O usuário deve estar logado.
-* **Pós-condição:** O sistema passa a exigir nova autenticação.
-* **Efeitos colaterais:** Nenhum.
+## RF01 – Autenticação de usuário
+- **Descrição:** O sistema deve permitir que usuários cadastrados acessem o sistema utilizando e-mail e senha.
+- **Entradas:** E-mail e senha.
+- **Origem:** Usuário.
+- **Saída:** Liberação de acesso ou mensagem de erro.
+- **Destino:** Dashboard inicial.
+- **Ação:** Validar credenciais.
+- **Pré-condição:** Usuário cadastrado e ativo.
+- **Pós-condição:** Sessão iniciada.
+- **Efeitos colaterais:** Armazenamento de sessão ativa.
 
 ---
 
-# 2. Tela Inicial / Navegação
-
-**RF06 – Dashboard do sistema**
--
-* **Descrição:** O sistema deve apresentar uma tela inicial contendo o menu de navegação para Sementes / Plantas, Clientes, Cultivo, Cruzamentos e Relatórios.
-* **Entradas:** Requisição de acesso após login.
-* **Origem:** Sistema.
-* **Saída:** Tela renderizada com menus ativos.
-* **Destino:** Interface do usuário.
-* **Ação:** Carregar interface baseada no nível de acesso.
-* **Pré-condição:** Usuário autenticado.
-* **Pós-condição:** O usuário pode navegar entre os módulos.
-* **Efeitos colaterais:** Nenhum.
+## RF02 – Cadastro de usuários
+- **Descrição:** O sistema deve permitir o cadastro de novos usuários com nome, e-mail, senha, nível de acesso e CPF.
+- **Entradas:** Nome, e-mail, senha, nível de acesso e CPF.
+- **Origem:** Administrador.
+- **Saída:** Confirmação de cadastro.
+- **Destino:** Banco de dados.
+- **Ação:** Registrar novo usuário.
+- **Pré-condição:** E-mail e CPF não podem estar duplicados.
+- **Pós-condição:** Usuário apto a acessar o sistema.
+- **Efeitos colaterais:** Nenhum.
 
 ---
 
-# 3. Cadastro de Clientes
-
-**RF07 – Cadastro de clientes**
--
-* **Descrição:** O sistema deve permitir o cadastro de clientes informando Nome/Razão Social, CPF/CNPJ, Telefone, E-mail, Cidade, Estado, Data de cadastro e Status.
-* **Entradas:** Dados pessoais e de contato do cliente.
-* **Origem:** Operador ou Administrador.
-* **Saída:** Confirmação de cadastro.
-* **Destino:** Banco de dados.
-* **Ação:** Gravar as informações do novo cliente.
-* **Pré-condição:** Os dados não deve estar previamente cadastrado.
-* **Pós-condição:** Cliente disponível para consultas e relatórios.
-* **Efeitos colaterais:** Nenhum.
-
-**RF08 – Edição de clientes**
--
-* **Descrição:** O sistema deve permitir a edição das informações de clientes cadastrados.
-* **Entradas:** Novos dados nos campos de cadastro.
-* **Origem:** Operador ou Administrador.
-* **Saída:** Confirmação de atualização.
-* **Destino:** Banco de dados.
-* **Ação:** Executar rotina de UPDATE nos dados do cliente.
-* **Pré-condição:** O cliente deve existir no sistema.
-* **Pós-condição:** Os dados do cliente são atualizados na base.
-* **Efeitos colaterais:** Nenhum.
-
-**RF09 – Exclusão de clientes**
--
-* **Descrição:** O sistema deve permitir a exclusão de clientes cadastrados.
-* **Entradas:** Comando de exclusão e ID do cliente.
-* **Origem:** Administrador.
-* **Saída:** Mensagem de confirmação de exclusão.
-* **Destino:** Banco de dados.
-* **Ação:** Remover o registro (ou aplicar exclusão lógica/inativação).
-* **Pré-condição:** O cliente deve existir e, opcionalmente, não possuir histórico financeiro pendente.
-* **Pós-condição:** O cliente não aparecerá mais nas listagens ativas.
-* **Efeitos colaterais:** Cascatas de exclusão em registros dependentes, se configurado.
-
-**RF10 – Listagem de clientes**
--  
-* **Descrição:** O sistema deve exibir uma lista com todos os clientes cadastrados.
-* **Entradas:** Requisição da tela de clientes.
-* **Origem:** Usuário.
-* **Saída:** Tabela contendo os registros.
-* **Destino:** Interface do usuário.
-* **Ação:** Realizar consulta (SELECT) no banco de dados.
-* **Pré-condição:** O usuário ter permissão para acessar o módulo.
-* **Pós-condição:** Os dados são exibidos na tela.
-* **Efeitos colaterais:** Nenhum.
+## RF03 – Controle de níveis de acesso
+- **Descrição:** O sistema deve restringir funcionalidades com base no nível de acesso (Administrador e Operador).
+- **Entradas:** Definição do nível no cadastro.
+- **Origem:** Administrador.
+- **Saída:** Permissões aplicadas na interface.
+- **Destino:** Sistema.
+- **Ação:** Aplicar regras de permissão.
+- **Pré-condição:** Usuário existente.
+- **Pós-condição:** Acesso controlado conforme perfil.
+- **Efeitos colaterais:** Nenhum.
 
 ---
 
-# 4. Cadastro de Sementes / Plantas
+## RF04 – Recuperação de senha
+- **Descrição:** O sistema deve permitir a redefinição de senha via e-mail.
+- **Entradas:** E-mail.
+- **Origem:** Usuário.
+- **Saída:** Envio de link de redefinição.
+- **Destino:** E-mail do usuário.
+- **Ação:** Gerar token temporário.
+- **Pré-condição:** E-mail cadastrado.
+- **Pós-condição:** Senha redefinida após validação.
+- **Efeitos colaterais:** Invalidação da senha anterior.
 
-**RF11 – Cadastro de Sementes ou Plantas**
--
-* **Descrição:** O sistema deve permitir o cadastro informando Código, Espécie, Descrição, Coleção e Fotos.
-* **Entradas:** Dados do item e upload de imagem.
-* **Origem:** Operador ou Administrador.
-* **Saída:** Confirmação de item salvo.
-* **Destino:** Banco de dados e Servidor de arquivos (para fotos).
-* **Ação:** Salvar metadados no banco e armazenar arquivos de imagem.
-* **Pré-condição:** Código identificador deve ser único.
-* **Pós-condição:** Semente/Cápsula fica disponível para vinculação a cultivos.
-* **Efeitos colaterais:** Consumo de espaço de armazenamento (fotos).
+---
 
-**RF12 – Edição de Sementes ou Plantas**
--
-* **Descrição:** O sistema deve permitir a edição dos dados cadastrados.
-* **Entradas:** Dados atualizados ou novas fotos.
-* **Origem:** Operador ou Administrador.
-* **Saída:** Confirmação de edição.
-* **Destino:** Banco de dados / Servidor de arquivos.
-* **Ação:** Atualizar registro correspondente.
-* **Pré-condição:** Item deve estar previamente cadastrado.
-* **Pós-condição:** Registro modificado no sistema.
-* **Efeitos colaterais:** Nenhum.
+## RF05 – Logout do sistema
+- **Descrição:** O sistema deve permitir o encerramento da sessão do usuário.
+- **Entradas:** Ação de logout.
+- **Origem:** Usuário.
+- **Saída:** Redirecionamento para login.
+- **Destino:** Sistema.
+- **Ação:** Encerrar sessão.
+- **Pré-condição:** Usuário autenticado.
+- **Pós-condição:** Sessão encerrada.
+- **Efeitos colaterais:** Nenhum.
 
-**RF13 – Exclusão de Sementes ou Plantas**
--
-* **Descrição:** O sistema deve permitir a exclusão de registros.
-* **Entradas:** ID do registro a ser excluído.
-* **Origem:** Administrador.
-* **Saída:** Confirmação de exclusão.
-* **Destino:** Banco de dados.
-* **Ação:** Remover registro e as fotos vinculadas.
-* **Pré-condição:** O item não deve estar em uso num processo ativo de cultivo.
-* **Pós-condição:** Semente/Cápsula removida da base.
-* **Efeitos colaterais:** Apagamento dos arquivos de imagem do servidor.
+---
+
+# 2. Navegação do Sistema
+
+## RF06 – Dashboard
+- **Descrição:** O sistema deve apresentar uma tela inicial com acesso aos módulos: Plantas, Clientes, Cultivo, Cruzamentos e Relatórios.
+- **Entradas:** Acesso após login.
+- **Origem:** Sistema.
+- **Saída:** Interface com menus disponíveis.
+- **Destino:** Usuário.
+- **Ação:** Carregar interface conforme permissões.
+- **Pré-condição:** Usuário autenticado.
+- **Pós-condição:** Navegação disponível.
+- **Efeitos colaterais:** Nenhum.
+
+---
+
+# 3. Gerenciamento de Clientes
+
+## RF07 – Gerenciamento de clientes
+- **Descrição:** O sistema deve permitir cadastrar, editar, visualizar, listar e inativar clientes.
+- **Entradas:** Nome/Razão Social, CPF/CNPJ, telefone, e-mail, cidade, estado e status.
+- **Origem:** Operador ou Administrador.
+- **Saída:** Confirmação das operações realizadas.
+- **Destino:** Banco de dados e interface.
+- **Ação:** Gerenciar dados de clientes.
+- **Pré-condição:** CPF/CNPJ não pode estar duplicado.
+- **Pós-condição:** Clientes disponíveis para uso no sistema.
+- **Efeitos colaterais:** Clientes inativados não aparecem como ativos nas listagens.
+
+---
+
+# 4. Gerenciamento de Plantas
+
+## RF08 – Gerenciamento de plantas
+- **Descrição:** O sistema deve permitir cadastrar, editar, visualizar, listar e excluir plantas.
+- **Entradas:** Código único, espécie, descrição, coleção e imagens.
+- **Origem:** Operador ou Administrador.
+- **Saída:** Confirmação das operações.
+- **Destino:** Banco de dados e armazenamento de arquivos.
+- **Ação:** Gerenciar cadastro de plantas.
+- **Pré-condição:** Código deve ser único.
+- **Pós-condição:** Plantas disponíveis para cultivo e cruzamentos.
+- **Efeitos colaterais:** Exclusão remove imagens associadas.
 
 ---
 
 # 5. Controle de Cultivo
 
-**RF14 – Registro de Cultivo**
--
-* **Descrição:** O sistema deve permitir o registro com Código, Espécie, Quantidade de cápsulas e Data de envio ao laboratório.
-* **Entradas:** Dados do lote de cultivo.
-* **Origem:** Operador ou Administrador.
-* **Saída:** Confirmação de registro de cultivo.
-* **Destino:** Banco de dados.
-* **Ação:** Inserir registro na tabela de cultivos.
-* **Pré-condição:** A espécie deve estar cadastrada (caso busque de uma lista).
-* **Pós-condição:** Lote de cultivo entra com status "Enviado ao laboratório".
-* **Efeitos colaterais:** Nenhum.
+## RF09 – Registro de cultivo
+- **Descrição:** O sistema deve permitir registrar um cultivo com código, planta associada, quantidade e data de envio ao laboratório.
+- **Entradas:** Dados do cultivo.
+- **Origem:** Operador ou Administrador.
+- **Saída:** Confirmação de registro.
+- **Destino:** Banco de dados.
+- **Ação:** Criar novo cultivo.
+- **Pré-condição:** Planta cadastrada.
+- **Pós-condição:** Cultivo registrado com status inicial "Enviado".
+- **Efeitos colaterais:** Nenhum.
 
-**RF15 – Registro de retorno do laboratório**
--
-* **Descrição:** O sistema deve permitir registrar o retorno de frascos para cada cultivo.
-* **Entradas:** Quantidade de frascos recebidos e data.
-* **Origem:** Usuário.
-* **Saída:** Atualização do status do cultivo.
-* **Destino:** Banco de dados.
-* **Ação:** Atualizar o estoque geral do cultivo e registrar a movimentação.
-* **Pré-condição:** O cultivo deve ter sido enviado ao laboratório previamente.
-* **Pós-condição:** Frascos são somados ao estoque disponível.
-* **Efeitos colaterais:** Mudança de status do lote de "Enviado" para "Em estoque".
+---
 
-**RF16 – Registro de perdas**
--
-* **Descrição:** O sistema deve permitir registrar a quantidade de perdas ocorridas.
-* **Entradas:** Quantidade perdida e motivo.
-* **Origem:** Usuário.
-* **Saída:** Confirmação do registro da perda.
-* **Destino:** Banco de dados.
-* **Ação:** Subtrair a quantidade do estoque geral e registrar log de perdas.
-* **Pré-condição:** Deve haver saldo positivo no estoque para a baixa.
-* **Pós-condição:** Estoque é recalculado.
-* **Efeitos colaterais:** Impacto nos relatórios de rendimento.
+## RF10 – Movimentações de cultivo
+- **Descrição:** O sistema deve registrar movimentações de entrada (retorno do laboratório) e saída (perdas).
+- **Entradas:** Quantidade, tipo de movimentação e data.
+- **Origem:** Operador ou Administrador.
+- **Saída:** Atualização do cultivo.
+- **Destino:** Banco de dados.
+- **Ação:** Registrar movimentação.
+- **Pré-condição:** Cultivo existente.
+- **Pós-condição:** Estoque atualizado.
+- **Efeitos colaterais:** Alteração de status do cultivo quando aplicável.
 
-**RF17 – Controle de estoque do cultivo**
--
-* **Descrição:** O sistema deve manter controle informando Estoque geral e Estoque disponível para venda.
-* **Entradas:** Movimentações de entrada e saídas/perdas.
-* **Origem:** Sistema (calculado automaticamente).
-* **Saída:** Exibição dos saldos atualizados.
-* **Destino:** Interface do usuário (Dashboard e listagens).
-* **Ação:** Calcular (Entradas - Perdas - Vendas).
-* **Pré-condição:** Existência de lotes retornados do laboratório.
-* **Pós-condição:** Os números refletem a realidade física do orquidário.
-* **Efeitos colaterais:** Nenhum.
+---
 
-**RF18 – Listagem de cultivos**
--
-* **Descrição:** O sistema deve apresentar uma listagem contendo os registros de cultivo com opção para ver os detalhes.
-* **Entradas:** Requisição da tela.
-* **Origem:** Usuário.
-* **Saída:** Tabela com Código, Espécie, Envios, Retornos, Perdas e Estoques.
-* **Destino:** Interface do usuário.
-* **Ação:** Consultar e consolidar dados.
-* **Pré-condição:** Acesso ao módulo.
-* **Pós-condição:** Dados visualizados com sucesso.
-* **Efeitos colaterais:** Nenhum.
+## RF11 – Controle de estoque
+- **Descrição:** O sistema deve calcular automaticamente o estoque geral e disponível.
+- **Entradas:** Movimentações de entrada e saída.
+- **Origem:** Sistema.
+- **Saída:** Valores atualizados de estoque.
+- **Destino:** Interface.
+- **Ação:** Calcular saldo (Entradas - Saídas).
+- **Pré-condição:** Existência de movimentações registradas.
+- **Pós-condição:** Estoque consistente.
+- **Efeitos colaterais:** Impacto em relatórios.
 
-**RF19 – Pesquisa de cultivos**
--
-* **Descrição:** O sistema deve permitir pesquisar cultivos por Código, Espécie e Local.
-* **Entradas:** Termo de busca e filtro selecionado.
-* **Origem:** Usuário.
-* **Saída:** Lista filtrada na tela.
-* **Destino:** Sistema (Frontend/Backend).
-* **Ação:** Aplicar filtros na consulta SQL.
-* **Pré-condição:** Existência de registros na base.
-* **Pós-condição:** Interface apresenta resultados relevantes à busca.
-* **Efeitos colaterais:** Nenhum.
+---
 
-**RF20 – Visualização de detalhes**
--
-* **Descrição:** O sistema deve permitir visualizar os detalhes completos de um cultivo cadastrado.
-* **Entradas:** Clique sobre um registro específico.
-* **Origem:** Usuário.
-* **Saída:** Tela com informações detalhadas e histórico.
-* **Destino:** Interface do usuário.
-* **Ação:** Buscar todas as relações daquele ID de cultivo.
-* **Pré-condição:** O cultivo deve existir.
-* **Pós-condição:** Histórico completo em exibição.
-* **Efeitos colaterais:** Nenhum.
+## RF12 – Consulta de cultivos
+- **Descrição:** O sistema deve permitir listar, visualizar detalhes e pesquisar cultivos por código ou espécie.
+- **Entradas:** Filtros de busca.
+- **Origem:** Usuário.
+- **Saída:** Lista ou detalhe do cultivo.
+- **Destino:** Interface.
+- **Ação:** Consultar dados.
+- **Pré-condição:** Acesso ao módulo.
+- **Pós-condição:** Dados exibidos.
+- **Efeitos colaterais:** Nenhum.
 
-**RF21 – Edição de cultivo**
--
-* **Descrição:** O sistema deve permitir editar as informações de cultivos cadastrados.
-* **Entradas:** Dados textuais, datas ou quantidades corrigidas.
-* **Origem:** Usuário.
-* **Saída:** Confirmação da alteração.
-* **Destino:** Banco de dados.
-* **Ação:** Atualizar o registro.
-* **Pré-condição:** Registro não pode estar finalizado/fechado (dependendo da regra de negócio).
-* **Pós-condição:** Informações atualizadas.
-* **Efeitos colaterais:** Recálculo automático de estoque se as quantidades forem alteradas.
+---
 
-**RF22 – Exclusão de cultivo**
--
-* **Descrição:** O sistema deve permitir excluir registros de cultivos.
-* **Entradas:** Comando de exclusão e confirmação.
-* **Origem:** Administrador.
-* **Saída:** Remoção da tela.
-* **Destino:** Banco de dados.
-* **Ação:** Deletar cultivo e movimentações filhas (Cascade).
-* **Pré-condição:** O usuário deve ter permissões altas de exclusão.
-* **Pós-condição:** Cultivo removido permanentemente.
-* **Efeitos colaterais:** O estoque global daquela espécie será impactado.
+## RF13 – Manutenção de cultivo
+- **Descrição:** O sistema deve permitir editar ou inativar cultivos.
+- **Entradas:** Dados atualizados ou ação de inativação.
+- **Origem:** Operador ou Administrador.
+- **Saída:** Confirmação da operação.
+- **Destino:** Banco de dados.
+- **Ação:** Atualizar ou inativar cultivo.
+- **Pré-condição:** Cultivo não finalizado.
+- **Pós-condição:** Dados atualizados ou cultivo inativo.
+- **Efeitos colaterais:** Recalculo de estoque, se aplicável.
 
 ---
 
 # 6. Relatórios
 
-**RF23 – Tela de relatórios**
--
-* **Descrição:** O sistema deve apresentar uma tela específica para geração e visualização de relatórios gerenciais.
-* **Entradas:** Acesso ao módulo.
-* **Origem:** Usuário.
-* **Saída:** Painel de opções de relatórios.
-* **Destino:** Interface.
-* **Ação:** Carregar tela principal de Relatórios.
-* **Pré-condição:** Permissão de acesso a relatórios.
-* **Pós-condição:** O usuário visualiza as categorias de relatórios disponíveis.
-* **Efeitos colaterais:** Nenhum.
-
-**RF24 – Filtragem**
--
-* **Descrição:** O sistema deve permitir que os relatórios sejam filtrados por data ou ID ou demais necessários.
-* **Entradas:** Datas/IDs/etc.
-* **Origem:** Usuário.
-* **Saída:** Dados restritos ao escopo fornecido.
-* **Destino:** Query do Banco de Dados.
-* **Ação:** Adicionar cláusula WHERE na consulta SQL.
-* **Pré-condição:** As entradas de filtragem devem ser válidas.
-* **Pós-condição:** O relatório é refinado com precisão.
-* **Efeitos colaterais:** Nenhum.
-
-**RF25 – Relatório de envios ao laboratório**
--
-* **Descrição:** O sistema deve permitir gerar relatórios contendo registros de envio de cápsulas ao laboratório.
-* **Entradas:** Período ou laboratório (opcional).
-* **Origem:** Usuário.
-* **Saída:** Lista de lotes externos.
-* **Destino:** Tela ou arquivo exportável.
-* **Ação:** Consultar tabela de cultivos com status correspondente.
-* **Pré-condição:** Nenhuma.
-* **Pós-condição:** Relatório gerado.
-* **Efeitos colaterais:** Nenhum.
-
-**RF26 – Relatório de estoque**
--
-* **Descrição:** O sistema deve permitir gerar relatórios contendo a quantidade atual de frascos e mudas disponíveis.
-* **Entradas:** Filtro por espécie ou geral.
-* **Origem:** Usuário.
-* **Saída:** Tabela de inventário.
-* **Destino:** Interface ou impressão.
-* **Ação:** Agregar quantidades por produto.
-* **Pré-condição:** Nenhuma.
-* **Pós-condição:** Relatório gerado.
-* **Efeitos colaterais:** Nenhum.
-
-**RF27 – Relatório de cultivos**
--
-* **Descrição:** O sistema deve permitir gerar relatórios contendo informações sobre os cultivos registrados.
-* **Entradas:** Filtros de status de cultivo.
-* **Origem:** Usuário.
-* **Saída:** Dados analíticos sobre os processos de cultivo em andamento.
-* **Destino:** Visualização.
-* **Ação:** Compilar dados da área de produção.
-* **Pré-condição:** Nenhuma.
-* **Pós-condição:** Relatório gerado.
-* **Efeitos colaterais:** Nenhum.
-
-**RF28 – Relatório de clientes**
--
-* **Descrição:** O sistema deve permitir gerar relatórios contendo os clientes cadastrados no sistema.
-* **Entradas:** Nenhum / Estado / Cidade.
-* **Origem:** Usuário.
-* **Saída:** Diretório de clientes.
-* **Destino:** Tela.
-* **Ação:** Extrair base de contatos.
-* **Pré-condição:** Nenhuma.
-* **Pós-condição:** Relatório gerado.
-* **Efeitos colaterais:** Nenhum.
-
-# 7. Registro de Cruzamentos Genéticos
-
-**RF29 – Registro de cruzamento entre plantas**
--
-* **Descrição:** O sistema deve permitir registrar cruzamentos genéticos definindo planta matriz e doadora de pólen.
-* **Entradas:** Comando para iniciar novo cruzamento.
-* **Origem:** Usuário.
-* **Saída:** Formulário de registro aberto.
-* **Destino:** Interface.
-* **Ação:** Preparar a tela para inserção de dados.
-* **Pré-condição:** Plantas devem existir no banco.
-* **Pós-condição:** Processo de cruzamento iniciado.
-* **Efeitos colaterais:** Nenhum.
-
-**RF30 – Seleção da planta matriz**
--
-* **Descrição:** O sistema deve permitir selecionar uma planta como planta matriz (recebedora).
-* **Entradas:** Busca/Seleção da planta no sistema.
-* **Origem:** Usuário.
-* **Saída:** Planta vinculada ao campo 'Matriz'.
-* **Destino:** Formulário de Cruzamento.
-* **Ação:** Associar a planta selecionada ao papel de Matriz.
-* **Pré-condição:** A planta deve existir no sistema.
-* **Pós-condição:** Formulário preenchido com a origem matriz.
-* **Efeitos colaterais:** Nenhum.
-
-**RF31 – Seleção da planta doadora**
--
-* **Descrição:** O sistema deve permitir selecionar uma planta como planta doadora (pólen).
-* **Entradas:** Busca/Seleção da planta no sistema.
-* **Origem:** Usuário.
-* **Saída:** Planta vinculada ao campo 'Doadora'.
-* **Destino:** Formulário de Cruzamento.
-* **Ação:** Associar a planta ao papel de Doadora.
-* **Pré-condição:** Caso a planta matriz seja a mesma da planta doadora, requisitar confirmação.
-* **Pós-condição:** Ambas as partes do cruzamento estão definidas.
-* **Efeitos colaterais:** Nenhum.
-
-**RF32 – Registro de informações da planta**
--
-* **Descrição:** O sistema deve permitir registrar ID, Espécie, Data de floração e Observações fenotípicas de cada planta.
-* **Entradas:** Dados sobre a planta.
-* **Origem:** Usuário.
-* **Saída:** Dados associados ao registro da planta.
-* **Destino:** Banco de dados.
-* **Ação:** Salvar metadados biológicos da planta.
-* **Pré-condição:** A planta deve estar cadastrada no sistema.
-* **Pós-condição:** Histórico genético enriquecido.
-* **Efeitos colaterais:** Nenhum.
-
-**RF34 – Identificação do híbrido**
--
-* **Descrição:** O sistema deve gerar automaticamente a identificação do híbrido (Planta Matriz x Planta Doadora).
-* **Entradas:** Nomes científicos das plantas selecionadas (RF30 e RF31).
-* **Origem:** Sistema.
-* **Saída:** String concatenada "Espécie A x Espécie B".
-* **Destino:** Campo de Nome do Híbrido no formulário e Banco de dados.
-* **Ação:** Concatenar automaticamente as strings seguindo o padrão botânico.
-* **Pré-condição:** Matriz e Doadora devem ter suas espécies preenchidas.
-* **Pós-condição:** Nome padronizado é garantido no banco.
-* **Efeitos colaterais:** Evita erros de digitação na nomenclatura.
-
-**RF35 – Registro do cruzamento**
--
-* **Descrição:** O sistema deve permitir registrar e armazenar todas as informações do cruzamento realizado.
-* **Entradas:** Comando de submissão do formulário.
-* **Origem:** Usuário.
-* **Saída:** Confirmação de cruzamento salvo.
-* **Destino:** Banco de dados.
-* **Ação:** Validar dados e inserir na tabela de cruzamentos.
-* **Pré-condição:** Todos os campos obrigatórios devem estar preenchidos.
-* **Pós-condição:** Novo projeto genético cadastrado.
-* **Efeitos colaterais:** Geração de um ID único para o cruzamento.
-
-**RF36 – Exclusão de cruzamento**
--
-* **Descrição:** O sistema deve permitir excluir registros de Cruzamento.
-* **Entradas:** Comando de exclusão e confirmação.
-* **Origem:** Administrador.
-* **Saída:** Remoção da tela.
-* **Destino:** Banco de dados.
-* **Ação:** Deletar cruzamento e movimentações filhas (Cascade).
-* **Pré-condição:** O usuário deve ter permissões altas de exclusão.
-* **Pós-condição:** Cruzamento removido permanentemente.
-* **Efeitos colaterais:** O estoque global daquele cruzamento será impactado.
-
+## RF14 – Geração de relatórios
+- **Descrição:** O sistema deve permitir gerar relatórios com filtros por período, espécie, cliente ou status.
+- **Entradas:** Parâmetros de filtro.
+- **Origem:** Usuário.
+- **Saída:** Dados exibidos ou exportados.
+- **Destino:** Interface ou arquivo.
+- **Ação:** Gerar relatórios.
+- **Pré-condição:** Permissão de acesso.
+- **Pós-condição:** Relatório disponível.
+- **Efeitos colaterais:** Nenhum.
 
 ---
 
+## RF15 – Tipos de relatórios
+- **Descrição:** O sistema deve disponibilizar relatórios de cultivos, estoque, envios ao laboratório e clientes.
+- **Entradas:** Seleção do tipo.
+- **Origem:** Usuário.
+- **Saída:** Relatório correspondente.
+- **Destino:** Interface.
+- **Ação:** Selecionar fonte de dados.
+- **Pré-condição:** Nenhuma.
+- **Pós-condição:** Relatório exibido.
+- **Efeitos colaterais:** Nenhum.
+
+---
+
+# 7. Cruzamentos Genéticos
+
+## RF16 – Registro de cruzamentos
+- **Descrição:** O sistema deve permitir registrar cruzamentos entre plantas, definindo planta matriz e doadora, além de informações complementares.
+- **Entradas:** Seleção das plantas e dados adicionais.
+- **Origem:** Operador ou Administrador.
+- **Saída:** Confirmação do registro.
+- **Destino:** Banco de dados.
+- **Ação:** Criar cruzamento.
+- **Pré-condição:** Plantas cadastradas.
+- **Pós-condição:** Cruzamento registrado.
+- **Efeitos colaterais:** Geração de identificador único.
+
+---
+
+## RF17 – Identificação automática de híbrido
+- **Descrição:** O sistema deve gerar automaticamente o nome do híbrido com base nas plantas selecionadas.
+- **Entradas:** Espécies das plantas.
+- **Origem:** Sistema.
+- **Saída:** Nome do híbrido (A x B).
+- **Destino:** Banco de dados e interface.
+- **Ação:** Concatenar nomes.
+- **Pré-condição:** Plantas definidas.
+- **Pós-condição:** Nome padronizado.
+- **Efeitos colaterais:** Redução de erros de nomenclatura.
+
+---
+
+## RF18 – Gerenciamento de cruzamentos
+- **Descrição:** O sistema deve permitir visualizar e excluir registros de cruzamentos.
+- **Entradas:** Ação do usuário.
+- **Origem:** Administrador ou Operador.
+- **Saída:** Lista atualizada.
+- **Destino:** Banco de dados.
+- **Ação:** Consultar ou remover registro.
+- **Pré-condição:** Cruzamento existente.
+- **Pós-condição:** Dados atualizados.
+- **Efeitos colaterais:** Exclusão pode afetar rastreabilidade histórica.
