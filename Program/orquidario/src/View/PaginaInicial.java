@@ -64,12 +64,28 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlSeparador = new javax.swing.JPanel();
         lblSistemaGestao = new javax.swing.JLabel();
         lblControleSementesClientes = new javax.swing.JLabel();
-        pnlLinhaDecorativa1 = new javax.swing.JPanel();
+        pnlLinhaDecorativa = new javax.swing.JPanel();
         pnlBotoesTelas = new javax.swing.JPanel();
         pnlBtnSementes = new javax.swing.JPanel();
         lblImagem = new javax.swing.JLabel();
-        lblTitulo = new javax.swing.JLabel();
-        lblSubtitulo = new javax.swing.JLabel();
+        lblTituloBtnSementes = new javax.swing.JLabel();
+        lblSubtituloBtnSementes = new javax.swing.JLabel();
+        pnlBtnCultivos = new javax.swing.JPanel();
+        lblImagem1 = new javax.swing.JLabel();
+        lblTituloBtnCultivos = new javax.swing.JLabel();
+        lblSubtituloBtnCultivos = new javax.swing.JLabel();
+        pnlBtnCruzamentos = new javax.swing.JPanel();
+        lblImagem2 = new javax.swing.JLabel();
+        lblTituloBtnCruzamentos = new javax.swing.JLabel();
+        lblSubtituloBtnCruzamentos = new javax.swing.JLabel();
+        pnlBtnClientes = new javax.swing.JPanel();
+        lblImagem3 = new javax.swing.JLabel();
+        lblTituloBtnClientes = new javax.swing.JLabel();
+        lblSubtituloBtnClientes = new javax.swing.JLabel();
+        pnlBtnRelatorios = new javax.swing.JPanel();
+        lblImagem4 = new javax.swing.JLabel();
+        lblTituloBtnRelatorios = new javax.swing.JLabel();
+        lblSubtituloBtnRelatorios = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(10, 10, 10));
@@ -81,8 +97,9 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBackground.setBackground(new java.awt.Color(10, 10, 10));
         pnlBackground.setAlignmentX(0.0F);
         pnlBackground.setAlignmentY(0.0F);
-        pnlBackground.setMinimumSize(new java.awt.Dimension(1280, 720));
+        pnlBackground.setMinimumSize(new java.awt.Dimension(1380, 720));
         pnlBackground.setName("pnlBackground"); // NOI18N
+        pnlBackground.setPreferredSize(new java.awt.Dimension(1380, 523));
         pnlBackground.setLayout(new java.awt.BorderLayout());
 
         pnlLogo.setBackground(new java.awt.Color(10, 10, 10));
@@ -96,12 +113,13 @@ public class PaginaInicial extends javax.swing.JFrame {
         lblLogo.setMaximumSize(new java.awt.Dimension(256, 256));
         lblLogo.setMinimumSize(new java.awt.Dimension(256, 256));
         lblLogo.setName("lblLogo"); // NOI18N
+        lblLogo.setPreferredSize(new java.awt.Dimension(256, 256));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(0, 0, 10, 0);
+        gridBagConstraints.insets = new java.awt.Insets(30, 0, 10, 0);
         pnlLogo.add(lblLogo, gridBagConstraints);
 
         pnlSeparador.setBackground(new java.awt.Color(217, 175, 55));
@@ -142,24 +160,24 @@ public class PaginaInicial extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(20, 0, 8, 0);
         pnlLogo.add(lblControleSementesClientes, gridBagConstraints);
 
-        pnlLinhaDecorativa1.setBackground(new java.awt.Color(217, 175, 55));
-        pnlLinhaDecorativa1.setMinimumSize(new java.awt.Dimension(80, 10));
+        pnlLinhaDecorativa.setBackground(new java.awt.Color(217, 175, 55));
+        pnlLinhaDecorativa.setMinimumSize(new java.awt.Dimension(80, 10));
 
-        javax.swing.GroupLayout pnlLinhaDecorativa1Layout = new javax.swing.GroupLayout(pnlLinhaDecorativa1);
-        pnlLinhaDecorativa1.setLayout(pnlLinhaDecorativa1Layout);
-        pnlLinhaDecorativa1Layout.setHorizontalGroup(
-            pnlLinhaDecorativa1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout pnlLinhaDecorativaLayout = new javax.swing.GroupLayout(pnlLinhaDecorativa);
+        pnlLinhaDecorativa.setLayout(pnlLinhaDecorativaLayout);
+        pnlLinhaDecorativaLayout.setHorizontalGroup(
+            pnlLinhaDecorativaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 80, Short.MAX_VALUE)
         );
-        pnlLinhaDecorativa1Layout.setVerticalGroup(
-            pnlLinhaDecorativa1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        pnlLinhaDecorativaLayout.setVerticalGroup(
+            pnlLinhaDecorativaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 10, Short.MAX_VALUE)
         );
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 5;
-        pnlLogo.add(pnlLinhaDecorativa1, gridBagConstraints);
+        pnlLogo.add(pnlLinhaDecorativa, gridBagConstraints);
 
         pnlBotoesTelas.setBackground(new java.awt.Color(10, 10, 10));
         pnlBotoesTelas.setLayout(new java.awt.GridBagLayout());
@@ -167,7 +185,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnSementes.setBackground(new java.awt.Color(10, 10, 10));
         pnlBtnSementes.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         pnlBtnSementes.setMaximumSize(new java.awt.Dimension(300, 300));
-        pnlBtnSementes.setMinimumSize(new java.awt.Dimension(250, 250));
+        pnlBtnSementes.setMinimumSize(new java.awt.Dimension(200, 200));
         pnlBtnSementes.setPreferredSize(new java.awt.Dimension(250, 250));
         pnlBtnSementes.setLayout(new java.awt.GridBagLayout());
 
@@ -179,23 +197,166 @@ public class PaginaInicial extends javax.swing.JFrame {
         gridBagConstraints.gridy = 0;
         pnlBtnSementes.add(lblImagem, gridBagConstraints);
 
-        lblTitulo.setForeground(new java.awt.Color(212, 175, 55));
-        lblTitulo.setText("Sementes");
+        lblTituloBtnSementes.setForeground(new java.awt.Color(212, 175, 55));
+        lblTituloBtnSementes.setText("Sementes / Plantas");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
         gridBagConstraints.insets = new java.awt.Insets(12, 0, 0, 0);
-        pnlBtnSementes.add(lblTitulo, gridBagConstraints);
+        pnlBtnSementes.add(lblTituloBtnSementes, gridBagConstraints);
 
-        lblSubtitulo.setForeground(new java.awt.Color(212, 175, 55));
-        lblSubtitulo.setText("Gerenciar catálogo de sementes e espécies");
+        lblSubtituloBtnSementes.setForeground(new java.awt.Color(212, 175, 55));
+        lblSubtituloBtnSementes.setText("Gerenciar catálogo de sementes e espécies");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
         gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 0);
-        pnlBtnSementes.add(lblSubtitulo, gridBagConstraints);
+        pnlBtnSementes.add(lblSubtituloBtnSementes, gridBagConstraints);
 
-        pnlBotoesTelas.add(pnlBtnSementes, new java.awt.GridBagConstraints());
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_END;
+        gridBagConstraints.insets = new java.awt.Insets(20, 20, 20, 10);
+        pnlBotoesTelas.add(pnlBtnSementes, gridBagConstraints);
+
+        pnlBtnCultivos.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBtnCultivos.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        pnlBtnCultivos.setMaximumSize(new java.awt.Dimension(300, 300));
+        pnlBtnCultivos.setMinimumSize(new java.awt.Dimension(200, 200));
+        pnlBtnCultivos.setPreferredSize(new java.awt.Dimension(250, 250));
+        pnlBtnCultivos.setLayout(new java.awt.GridBagLayout());
+
+        lblImagem1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo128.jpg"))); // NOI18N
+        lblImagem1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lblImagem1.setIconTextGap(0);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        pnlBtnCultivos.add(lblImagem1, gridBagConstraints);
+
+        lblTituloBtnCultivos.setForeground(new java.awt.Color(212, 175, 55));
+        lblTituloBtnCultivos.setText("Cultivos");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.insets = new java.awt.Insets(12, 0, 0, 0);
+        pnlBtnCultivos.add(lblTituloBtnCultivos, gridBagConstraints);
+
+        lblSubtituloBtnCultivos.setForeground(new java.awt.Color(212, 175, 55));
+        lblSubtituloBtnCultivos.setText("Cadastrar e acompanhar o cultivo das plantas");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 0);
+        pnlBtnCultivos.add(lblSubtituloBtnCultivos, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.insets = new java.awt.Insets(20, 10, 20, 10);
+        pnlBotoesTelas.add(pnlBtnCultivos, gridBagConstraints);
+
+        pnlBtnCruzamentos.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBtnCruzamentos.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        pnlBtnCruzamentos.setMaximumSize(new java.awt.Dimension(300, 300));
+        pnlBtnCruzamentos.setMinimumSize(new java.awt.Dimension(200, 200));
+        pnlBtnCruzamentos.setPreferredSize(new java.awt.Dimension(250, 250));
+        pnlBtnCruzamentos.setLayout(new java.awt.GridBagLayout());
+
+        lblImagem2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo128.jpg"))); // NOI18N
+        lblImagem2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lblImagem2.setIconTextGap(0);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        pnlBtnCruzamentos.add(lblImagem2, gridBagConstraints);
+
+        lblTituloBtnCruzamentos.setForeground(new java.awt.Color(212, 175, 55));
+        lblTituloBtnCruzamentos.setText("Cruzamentos");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.insets = new java.awt.Insets(12, 0, 0, 0);
+        pnlBtnCruzamentos.add(lblTituloBtnCruzamentos, gridBagConstraints);
+
+        lblSubtituloBtnCruzamentos.setForeground(new java.awt.Color(212, 175, 55));
+        lblSubtituloBtnCruzamentos.setText("Cadastrar e gerenciar cruzamentos genéticos");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 0);
+        pnlBtnCruzamentos.add(lblSubtituloBtnCruzamentos, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.insets = new java.awt.Insets(20, 10, 20, 10);
+        pnlBotoesTelas.add(pnlBtnCruzamentos, gridBagConstraints);
+
+        pnlBtnClientes.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBtnClientes.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        pnlBtnClientes.setMaximumSize(new java.awt.Dimension(300, 300));
+        pnlBtnClientes.setMinimumSize(new java.awt.Dimension(200, 200));
+        pnlBtnClientes.setPreferredSize(new java.awt.Dimension(250, 250));
+        pnlBtnClientes.setLayout(new java.awt.GridBagLayout());
+
+        lblImagem3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo128.jpg"))); // NOI18N
+        lblImagem3.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lblImagem3.setIconTextGap(0);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        pnlBtnClientes.add(lblImagem3, gridBagConstraints);
+
+        lblTituloBtnClientes.setForeground(new java.awt.Color(212, 175, 55));
+        lblTituloBtnClientes.setText("Clientes");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.insets = new java.awt.Insets(12, 0, 0, 0);
+        pnlBtnClientes.add(lblTituloBtnClientes, gridBagConstraints);
+
+        lblSubtituloBtnClientes.setForeground(new java.awt.Color(212, 175, 55));
+        lblSubtituloBtnClientes.setText("Cadastro e gestão de Clientes");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 0);
+        pnlBtnClientes.add(lblSubtituloBtnClientes, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.insets = new java.awt.Insets(20, 10, 20, 10);
+        pnlBotoesTelas.add(pnlBtnClientes, gridBagConstraints);
+
+        pnlBtnRelatorios.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBtnRelatorios.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        pnlBtnRelatorios.setMaximumSize(new java.awt.Dimension(300, 300));
+        pnlBtnRelatorios.setMinimumSize(new java.awt.Dimension(200, 200));
+        pnlBtnRelatorios.setPreferredSize(new java.awt.Dimension(250, 250));
+        pnlBtnRelatorios.setLayout(new java.awt.GridBagLayout());
+
+        lblImagem4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo128.jpg"))); // NOI18N
+        lblImagem4.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lblImagem4.setIconTextGap(0);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        pnlBtnRelatorios.add(lblImagem4, gridBagConstraints);
+
+        lblTituloBtnRelatorios.setForeground(new java.awt.Color(212, 175, 55));
+        lblTituloBtnRelatorios.setText("Relatórios");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.insets = new java.awt.Insets(12, 0, 0, 0);
+        pnlBtnRelatorios.add(lblTituloBtnRelatorios, gridBagConstraints);
+
+        lblSubtituloBtnRelatorios.setForeground(new java.awt.Color(212, 175, 55));
+        lblSubtituloBtnRelatorios.setText("Visualizar Estatísticas");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 0);
+        pnlBtnRelatorios.add(lblSubtituloBtnRelatorios, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.insets = new java.awt.Insets(20, 10, 20, 20);
+        pnlBotoesTelas.add(pnlBtnRelatorios, gridBagConstraints);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -218,7 +379,7 @@ public class PaginaInicial extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(41, 41, 41)
                 .addComponent(pnlBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(133, Short.MAX_VALUE))
+                .addContainerGap(93, Short.MAX_VALUE))
         );
 
         pack();
@@ -252,14 +413,30 @@ public class PaginaInicial extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel lblControleSementesClientes;
     private javax.swing.JLabel lblImagem;
+    private javax.swing.JLabel lblImagem1;
+    private javax.swing.JLabel lblImagem2;
+    private javax.swing.JLabel lblImagem3;
+    private javax.swing.JLabel lblImagem4;
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblSistemaGestao;
-    private javax.swing.JLabel lblSubtitulo;
-    private javax.swing.JLabel lblTitulo;
+    private javax.swing.JLabel lblSubtituloBtnClientes;
+    private javax.swing.JLabel lblSubtituloBtnCruzamentos;
+    private javax.swing.JLabel lblSubtituloBtnCultivos;
+    private javax.swing.JLabel lblSubtituloBtnRelatorios;
+    private javax.swing.JLabel lblSubtituloBtnSementes;
+    private javax.swing.JLabel lblTituloBtnClientes;
+    private javax.swing.JLabel lblTituloBtnCruzamentos;
+    private javax.swing.JLabel lblTituloBtnCultivos;
+    private javax.swing.JLabel lblTituloBtnRelatorios;
+    private javax.swing.JLabel lblTituloBtnSementes;
     private javax.swing.JPanel pnlBackground;
     private javax.swing.JPanel pnlBotoesTelas;
+    private javax.swing.JPanel pnlBtnClientes;
+    private javax.swing.JPanel pnlBtnCruzamentos;
+    private javax.swing.JPanel pnlBtnCultivos;
+    private javax.swing.JPanel pnlBtnRelatorios;
     private javax.swing.JPanel pnlBtnSementes;
-    private javax.swing.JPanel pnlLinhaDecorativa1;
+    private javax.swing.JPanel pnlLinhaDecorativa;
     private javax.swing.JPanel pnlLogo;
     private javax.swing.JPanel pnlSeparador;
     // End of variables declaration//GEN-END:variables
