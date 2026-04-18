@@ -28,11 +28,25 @@ public class PaginaInicial extends javax.swing.JFrame {
             
             // 3. Deriva a fonte para o tamanho e estilo desejados (ex: 36f é o tamanho em float)
             Font fonteTitulo = fontePFBase.deriveFont(Font.BOLD, 48f);
-            Font fonteSubtitulo = fonteMSBase.deriveFont(Font.PLAIN, 17.25f);
+            Font fonteSubtitulo = fonteMSBase.deriveFont(Font.BOLD, 17.25f);
             
             // 4. Aplica aos seus JLabels (substitua pelos nomes reais das suas variáveis)
             lblSistemaGestao.setFont(fonteTitulo);
             lblControleSementesClientes.setFont(fonteSubtitulo);
+            
+            Font fonteTituloBotoes = fontePFBase.deriveFont(Font.BOLD, 15f);
+            lblTituloBtnSementes.setFont(fonteTituloBotoes);
+            lblTituloBtnCultivos.setFont(fonteTituloBotoes);
+            lblTituloBtnCruzamentos.setFont(fonteTituloBotoes);
+            lblTituloBtnClientes.setFont(fonteTituloBotoes);
+            lblTituloBtnRelatorios.setFont(fonteTituloBotoes);
+            
+            Font fonteSubtituloBotoes = fonteMSBase.deriveFont(Font.BOLD, 10f);
+            lblSubtituloBtnSementes.setFont(fonteSubtituloBotoes);
+            lblSubtituloBtnCultivos.setFont(fonteSubtituloBotoes);
+            lblSubtituloBtnCruzamentos.setFont(fonteSubtituloBotoes);
+            lblSubtituloBtnClientes.setFont(fonteSubtituloBotoes);
+            lblSubtituloBtnRelatorios.setFont(fonteSubtituloBotoes);
             
         } catch (Exception e) {
             System.err.println("Erro ao carregar a fonte: " + e.getMessage());
@@ -103,12 +117,15 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBackground.setLayout(new java.awt.BorderLayout());
 
         pnlLogo.setBackground(new java.awt.Color(10, 10, 10));
-        pnlLogo.setMinimumSize(new java.awt.Dimension(256, 163));
+        pnlLogo.setMinimumSize(new java.awt.Dimension(256, 256));
         pnlLogo.setName("pnlLogo"); // NOI18N
+        pnlLogo.setPreferredSize(new java.awt.Dimension(1370, 800));
         pnlLogo.setLayout(new java.awt.GridBagLayout());
 
         lblLogo.setBackground(new java.awt.Color(10, 10, 10));
+        lblLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo256.jpg"))); // NOI18N
+        lblLogo.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
         lblLogo.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         lblLogo.setMaximumSize(new java.awt.Dimension(256, 256));
         lblLogo.setMinimumSize(new java.awt.Dimension(256, 256));
@@ -152,6 +169,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlLogo.add(lblSistemaGestao, gridBagConstraints);
 
         lblControleSementesClientes.setBackground(new java.awt.Color(10, 10, 10));
+        lblControleSementesClientes.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblControleSementesClientes.setForeground(new java.awt.Color(212, 175, 55));
         lblControleSementesClientes.setText("Controle de Sementes e Clientes");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -189,9 +207,11 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnSementes.setPreferredSize(new java.awt.Dimension(250, 250));
         pnlBtnSementes.setLayout(new java.awt.GridBagLayout());
 
-        lblImagem.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo128.jpg"))); // NOI18N
+        lblImagem.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Semente.png"))); // NOI18N
         lblImagem.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         lblImagem.setIconTextGap(0);
+        lblImagem.setMaximumSize(new java.awt.Dimension(200, 200));
+        lblImagem.setMinimumSize(new java.awt.Dimension(128, 128));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -207,6 +227,8 @@ public class PaginaInicial extends javax.swing.JFrame {
 
         lblSubtituloBtnSementes.setForeground(new java.awt.Color(212, 175, 55));
         lblSubtituloBtnSementes.setText("Gerenciar catálogo de sementes e espécies");
+        lblSubtituloBtnSementes.setMaximumSize(new java.awt.Dimension(200, 32));
+        lblSubtituloBtnSementes.setMinimumSize(new java.awt.Dimension(200, 32));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
