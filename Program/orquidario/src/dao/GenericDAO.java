@@ -9,7 +9,7 @@ import javax.persistence.EntityManagerFactory;
 import javax.persistence.Persistence;
 import java.util.List;
 
-public class GenericDAO<T> {
+    public class GenericDAO<T> {
 
     // O EntityManagerFactory é custoso para o sistema, por isso criamos como estático 
     // para ser instanciado apenas uma vez com as configurações do persistence.xml
