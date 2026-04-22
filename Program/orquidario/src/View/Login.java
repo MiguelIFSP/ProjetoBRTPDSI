@@ -153,7 +153,6 @@ public class Login extends javax.swing.JFrame {
         txtUsuario.setBackground(new java.awt.Color(10, 10, 10));
         txtUsuario.setForeground(new java.awt.Color(212, 175, 55));
         txtUsuario.setText("email@exemplo.com");
-        txtUsuario.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
@@ -175,7 +174,6 @@ public class Login extends javax.swing.JFrame {
 
         pwdSenha.setBackground(new java.awt.Color(10, 10, 10));
         pwdSenha.setForeground(new java.awt.Color(212, 175, 55));
-        pwdSenha.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 8;
@@ -190,6 +188,11 @@ public class Login extends javax.swing.JFrame {
         btnEntrar.setMaximumSize(new java.awt.Dimension(300, 30));
         btnEntrar.setMinimumSize(new java.awt.Dimension(31, 25));
         btnEntrar.setPreferredSize(new java.awt.Dimension(31, 25));
+        btnEntrar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnEntrarMouseClicked(evt);
+            }
+        });
         btnEntrar.addActionListener(this::btnEntrarActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -245,6 +248,22 @@ public class Login extends javax.swing.JFrame {
     private void btnEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEntrarActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnEntrarActionPerformed
+
+    private void btnEntrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnEntrarMouseClicked
+        // TODO add your handling code here:
+        String usuario = "", senha = "";
+        
+        //chamar função de busca do usuário
+       
+        
+        //usuario = usuário do banco
+        //senha = hash da senhano banco
+        
+        //comparar o hash da senha do lblSenha com a variável senha
+        if(usuario == lblUsuario.getText() && senha == lblSenha.getText()){
+            
+        }
+    }//GEN-LAST:event_btnEntrarMouseClicked
 
     /**
      * @param args the command line arguments
