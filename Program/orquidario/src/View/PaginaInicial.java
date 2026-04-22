@@ -211,7 +211,6 @@ public class PaginaInicial extends javax.swing.JFrame {
         lblImagem.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         lblImagem.setIconTextGap(0);
         lblImagem.setMaximumSize(new java.awt.Dimension(200, 200));
-        lblImagem.setMinimumSize(new java.awt.Dimension(128, 128));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -247,7 +246,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnCultivos.setPreferredSize(new java.awt.Dimension(250, 250));
         pnlBtnCultivos.setLayout(new java.awt.GridBagLayout());
 
-        lblImagem1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo128.jpg"))); // NOI18N
+        lblImagem1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Cultivo.png"))); // NOI18N
         lblImagem1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         lblImagem1.setIconTextGap(0);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -317,7 +316,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnClientes.setPreferredSize(new java.awt.Dimension(250, 250));
         pnlBtnClientes.setLayout(new java.awt.GridBagLayout());
 
-        lblImagem3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo128.jpg"))); // NOI18N
+        lblImagem3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Ciente.png"))); // NOI18N
         lblImagem3.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         lblImagem3.setIconTextGap(0);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -352,7 +351,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnRelatorios.setPreferredSize(new java.awt.Dimension(250, 250));
         pnlBtnRelatorios.setLayout(new java.awt.GridBagLayout());
 
-        lblImagem4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo128.jpg"))); // NOI18N
+        lblImagem4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Relatorio.png"))); // NOI18N
         lblImagem4.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         lblImagem4.setIconTextGap(0);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -429,6 +428,9 @@ public class PaginaInicial extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
+        Login login = new Login();
+        login.setVisible(true);
+        
         java.awt.EventQueue.invokeLater(() -> new PaginaInicial().setVisible(true));
     }
 
