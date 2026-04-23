@@ -423,14 +423,9 @@ public class PaginaInicial extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        /* Create and display the form */
-        LoginController login;
-        /*
         Login login = new Login();
         login.setVisible(true);
-        */
-        
-        
+
         java.awt.EventQueue.invokeLater(() -> new PaginaInicial().setVisible(true));
     }
 

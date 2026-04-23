@@ -6,6 +6,7 @@ package View;
 
 import java.awt.Font;
 import java.io.InputStream;
+import Controller.LoginController;
 
 /**
  *
@@ -247,22 +248,11 @@ public class Login extends javax.swing.JFrame {
 
     private void btnEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEntrarActionPerformed
         // TODO add your handling code here:
+        int resultado = LoginController.Entrar(lblUsuario.getText(), lblSenha.getText());
     }//GEN-LAST:event_btnEntrarActionPerformed
 
     private void btnEntrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnEntrarMouseClicked
-        // TODO add your handling code here:
-        String usuario = "", senha = "";
         
-        //chamar função de busca do usuário
-       
-        
-        //usuario = usuário do banco
-        //senha = hash da senhano banco
-        
-        //comparar o hash da senha do lblSenha com a variável senha
-        if(usuario == lblUsuario.getText() && senha == lblSenha.getText()){
-            
-        }
     }//GEN-LAST:event_btnEntrarMouseClicked
 
     /**
