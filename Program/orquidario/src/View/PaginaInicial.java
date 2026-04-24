@@ -282,7 +282,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnCruzamentos.setPreferredSize(new java.awt.Dimension(250, 250));
         pnlBtnCruzamentos.setLayout(new java.awt.GridBagLayout());
 
-        lblImagem2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo128.jpg"))); // NOI18N
+        lblImagem2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Cruzamento.png"))); // NOI18N
         lblImagem2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         lblImagem2.setIconTextGap(0);
         gridBagConstraints = new java.awt.GridBagConstraints();

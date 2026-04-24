@@ -62,10 +62,13 @@ public class Usuarios extends javax.swing.JFrame {
         lblLogo = new javax.swing.JLabel();
         lblTitulo = new javax.swing.JLabel();
         lblSubtitulo = new javax.swing.JLabel();
+        pnlBotoes = new javax.swing.JPanel();
+        jToggleButton1 = new javax.swing.JToggleButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(10, 10, 10));
 
-        pnlHeader.setBackground(new java.awt.Color(10, 10, 10));
+        pnlHeader.setBackground(new java.awt.Color(30, 30, 30));
         pnlHeader.setMaximumSize(new java.awt.Dimension(2147483647, 400));
         pnlHeader.setMinimumSize(new java.awt.Dimension(1280, 200));
         pnlHeader.setPreferredSize(new java.awt.Dimension(1280, 200));
@@ -93,6 +96,26 @@ public class Usuarios extends javax.swing.JFrame {
         pnlLogoENome.add(lblSubtitulo, gridBagConstraints);
 
         pnlHeader.add(pnlLogoENome, new java.awt.GridBagConstraints());
+
+        jToggleButton1.setText("jToggleButton1");
+
+        javax.swing.GroupLayout pnlBotoesLayout = new javax.swing.GroupLayout(pnlBotoes);
+        pnlBotoes.setLayout(pnlBotoesLayout);
+        pnlBotoesLayout.setHorizontalGroup(
+            pnlBotoesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlBotoesLayout.createSequentialGroup()
+                .addComponent(jToggleButton1)
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+        pnlBotoesLayout.setVerticalGroup(
+            pnlBotoesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlBotoesLayout.createSequentialGroup()
+                .addGap(27, 27, 27)
+                .addComponent(jToggleButton1)
+                .addContainerGap(50, Short.MAX_VALUE))
+        );
+
+        pnlHeader.add(pnlBotoes, new java.awt.GridBagConstraints());
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -136,9 +159,11 @@ public class Usuarios extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JToggleButton jToggleButton1;
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblSubtitulo;
     private javax.swing.JLabel lblTitulo;
+    private javax.swing.JPanel pnlBotoes;
     private javax.swing.JPanel pnlHeader;
     private javax.swing.JPanel pnlLogoENome;
     // End of variables declaration//GEN-END:variables
