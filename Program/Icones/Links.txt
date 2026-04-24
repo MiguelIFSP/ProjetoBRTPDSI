@@ -9,3 +9,7 @@ Cliente
 
 Relatorio
 <a href="https://www.flaticon.com/free-icons/seo-report" title="seo report icons">Seo report icons created by Freepik - Flaticon</a>
+
+Cruzamento
+
+<a href="https://www.freepik.com" title="Freepik"> Freepik </a> from <a href="https://www.flaticon.com/" title="Flaticon">www.flaticon.com'</a>
