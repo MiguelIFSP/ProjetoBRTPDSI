@@ -2,36 +2,73 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
 package Controller;
 
-import View.Login;
+import dao.GenericDAO;
+import model.NivelAcesso;
+import model.Usuario;
+import java.util.List;
+import java.util.Optional;
+import org.mindrot.jbcrypt.BCrypt; 
 
-/**
- *
- * @author bruno.machado
- */
 public class LoginController {
-    public static String getHash(String senha){
-        String hash = senha; //transformar senha em Hash
-        return hash;
+
+    private GenericDAO<Usuario> dao;
+
+    public LoginController() {
+        this.dao = new GenericDAO<>(Usuario.class);
     }
-    public void LoginController(){
+
+    public Usuario autenticar(String login, String senhaPlana) throws Exception {
         
-    }
-    public static int Entrar(String usuario, String senha){
-        //lógica de retornar 1 caso autenticado ou 0 caso contrário
-      
-        //chamar função de busca do usuário no banco pelo parametro usuario
-        String bdUsuario = ""; //atribuir resultado da busca aqui caso exista
-        String bdSenha = ""; //atribuir hash da senha, resultado da busca aqui caso exista
-        
-        //comparar o hash da senha do lblSenha com a variável senha
-        if(usuario == bdUsuario && getHash(senha) == bdSenha){
-            //configurar sessão do usuário.
-            return 1;
+       
+        if (login == null || login.trim().isEmpty() || senhaPlana == null || senhaPlana.trim().isEmpty()) {
+            throw new Exception("Por favor, preencha o usuário e a senha.");
         }
-        else{
-            return 0;
+
+        // de acordo com a documentação, como o BCrypt usa Salt, cada hash gerado é único. 
+        // então precisamos primeiro achar o usuário no banco para depois testar a senha contra o hash dele.
+
+        // aqui então busca todos os usuários e filtra pelo e-mail digitado (vamos mudar pra buscar de outra maneira)
+        List<Usuario> usuarios = dao.listarTodos();
+        
+        Optional<Usuario> usuarioEncontrado = usuarios.stream()
+                .filter(u -> u.getLogin().equalsIgnoreCase(login))
+                .findFirst();
+
+        // verificação pra ver se achou alguém com esse e-mail
+        if (usuarioEncontrado.isPresent()) {
+            Usuario usuario = usuarioEncontrado.get();
+            
+            //a função checkpw do jBCrypt pega a senha plana digitada e extrai o Salt automaticamente .
+            // do hash que veio do banco para ver se ta tudo batendo certin.
+            if (BCrypt.checkpw(senhaPlana, usuario.getSenhaHash())) {
+                return usuario; // Senha bateu, login com sucesso
+            } else {
+                throw new Exception("Senha incorreta.");
+            }
+        } else {
+            throw new Exception("Usuário não encontrado no sistema.");
+        }
+    }
+
+    
+    /**
+     * Método atualizado que usa o jBCrypt para gerar o Hash com Salt automático.
+     */
+    public String gerarHashSeguro(String textoPadrao) {
+        try {
+            // O BCrypt.gensalt() gera o salt aleatório para a senha.
+            // O padrão é de custo 10 (log_rounds), o que já é bem seguro e rápido.
+            // O método hashpw junta a senha limpa com o salt gerado e devolve o hash final.
+            return BCrypt.hashpw(textoPadrao, BCrypt.gensalt());
+            
+        } catch (Exception ex) {
+            throw new RuntimeException("Erro ao gerar criptografia da senha pelo BCrypt.", ex);
         }
     }
 }

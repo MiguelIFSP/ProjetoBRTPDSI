@@ -7,6 +7,8 @@ package View;
 import java.awt.Font;
 import java.io.InputStream;
 import Controller.LoginController;
+import javax.swing.JOptionPane;
+import model.Usuario;
 
 /**
  *
@@ -154,6 +156,8 @@ public class Login extends javax.swing.JFrame {
         txtUsuario.setBackground(new java.awt.Color(10, 10, 10));
         txtUsuario.setForeground(new java.awt.Color(212, 175, 55));
         txtUsuario.setText("email@exemplo.com");
+        txtUsuario.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        txtUsuario.addActionListener(this::txtUsuarioActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
@@ -175,6 +179,8 @@ public class Login extends javax.swing.JFrame {
 
         pwdSenha.setBackground(new java.awt.Color(10, 10, 10));
         pwdSenha.setForeground(new java.awt.Color(212, 175, 55));
+        pwdSenha.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        pwdSenha.addActionListener(this::pwdSenhaActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 8;
@@ -247,13 +253,39 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAlterarSenhaActionPerformed
 
     private void btnEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEntrarActionPerformed
-        // TODO add your handling code here:
-        int resultado = LoginController.Entrar(lblUsuario.getText(), lblSenha.getText());
+    try {
+    LoginController controller = new LoginController();
+    
+    // pega o que foi digitado nos campos
+    String email = txtUsuario.getText();
+    String senha = new String(pwdSenha.getPassword());
+    
+    // aqui ele vai tentar autenticar
+    Usuario usuarioLogado = controller.autenticar(email, senha);
+    
+    // se passar da linha acima sem dar erro, ta tudo certo >:)
+    
+    JOptionPane.showMessageDialog(this, "Bem-vindo(a), " + usuarioLogado.getNome());
+    
+    // tira esse comentario e coloca set visible true na tela inicial do sistema
+
+} catch (Exception ex) {
+    // vai mostrar o erro na tela
+    JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro de Login", JOptionPane.ERROR_MESSAGE);
+}
     }//GEN-LAST:event_btnEntrarActionPerformed
 
     private void btnEntrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnEntrarMouseClicked
         
     }//GEN-LAST:event_btnEntrarMouseClicked
+
+    private void pwdSenhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pwdSenhaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_pwdSenhaActionPerformed
+
+    private void txtUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsuarioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtUsuarioActionPerformed
 
     /**
      * @param args the command line arguments
