@@ -41,13 +41,16 @@ public class PaginaInicial extends javax.swing.JFrame {
             lblTituloBtnCruzamentos.setFont(fonteTituloBotoes);
             lblTituloBtnClientes.setFont(fonteTituloBotoes);
             lblTituloBtnRelatorios.setFont(fonteTituloBotoes);
+            lblTituloBtnUsuarios.setFont(fonteTituloBotoes);
             
             Font fonteSubtituloBotoes = fonteMSBase.deriveFont(Font.BOLD, 10f);
-            lblSubtituloBtnSementes.setFont(fonteSubtituloBotoes);
-            lblSubtituloBtnCultivos.setFont(fonteSubtituloBotoes);
-            lblSubtituloBtnCruzamentos.setFont(fonteSubtituloBotoes);
-            lblSubtituloBtnClientes.setFont(fonteSubtituloBotoes);
-            lblSubtituloBtnRelatorios.setFont(fonteSubtituloBotoes);
+//            lblSubtituloBtnSementes.setFont(fonteSubtituloBotoes);
+//            lblSubtituloBtnCultivos.setFont(fonteSubtituloBotoes);
+//            lblSubtituloBtnCruzamentos.setFont(fonteSubtituloBotoes);
+//            lblSubtituloBtnClientes.setFont(fonteSubtituloBotoes);
+//            lblSubtituloBtnRelatorios.setFont(fonteSubtituloBotoes);
+            lblNome.setFont(fonteSubtitulo);
+            lblLocalizacao.setFont(fonteSubtituloBotoes);
             
         } catch (Exception e) {
             System.err.println("Erro ao carregar a fonte: " + e.getMessage());
@@ -97,30 +100,39 @@ public class PaginaInicial extends javax.swing.JFrame {
         lblImagem3 = new javax.swing.JLabel();
         lblTituloBtnClientes = new javax.swing.JLabel();
         lblSubtituloBtnClientes = new javax.swing.JLabel();
+        pnlBtnUsuarios = new javax.swing.JPanel();
+        lblImagem5 = new javax.swing.JLabel();
+        lblTituloBtnUsuarios = new javax.swing.JLabel();
+        lblSubtituloBtnUsuarios = new javax.swing.JLabel();
         pnlBtnRelatorios = new javax.swing.JPanel();
         lblImagem4 = new javax.swing.JLabel();
         lblTituloBtnRelatorios = new javax.swing.JLabel();
         lblSubtituloBtnRelatorios = new javax.swing.JLabel();
+        pnlBottom = new javax.swing.JPanel();
+        lblNome = new javax.swing.JLabel();
+        lblLocalizacao = new javax.swing.JLabel();
+        pnlSeparadorBottom = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(10, 10, 10));
-        setMinimumSize(new java.awt.Dimension(1280, 720));
+        setMinimumSize(new java.awt.Dimension(1280, 920));
         setName("frmPaginaInicial"); // NOI18N
-        setPreferredSize(new java.awt.Dimension(1280, 720));
+        setPreferredSize(new java.awt.Dimension(1280, 920));
         setSize(new java.awt.Dimension(1280, 720));
 
         pnlBackground.setBackground(new java.awt.Color(10, 10, 10));
         pnlBackground.setAlignmentX(0.0F);
         pnlBackground.setAlignmentY(0.0F);
-        pnlBackground.setMinimumSize(new java.awt.Dimension(1380, 720));
+        pnlBackground.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        pnlBackground.setMinimumSize(new java.awt.Dimension(1280, 720));
         pnlBackground.setName("pnlBackground"); // NOI18N
-        pnlBackground.setPreferredSize(new java.awt.Dimension(1380, 523));
+        pnlBackground.setPreferredSize(new java.awt.Dimension(1280, 820));
         pnlBackground.setLayout(new java.awt.BorderLayout());
 
         pnlLogo.setBackground(new java.awt.Color(10, 10, 10));
-        pnlLogo.setMinimumSize(new java.awt.Dimension(256, 256));
+        pnlLogo.setMinimumSize(new java.awt.Dimension(1280, 1000));
         pnlLogo.setName("pnlLogo"); // NOI18N
-        pnlLogo.setPreferredSize(new java.awt.Dimension(1370, 800));
+        pnlLogo.setPreferredSize(new java.awt.Dimension(1370, 1000));
         pnlLogo.setLayout(new java.awt.GridBagLayout());
 
         lblLogo.setBackground(new java.awt.Color(10, 10, 10));
@@ -141,14 +153,14 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlLogo.add(lblLogo, gridBagConstraints);
 
         pnlSeparador.setBackground(new java.awt.Color(217, 175, 55));
-        pnlSeparador.setMinimumSize(new java.awt.Dimension(1280, 2));
-        pnlSeparador.setPreferredSize(new java.awt.Dimension(1280, 2));
+        pnlSeparador.setMinimumSize(new java.awt.Dimension(980, 2));
+        pnlSeparador.setPreferredSize(new java.awt.Dimension(1080, 2));
 
         javax.swing.GroupLayout pnlSeparadorLayout = new javax.swing.GroupLayout(pnlSeparador);
         pnlSeparador.setLayout(pnlSeparadorLayout);
         pnlSeparadorLayout.setHorizontalGroup(
             pnlSeparadorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1280, Short.MAX_VALUE)
+            .addGap(0, 980, Short.MAX_VALUE)
         );
         pnlSeparadorLayout.setVerticalGroup(
             pnlSeparadorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -226,9 +238,9 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnSementes.add(lblTituloBtnSementes, gridBagConstraints);
 
         lblSubtituloBtnSementes.setForeground(new java.awt.Color(212, 175, 55));
-        lblSubtituloBtnSementes.setText("Gerenciar catálogo de sementes e espécies");
-        lblSubtituloBtnSementes.setMaximumSize(new java.awt.Dimension(200, 32));
-        lblSubtituloBtnSementes.setMinimumSize(new java.awt.Dimension(200, 32));
+        lblSubtituloBtnSementes.setText("Cadastro de Sementes e Plantas");
+        lblSubtituloBtnSementes.setMaximumSize(new java.awt.Dimension(200, 16));
+        lblSubtituloBtnSementes.setMinimumSize(new java.awt.Dimension(200, 16));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -264,7 +276,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnCultivos.add(lblTituloBtnCultivos, gridBagConstraints);
 
         lblSubtituloBtnCultivos.setForeground(new java.awt.Color(212, 175, 55));
-        lblSubtituloBtnCultivos.setText("Cadastrar e acompanhar o cultivo das plantas");
+        lblSubtituloBtnCultivos.setText("Cadastrar e acompanhar os cultivos");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -299,7 +311,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnCruzamentos.add(lblTituloBtnCruzamentos, gridBagConstraints);
 
         lblSubtituloBtnCruzamentos.setForeground(new java.awt.Color(212, 175, 55));
-        lblSubtituloBtnCruzamentos.setText("Cadastrar e gerenciar cruzamentos genéticos");
+        lblSubtituloBtnCruzamentos.setText("Cadastrar e gerenciar cruzamentos");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -342,8 +354,50 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnClientes.add(lblSubtituloBtnClientes, gridBagConstraints);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
         gridBagConstraints.insets = new java.awt.Insets(20, 10, 20, 10);
         pnlBotoesTelas.add(pnlBtnClientes, gridBagConstraints);
+
+        pnlBtnUsuarios.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBtnUsuarios.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        pnlBtnUsuarios.setMaximumSize(new java.awt.Dimension(300, 300));
+        pnlBtnUsuarios.setMinimumSize(new java.awt.Dimension(200, 200));
+        pnlBtnUsuarios.setPreferredSize(new java.awt.Dimension(250, 250));
+        pnlBtnUsuarios.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                pnlBtnUsuariosMouseClicked(evt);
+            }
+        });
+        pnlBtnUsuarios.setLayout(new java.awt.GridBagLayout());
+
+        lblImagem5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Ciente.png"))); // NOI18N
+        lblImagem5.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lblImagem5.setIconTextGap(0);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        pnlBtnUsuarios.add(lblImagem5, gridBagConstraints);
+
+        lblTituloBtnUsuarios.setForeground(new java.awt.Color(212, 175, 55));
+        lblTituloBtnUsuarios.setText("Usuarios");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.insets = new java.awt.Insets(12, 0, 0, 0);
+        pnlBtnUsuarios.add(lblTituloBtnUsuarios, gridBagConstraints);
+
+        lblSubtituloBtnUsuarios.setForeground(new java.awt.Color(212, 175, 55));
+        lblSubtituloBtnUsuarios.setText("Cadastro e gestão de Usuários");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 0);
+        pnlBtnUsuarios.add(lblSubtituloBtnUsuarios, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.insets = new java.awt.Insets(20, 10, 20, 10);
+        pnlBotoesTelas.add(pnlBtnUsuarios, gridBagConstraints);
 
         pnlBtnRelatorios.setBackground(new java.awt.Color(10, 10, 10));
         pnlBtnRelatorios.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
@@ -377,6 +431,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnRelatorios.add(lblSubtituloBtnRelatorios, gridBagConstraints);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
         gridBagConstraints.insets = new java.awt.Insets(20, 10, 20, 20);
         pnlBotoesTelas.add(pnlBtnRelatorios, gridBagConstraints);
 
@@ -385,14 +440,61 @@ public class PaginaInicial extends javax.swing.JFrame {
         gridBagConstraints.gridy = 6;
         pnlLogo.add(pnlBotoesTelas, gridBagConstraints);
 
-        pnlBackground.add(pnlLogo, java.awt.BorderLayout.WEST);
+        pnlBottom.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBottom.setLayout(new java.awt.GridBagLayout());
+
+        lblNome.setBackground(new java.awt.Color(10, 10, 10));
+        lblNome.setForeground(new java.awt.Color(212, 175, 55));
+        lblNome.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblNome.setText("Ricardo Vilches Aprile - Orquidario");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
+        pnlBottom.add(lblNome, gridBagConstraints);
+
+        lblLocalizacao.setBackground(new java.awt.Color(10, 10, 10));
+        lblLocalizacao.setForeground(new java.awt.Color(212, 175, 55));
+        lblLocalizacao.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblLocalizacao.setText("São José do Rio Preto - SP");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
+        pnlBottom.add(lblLocalizacao, gridBagConstraints);
+
+        pnlSeparadorBottom.setBackground(new java.awt.Color(217, 175, 55));
+        pnlSeparadorBottom.setMinimumSize(new java.awt.Dimension(980, 2));
+        pnlSeparadorBottom.setPreferredSize(new java.awt.Dimension(1080, 2));
+
+        javax.swing.GroupLayout pnlSeparadorBottomLayout = new javax.swing.GroupLayout(pnlSeparadorBottom);
+        pnlSeparadorBottom.setLayout(pnlSeparadorBottomLayout);
+        pnlSeparadorBottomLayout.setHorizontalGroup(
+            pnlSeparadorBottomLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 980, Short.MAX_VALUE)
+        );
+        pnlSeparadorBottomLayout.setVerticalGroup(
+            pnlSeparadorBottomLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 2, Short.MAX_VALUE)
+        );
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        pnlBottom.add(pnlSeparadorBottom, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        pnlLogo.add(pnlBottom, gridBagConstraints);
+
+        pnlBackground.add(pnlLogo, java.awt.BorderLayout.CENTER);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(pnlBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -401,11 +503,17 @@ public class PaginaInicial extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(41, 41, 41)
                 .addComponent(pnlBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(93, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void pnlBtnUsuariosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlBtnUsuariosMouseClicked
+        // TODO add your handling code here:
+        Usuarios usuarios = new Usuarios();
+        usuarios.setVisible(true);
+    }//GEN-LAST:event_pnlBtnUsuariosMouseClicked
 
     /**
      * @param args the command line arguments
@@ -441,27 +549,35 @@ public class PaginaInicial extends javax.swing.JFrame {
     private javax.swing.JLabel lblImagem2;
     private javax.swing.JLabel lblImagem3;
     private javax.swing.JLabel lblImagem4;
+    private javax.swing.JLabel lblImagem5;
+    private javax.swing.JLabel lblLocalizacao;
     private javax.swing.JLabel lblLogo;
+    private javax.swing.JLabel lblNome;
     private javax.swing.JLabel lblSistemaGestao;
     private javax.swing.JLabel lblSubtituloBtnClientes;
     private javax.swing.JLabel lblSubtituloBtnCruzamentos;
     private javax.swing.JLabel lblSubtituloBtnCultivos;
     private javax.swing.JLabel lblSubtituloBtnRelatorios;
     private javax.swing.JLabel lblSubtituloBtnSementes;
+    private javax.swing.JLabel lblSubtituloBtnUsuarios;
     private javax.swing.JLabel lblTituloBtnClientes;
     private javax.swing.JLabel lblTituloBtnCruzamentos;
     private javax.swing.JLabel lblTituloBtnCultivos;
     private javax.swing.JLabel lblTituloBtnRelatorios;
     private javax.swing.JLabel lblTituloBtnSementes;
+    private javax.swing.JLabel lblTituloBtnUsuarios;
     private javax.swing.JPanel pnlBackground;
     private javax.swing.JPanel pnlBotoesTelas;
+    private javax.swing.JPanel pnlBottom;
     private javax.swing.JPanel pnlBtnClientes;
     private javax.swing.JPanel pnlBtnCruzamentos;
     private javax.swing.JPanel pnlBtnCultivos;
     private javax.swing.JPanel pnlBtnRelatorios;
     private javax.swing.JPanel pnlBtnSementes;
+    private javax.swing.JPanel pnlBtnUsuarios;
     private javax.swing.JPanel pnlLinhaDecorativa;
     private javax.swing.JPanel pnlLogo;
     private javax.swing.JPanel pnlSeparador;
+    private javax.swing.JPanel pnlSeparadorBottom;
     // End of variables declaration//GEN-END:variables
 }
