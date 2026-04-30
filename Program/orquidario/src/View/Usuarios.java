@@ -28,12 +28,15 @@ public class Usuarios extends javax.swing.JFrame {
             
             // 3. Deriva a fonte para o tamanho e estilo desejados (ex: 36f é o tamanho em float)
             Font fonteTitulo = fontePFBase.deriveFont(Font.BOLD, 48f);
+            Font fonteTitulomain = fontePFBase.deriveFont(Font.BOLD, 30f);
             Font fonteSubtitulo = fonteMSBase.deriveFont(Font.BOLD, 17.25f);
             
             // 4. Aplica aos seus JLabels (substitua pelos nomes reais das suas variáveis)
             lblTitulo.setFont(fonteTitulo);
             lblSubtitulo.setFont(fonteSubtitulo);
             btnSementes.setFont(fonteSubtitulo);
+            
+            lblControleUsuarios.setFont(fonteTitulomain);
         } catch (Exception e) {
             System.err.println("Erro ao carregar a fonte: " + e.getMessage());
             // Se der erro, o Java continuará usando a fonte padrão do sistema
@@ -65,20 +68,27 @@ public class Usuarios extends javax.swing.JFrame {
         lblSubtitulo = new javax.swing.JLabel();
         pnlBotoes = new javax.swing.JPanel();
         btnSementes = new javax.swing.JButton();
-        btnCultivos = new javax.swing.JButton();
-        btnCruzamentos = new javax.swing.JButton();
-        btnClientes = new javax.swing.JButton();
-        btnRelatorios = new javax.swing.JButton();
-        btnPaginaInicial = new javax.swing.JButton();
+        btnSementes5 = new javax.swing.JButton();
+        btnSementes6 = new javax.swing.JButton();
+        btnSementes7 = new javax.swing.JButton();
+        btnSementes8 = new javax.swing.JButton();
+        pnlMain = new javax.swing.JPanel();
+        lblControleUsuarios = new javax.swing.JLabel();
+        pnlLinhaDecorativa = new javax.swing.JPanel();
+        sclUuarios = new javax.swing.JScrollPane();
+        pnlUser1 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(10, 10, 10));
 
         pnlHeader.setBackground(new java.awt.Color(30, 30, 30));
-        pnlHeader.setMaximumSize(new java.awt.Dimension(2147483647, 400));
-        pnlHeader.setMinimumSize(new java.awt.Dimension(1280, 100));
-        pnlHeader.setPreferredSize(new java.awt.Dimension(1280, 100));
-        pnlHeader.setLayout(new java.awt.GridBagLayout());
+        pnlHeader.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(212, 175, 55)));
+        pnlHeader.setMaximumSize(new java.awt.Dimension(2147483647, 180));
+        pnlHeader.setMinimumSize(new java.awt.Dimension(1280, 180));
+        pnlHeader.setPreferredSize(new java.awt.Dimension(1280, 180));
+        pnlHeader.setRequestFocusEnabled(false);
 
         pnlLogoENome.setBackground(new java.awt.Color(10, 10, 10));
         pnlLogoENome.setLayout(new java.awt.GridBagLayout());
@@ -101,91 +111,175 @@ public class Usuarios extends javax.swing.JFrame {
         gridBagConstraints.gridy = 1;
         pnlLogoENome.add(lblSubtitulo, gridBagConstraints);
 
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
-        pnlHeader.add(pnlLogoENome, gridBagConstraints);
-
+        pnlBotoes.setBackground(new java.awt.Color(30, 30, 30));
+        pnlBotoes.setMinimumSize(new java.awt.Dimension(350, 100));
         pnlBotoes.setLayout(new java.awt.GridBagLayout());
 
         btnSementes.setBackground(new java.awt.Color(10, 10, 10));
         btnSementes.setForeground(new java.awt.Color(212, 175, 55));
         btnSementes.setText("Sementes");
-        btnSementes.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
+        btnSementes.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnSementes.setMaximumSize(new java.awt.Dimension(150, 40));
+        btnSementes.setMinimumSize(new java.awt.Dimension(150, 30));
+        btnSementes.setPreferredSize(new java.awt.Dimension(150, 40));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 10);
+        pnlBotoes.add(btnSementes, gridBagConstraints);
+
+        btnSementes5.setBackground(new java.awt.Color(10, 10, 10));
+        btnSementes5.setForeground(new java.awt.Color(212, 175, 55));
+        btnSementes5.setText("Sementes");
+        btnSementes5.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnSementes5.setMaximumSize(new java.awt.Dimension(150, 40));
+        btnSementes5.setMinimumSize(new java.awt.Dimension(150, 30));
+        btnSementes5.setPreferredSize(new java.awt.Dimension(150, 40));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 10);
+        pnlBotoes.add(btnSementes5, gridBagConstraints);
+
+        btnSementes6.setBackground(new java.awt.Color(10, 10, 10));
+        btnSementes6.setForeground(new java.awt.Color(212, 175, 55));
+        btnSementes6.setText("Sementes");
+        btnSementes6.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnSementes6.setMaximumSize(new java.awt.Dimension(150, 40));
+        btnSementes6.setMinimumSize(new java.awt.Dimension(150, 30));
+        btnSementes6.setPreferredSize(new java.awt.Dimension(150, 40));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 10);
+        pnlBotoes.add(btnSementes6, gridBagConstraints);
+
+        btnSementes7.setBackground(new java.awt.Color(10, 10, 10));
+        btnSementes7.setForeground(new java.awt.Color(212, 175, 55));
+        btnSementes7.setText("Sementes");
+        btnSementes7.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnSementes7.setMaximumSize(new java.awt.Dimension(150, 40));
+        btnSementes7.setMinimumSize(new java.awt.Dimension(150, 30));
+        btnSementes7.setPreferredSize(new java.awt.Dimension(150, 40));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 10);
+        pnlBotoes.add(btnSementes7, gridBagConstraints);
+
+        btnSementes8.setBackground(new java.awt.Color(10, 10, 10));
+        btnSementes8.setForeground(new java.awt.Color(212, 175, 55));
+        btnSementes8.setText("Sementes");
+        btnSementes8.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnSementes8.setMaximumSize(new java.awt.Dimension(150, 40));
+        btnSementes8.setMinimumSize(new java.awt.Dimension(150, 30));
+        btnSementes8.setPreferredSize(new java.awt.Dimension(150, 40));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 10);
+        pnlBotoes.add(btnSementes8, gridBagConstraints);
+
+        javax.swing.GroupLayout pnlHeaderLayout = new javax.swing.GroupLayout(pnlHeader);
+        pnlHeader.setLayout(pnlHeaderLayout);
+        pnlHeaderLayout.setHorizontalGroup(
+            pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlHeaderLayout.createSequentialGroup()
+                .addGap(113, 113, 113)
+                .addComponent(pnlLogoENome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 17, Short.MAX_VALUE)
+                .addComponent(pnlBotoes, javax.swing.GroupLayout.DEFAULT_SIZE, 811, Short.MAX_VALUE)
+                .addGap(113, 113, 113))
+        );
+        pnlHeaderLayout.setVerticalGroup(
+            pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlHeaderLayout.createSequentialGroup()
+                .addGroup(pnlHeaderLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlHeaderLayout.createSequentialGroup()
+                        .addGap(34, 34, 34)
+                        .addComponent(pnlLogoENome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlHeaderLayout.createSequentialGroup()
+                        .addGap(54, 54, 54)
+                        .addComponent(pnlBotoes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        pnlMain.setBackground(new java.awt.Color(10, 10, 10));
+        pnlMain.setForeground(new java.awt.Color(212, 175, 55));
+        pnlMain.setLayout(new java.awt.GridBagLayout());
+
+        lblControleUsuarios.setBackground(new java.awt.Color(10, 10, 10));
+        lblControleUsuarios.setForeground(new java.awt.Color(212, 175, 55));
+        lblControleUsuarios.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblControleUsuarios.setText("Controle de usuários");
+        lblControleUsuarios.setToolTipText("");
+        lblControleUsuarios.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(6, 30, 27, 6);
-        pnlBotoes.add(btnSementes, gridBagConstraints);
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.FIRST_LINE_START;
+        pnlMain.add(lblControleUsuarios, gridBagConstraints);
 
-        btnCultivos.setBackground(new java.awt.Color(10, 10, 10));
-        btnCultivos.setForeground(new java.awt.Color(212, 175, 55));
-        btnCultivos.setText("Sementes");
-        btnCultivos.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(6, 30, 27, 6);
-        pnlBotoes.add(btnCultivos, gridBagConstraints);
+        pnlLinhaDecorativa.setBackground(new java.awt.Color(217, 175, 55));
+        pnlLinhaDecorativa.setMinimumSize(new java.awt.Dimension(80, 10));
 
-        btnCruzamentos.setBackground(new java.awt.Color(10, 10, 10));
-        btnCruzamentos.setForeground(new java.awt.Color(212, 175, 55));
-        btnCruzamentos.setText("Sementes");
-        btnCruzamentos.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(6, 30, 27, 6);
-        pnlBotoes.add(btnCruzamentos, gridBagConstraints);
-
-        btnClientes.setBackground(new java.awt.Color(10, 10, 10));
-        btnClientes.setForeground(new java.awt.Color(212, 175, 55));
-        btnClientes.setText("Sementes");
-        btnClientes.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 3;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(6, 30, 27, 6);
-        pnlBotoes.add(btnClientes, gridBagConstraints);
-
-        btnRelatorios.setBackground(new java.awt.Color(10, 10, 10));
-        btnRelatorios.setForeground(new java.awt.Color(212, 175, 55));
-        btnRelatorios.setText("Sementes");
-        btnRelatorios.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 4;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(6, 30, 27, 6);
-        pnlBotoes.add(btnRelatorios, gridBagConstraints);
-
-        btnPaginaInicial.setBackground(new java.awt.Color(10, 10, 10));
-        btnPaginaInicial.setForeground(new java.awt.Color(212, 175, 55));
-        btnPaginaInicial.setText("Sementes");
-        btnPaginaInicial.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(6, 30, 27, 6);
-        pnlBotoes.add(btnPaginaInicial, gridBagConstraints);
+        javax.swing.GroupLayout pnlLinhaDecorativaLayout = new javax.swing.GroupLayout(pnlLinhaDecorativa);
+        pnlLinhaDecorativa.setLayout(pnlLinhaDecorativaLayout);
+        pnlLinhaDecorativaLayout.setHorizontalGroup(
+            pnlLinhaDecorativaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 80, Short.MAX_VALUE)
+        );
+        pnlLinhaDecorativaLayout.setVerticalGroup(
+            pnlLinhaDecorativaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 10, Short.MAX_VALUE)
+        );
 
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
-        pnlHeader.add(pnlBotoes, gridBagConstraints);
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.FIRST_LINE_START;
+        pnlMain.add(pnlLinhaDecorativa, gridBagConstraints);
+
+        pnlUser1.setMinimumSize(new java.awt.Dimension(1200, 100));
+        pnlUser1.setPreferredSize(new java.awt.Dimension(1200, 100));
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        javax.swing.GroupLayout pnlUser1Layout = new javax.swing.GroupLayout(pnlUser1);
+        pnlUser1.setLayout(pnlUser1Layout);
+        pnlUser1Layout.setHorizontalGroup(
+            pnlUser1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 1200, Short.MAX_VALUE)
+        );
+        pnlUser1Layout.setVerticalGroup(
+            pnlUser1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlUser1Layout.createSequentialGroup()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+
+        sclUuarios.setViewportView(pnlUser1);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        pnlMain.add(sclUuarios, gridBagConstraints);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlMain, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, 150, Short.MAX_VALUE)
-                .addGap(0, 660, Short.MAX_VALUE))
+                .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(pnlMain, javax.swing.GroupLayout.PREFERRED_SIZE, 470, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 195, Short.MAX_VALUE))
         );
 
         pack();
@@ -217,17 +311,23 @@ public class Usuarios extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnClientes;
-    private javax.swing.JButton btnCruzamentos;
-    private javax.swing.JButton btnCultivos;
-    private javax.swing.JButton btnPaginaInicial;
-    private javax.swing.JButton btnRelatorios;
     private javax.swing.JButton btnSementes;
+    private javax.swing.JButton btnSementes5;
+    private javax.swing.JButton btnSementes6;
+    private javax.swing.JButton btnSementes7;
+    private javax.swing.JButton btnSementes8;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JLabel lblControleUsuarios;
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblSubtitulo;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JPanel pnlBotoes;
     private javax.swing.JPanel pnlHeader;
+    private javax.swing.JPanel pnlLinhaDecorativa;
     private javax.swing.JPanel pnlLogoENome;
+    private javax.swing.JPanel pnlMain;
+    private javax.swing.JPanel pnlUser1;
+    private javax.swing.JScrollPane sclUuarios;
     // End of variables declaration//GEN-END:variables
 }

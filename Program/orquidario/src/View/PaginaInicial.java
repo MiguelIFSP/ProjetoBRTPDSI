@@ -540,6 +540,8 @@ public class PaginaInicial extends javax.swing.JFrame {
         login.setVisible(true);
 
         java.awt.EventQueue.invokeLater(() -> new PaginaInicial().setVisible(true));
+        
+        
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
