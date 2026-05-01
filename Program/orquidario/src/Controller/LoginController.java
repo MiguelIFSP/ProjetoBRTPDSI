@@ -23,6 +23,32 @@ public class LoginController {
         this.dao = new GenericDAO<>(Usuario.class);
     }
 
+    
+    public void cadastrarUsuario(String nome, String login, String senhaPlana, NivelAcesso nivel) throws Exception {
+        
+        // aqui é pra ver se o email ja existe
+        List<Usuario> usuarios = dao.listarTodos();
+        boolean emailJaExiste = usuarios.stream().anyMatch(u -> u.getLogin().equalsIgnoreCase(login));
+        
+        if (emailJaExiste) {
+            throw new Exception("Este e-mail já está cadastrado no sistema.");
+        }
+
+        
+        Usuario novoUsuario = new Usuario();
+        novoUsuario.setNome(nome);
+        novoUsuario.setLogin(login);
+        
+        // criptografa antes de salvar no banco
+        novoUsuario.setSenhaHash(gerarHashSeguro(senhaPlana)); 
+        
+        novoUsuario.setNivelAcesso(nivel);
+
+        // aqui é pro DAO salvar no banco
+        dao.salvar(novoUsuario);
+    }
+    
+    
     public Usuario autenticar(String login, String senhaPlana) throws Exception {
         
        

@@ -156,7 +156,6 @@ public class Login extends javax.swing.JFrame {
         txtUsuario.setBackground(new java.awt.Color(10, 10, 10));
         txtUsuario.setForeground(new java.awt.Color(212, 175, 55));
         txtUsuario.setText("email@exemplo.com");
-        txtUsuario.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtUsuario.addActionListener(this::txtUsuarioActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -179,7 +178,6 @@ public class Login extends javax.swing.JFrame {
 
         pwdSenha.setBackground(new java.awt.Color(10, 10, 10));
         pwdSenha.setForeground(new java.awt.Color(212, 175, 55));
-        pwdSenha.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         pwdSenha.addActionListener(this::pwdSenhaActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -267,7 +265,11 @@ public class Login extends javax.swing.JFrame {
     
     JOptionPane.showMessageDialog(this, "Bem-vindo(a), " + usuarioLogado.getNome());
     
-    // tira esse comentario e coloca set visible true na tela inicial do sistema
+    PaginaInicial home = new PaginaInicial();
+    
+    home.setVisible(true);
+    
+    this.dispose();
 
 } catch (Exception ex) {
     // vai mostrar o erro na tela
