@@ -76,9 +76,7 @@ public class Usuarios extends javax.swing.JFrame {
         lblControleUsuarios = new javax.swing.JLabel();
         pnlLinhaDecorativa = new javax.swing.JPanel();
         sclUuarios = new javax.swing.JScrollPane();
-        pnlUser1 = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        jTable2 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(10, 10, 10));
@@ -230,36 +228,31 @@ public class Usuarios extends javax.swing.JFrame {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.FIRST_LINE_START;
         pnlMain.add(pnlLinhaDecorativa, gridBagConstraints);
 
-        pnlUser1.setMinimumSize(new java.awt.Dimension(1200, 100));
-        pnlUser1.setPreferredSize(new java.awt.Dimension(1200, 100));
+        sclUuarios.setMinimumSize(new java.awt.Dimension(1200, 400));
+        sclUuarios.setPreferredSize(new java.awt.Dimension(200, 200));
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
+                "Selecionar", "Nome", "Email", "Nivel de Acesso", "CPF"
             }
-        ));
-        jScrollPane1.setViewportView(jTable1);
+        ) {
+            boolean[] canEdit = new boolean [] {
+                true, false, false, false, false
+            };
 
-        javax.swing.GroupLayout pnlUser1Layout = new javax.swing.GroupLayout(pnlUser1);
-        pnlUser1.setLayout(pnlUser1Layout);
-        pnlUser1Layout.setHorizontalGroup(
-            pnlUser1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 1200, Short.MAX_VALUE)
-        );
-        pnlUser1Layout.setVerticalGroup(
-            pnlUser1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlUser1Layout.createSequentialGroup()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
-        );
-
-        sclUuarios.setViewportView(pnlUser1);
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        jTable2.setMinimumSize(new java.awt.Dimension(1200, 80));
+        jTable2.setPreferredSize(new java.awt.Dimension(1200, 80));
+        sclUuarios.setViewportView(jTable2);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -316,8 +309,7 @@ public class Usuarios extends javax.swing.JFrame {
     private javax.swing.JButton btnSementes6;
     private javax.swing.JButton btnSementes7;
     private javax.swing.JButton btnSementes8;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
+    private javax.swing.JTable jTable2;
     private javax.swing.JLabel lblControleUsuarios;
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblSubtitulo;
@@ -327,7 +319,6 @@ public class Usuarios extends javax.swing.JFrame {
     private javax.swing.JPanel pnlLinhaDecorativa;
     private javax.swing.JPanel pnlLogoENome;
     private javax.swing.JPanel pnlMain;
-    private javax.swing.JPanel pnlUser1;
     private javax.swing.JScrollPane sclUuarios;
     // End of variables declaration//GEN-END:variables
 }
