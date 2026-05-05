@@ -4,6 +4,7 @@
  */
 package View;
 
+import View.NovoUsuario;
 import java.awt.Font;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -441,6 +442,7 @@ public class Usuarios extends javax.swing.JFrame {
         btnNovo.setMaximumSize(new java.awt.Dimension(150, 40));
         btnNovo.setMinimumSize(new java.awt.Dimension(150, 30));
         btnNovo.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnNovo.addActionListener(this::btnNovoActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -535,6 +537,11 @@ public class Usuarios extends javax.swing.JFrame {
     private void btnPaginaIncialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaginaIncialActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnPaginaIncialActionPerformed
+
+    private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
+        // TODO add your handling code here:
+        new NovoUsuario().setVisible(true);
+    }//GEN-LAST:event_btnNovoActionPerformed
 
     /**
      * @param args the command line arguments

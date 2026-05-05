@@ -3,7 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package View;
-import controller.*;
 import java.awt.Color;
 import java.awt.Font;
 import java.io.InputStream;
