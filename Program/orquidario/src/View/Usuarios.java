@@ -92,9 +92,16 @@ public class Usuarios extends javax.swing.JFrame {
     public Usuarios() {
         initComponents();
         //Maximiza a tela e bloqueia o redimensionamento
-        this.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
-        this.setResizable(false);
-        
+        // 1. Captura o ambiente gráfico atual e os limites máximos permitidos (isso respeita a barra de tarefas)
+        java.awt.GraphicsEnvironment env = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment();
+        java.awt.Rectangle limitesDaTela = env.getMaximumWindowBounds();
+
+        // 2. Define a janela exatamente com o tamanho desse espaço útil
+        this.setBounds(limitesDaTela);
+
+        // 3. bloqueio de redimensionamento
+        this.setResizable(true);
+    
         javax.swing.table.JTableHeader header = tblUsuario.getTableHeader();
 
         // Aplica um renderizador customizado para sobrescrever o visual padrão cinza
@@ -188,6 +195,7 @@ public class Usuarios extends javax.swing.JFrame {
         pnlMain = new javax.swing.JPanel();
         lblControleUsuarios = new javax.swing.JLabel();
         pnlLinhaDecorativa = new javax.swing.JPanel();
+        txtBarraPesquisa = new javax.swing.JTextField();
         sclUuarios = new javax.swing.JScrollPane();
         tblUsuario = new javax.swing.JTable();
         pnlBotoesCRUD = new javax.swing.JPanel();
@@ -201,14 +209,14 @@ public class Usuarios extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(10, 10, 10));
+        setPreferredSize(new java.awt.Dimension(1920, 1080));
         setResizable(false);
-        getContentPane().setLayout(new java.awt.GridBagLayout());
 
         pnlHeader.setBackground(new java.awt.Color(30, 30, 30));
         pnlHeader.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(212, 175, 55)));
         pnlHeader.setMaximumSize(new java.awt.Dimension(2147483647, 180));
         pnlHeader.setMinimumSize(new java.awt.Dimension(1280, 180));
-        pnlHeader.setPreferredSize(new java.awt.Dimension(1920, 180));
+        pnlHeader.setPreferredSize(new java.awt.Dimension(1280, 180));
         pnlHeader.setRequestFocusEnabled(false);
 
         pnlLogoENome.setBackground(new java.awt.Color(10, 10, 10));
@@ -310,7 +318,7 @@ public class Usuarios extends javax.swing.JFrame {
             .addGroup(pnlHeaderLayout.createSequentialGroup()
                 .addGap(113, 113, 113)
                 .addComponent(pnlLogoENome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 168, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(pnlBotoes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(113, 113, 113))
         );
@@ -324,21 +332,14 @@ public class Usuarios extends javax.swing.JFrame {
                     .addGroup(pnlHeaderLayout.createSequentialGroup()
                         .addGap(54, 54, 54)
                         .addComponent(pnlBotoes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(63, Short.MAX_VALUE))
         );
 
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 240;
-        gridBagConstraints.ipady = -41;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.FIRST_LINE_START;
-        getContentPane().add(pnlHeader, gridBagConstraints);
+        getContentPane().add(pnlHeader, java.awt.BorderLayout.PAGE_START);
 
         pnlMain.setBackground(new java.awt.Color(10, 10, 10));
         pnlMain.setForeground(new java.awt.Color(212, 175, 55));
-        pnlMain.setPreferredSize(new java.awt.Dimension(1920, 310));
+        pnlMain.setPreferredSize(new java.awt.Dimension(1300, 310));
         pnlMain.setLayout(new java.awt.GridBagLayout());
 
         lblControleUsuarios.setBackground(new java.awt.Color(10, 10, 10));
@@ -351,6 +352,7 @@ public class Usuarios extends javax.swing.JFrame {
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.FIRST_LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 10, 0);
         pnlMain.add(lblControleUsuarios, gridBagConstraints);
 
         pnlLinhaDecorativa.setBackground(new java.awt.Color(217, 175, 55));
@@ -371,13 +373,25 @@ public class Usuarios extends javax.swing.JFrame {
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.FIRST_LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 30, 0);
         pnlMain.add(pnlLinhaDecorativa, gridBagConstraints);
+
+        txtBarraPesquisa.setBackground(new java.awt.Color(10, 10, 10));
+        txtBarraPesquisa.setForeground(new java.awt.Color(212, 175, 55));
+        txtBarraPesquisa.setText("Pesquise por nome ou e-mail");
+        txtBarraPesquisa.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 20, 0);
+        pnlMain.add(txtBarraPesquisa, gridBagConstraints);
 
         sclUuarios.setBackground(new java.awt.Color(30, 30, 30));
         sclUuarios.setForeground(new java.awt.Color(212, 175, 55));
         sclUuarios.setViewportBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 2, true));
         sclUuarios.setMinimumSize(new java.awt.Dimension(1200, 400));
-        sclUuarios.setPreferredSize(new java.awt.Dimension(1200, 200));
+        sclUuarios.setPreferredSize(new java.awt.Dimension(1200, 400));
 
         tblUsuario.setBackground(new java.awt.Color(30, 30, 30));
         tblUsuario.setForeground(new java.awt.Color(212, 175, 55));
@@ -415,7 +429,7 @@ public class Usuarios extends javax.swing.JFrame {
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridy = 3;
         pnlMain.add(sclUuarios, gridBagConstraints);
 
         pnlBotoesCRUD.setBackground(new java.awt.Color(10, 10, 10));
@@ -464,21 +478,13 @@ public class Usuarios extends javax.swing.JFrame {
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 3;
+        gridBagConstraints.gridy = 4;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.EAST;
         pnlMain.add(pnlBotoesCRUD, gridBagConstraints);
 
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 1;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
-        gridBagConstraints.ipadx = 320;
-        gridBagConstraints.ipady = 125;
-        getContentPane().add(pnlMain, gridBagConstraints);
+        getContentPane().add(pnlMain, java.awt.BorderLayout.CENTER);
 
         pnlFooter.setBackground(new java.awt.Color(10, 10, 10));
-        pnlFooter.setMinimumSize(new java.awt.Dimension(1080, 58));
-        pnlFooter.setPreferredSize(new java.awt.Dimension(1920, 58));
         pnlFooter.setLayout(new java.awt.GridBagLayout());
 
         lblNome.setBackground(new java.awt.Color(10, 10, 10));
@@ -521,12 +527,7 @@ public class Usuarios extends javax.swing.JFrame {
         gridBagConstraints.gridy = 0;
         pnlFooter.add(pnlSeparadorBottom, gridBagConstraints);
 
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.ipadx = 540;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.FIRST_LINE_START;
-        getContentPane().add(pnlFooter, gridBagConstraints);
+        getContentPane().add(pnlFooter, java.awt.BorderLayout.PAGE_END);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -586,5 +587,6 @@ public class Usuarios extends javax.swing.JFrame {
     private javax.swing.JPanel pnlSeparadorBottom;
     private javax.swing.JScrollPane sclUuarios;
     private javax.swing.JTable tblUsuario;
+    private javax.swing.JTextField txtBarraPesquisa;
     // End of variables declaration//GEN-END:variables
 }
