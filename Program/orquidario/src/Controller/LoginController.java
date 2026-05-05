@@ -24,27 +24,29 @@ public class LoginController {
     }
 
     
-    public void cadastrarUsuario(String nome, String login, String senhaPlana, NivelAcesso nivel) throws Exception {
+   public void cadastrarUsuario(String nome, String login, String senhaPlana, NivelAcesso nivel, String cpf) throws Exception {
         
-        // aqui é pra ver se o email ja existe
         List<Usuario> usuarios = dao.listarTodos();
-        boolean emailJaExiste = usuarios.stream().anyMatch(u -> u.getLogin().equalsIgnoreCase(login));
         
+        // aqui é pra verificar se o email existe
+        boolean emailJaExiste = usuarios.stream().anyMatch(u -> u.getLogin().equalsIgnoreCase(login));
         if (emailJaExiste) {
             throw new Exception("Este e-mail já está cadastrado no sistema.");
         }
 
-        
+        // verifica se o CPF já existe
+        boolean cpfJaExiste = usuarios.stream().anyMatch(u -> u.getCpf().equals(cpf));
+        if (cpfJaExiste) {
+            throw new Exception("Este CPF já está cadastrado no sistema.");
+        }
+
         Usuario novoUsuario = new Usuario();
         novoUsuario.setNome(nome);
         novoUsuario.setLogin(login);
-        
-        // criptografa antes de salvar no banco
+        novoUsuario.setCpf(cpf); 
         novoUsuario.setSenhaHash(gerarHashSeguro(senhaPlana)); 
-        
         novoUsuario.setNivelAcesso(nivel);
 
-        // aqui é pro DAO salvar no banco
         dao.salvar(novoUsuario);
     }
     
