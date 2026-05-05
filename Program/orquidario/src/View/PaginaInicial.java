@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package View;
-import Controller.LoginController;
+import controller.*;
 import java.awt.Color;
 import java.awt.Font;
 import java.io.InputStream;
@@ -214,6 +214,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBotoesTelas.setLayout(new java.awt.GridBagLayout());
 
         pnlBtnSementes.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBtnSementes.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         pnlBtnSementes.setMaximumSize(new java.awt.Dimension(300, 300));
         pnlBtnSementes.setMinimumSize(new java.awt.Dimension(200, 200));
         pnlBtnSementes.setPreferredSize(new java.awt.Dimension(250, 250));
@@ -252,6 +253,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBotoesTelas.add(pnlBtnSementes, gridBagConstraints);
 
         pnlBtnCultivos.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBtnCultivos.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         pnlBtnCultivos.setMaximumSize(new java.awt.Dimension(300, 300));
         pnlBtnCultivos.setMinimumSize(new java.awt.Dimension(200, 200));
         pnlBtnCultivos.setPreferredSize(new java.awt.Dimension(250, 250));
@@ -286,6 +288,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBotoesTelas.add(pnlBtnCultivos, gridBagConstraints);
 
         pnlBtnCruzamentos.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBtnCruzamentos.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         pnlBtnCruzamentos.setMaximumSize(new java.awt.Dimension(300, 300));
         pnlBtnCruzamentos.setMinimumSize(new java.awt.Dimension(200, 200));
         pnlBtnCruzamentos.setPreferredSize(new java.awt.Dimension(250, 250));
@@ -320,6 +323,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBotoesTelas.add(pnlBtnCruzamentos, gridBagConstraints);
 
         pnlBtnClientes.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBtnClientes.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         pnlBtnClientes.setMaximumSize(new java.awt.Dimension(300, 300));
         pnlBtnClientes.setMinimumSize(new java.awt.Dimension(200, 200));
         pnlBtnClientes.setPreferredSize(new java.awt.Dimension(250, 250));
@@ -355,6 +359,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBotoesTelas.add(pnlBtnClientes, gridBagConstraints);
 
         pnlBtnUsuarios.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBtnUsuarios.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         pnlBtnUsuarios.setMaximumSize(new java.awt.Dimension(300, 300));
         pnlBtnUsuarios.setMinimumSize(new java.awt.Dimension(200, 200));
         pnlBtnUsuarios.setPreferredSize(new java.awt.Dimension(250, 250));
@@ -395,6 +400,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBotoesTelas.add(pnlBtnUsuarios, gridBagConstraints);
 
         pnlBtnRelatorios.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBtnRelatorios.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         pnlBtnRelatorios.setMaximumSize(new java.awt.Dimension(300, 300));
         pnlBtnRelatorios.setMinimumSize(new java.awt.Dimension(200, 200));
         pnlBtnRelatorios.setPreferredSize(new java.awt.Dimension(250, 250));
