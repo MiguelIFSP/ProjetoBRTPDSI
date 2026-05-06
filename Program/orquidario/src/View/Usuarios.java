@@ -53,37 +53,31 @@ public class Usuarios extends javax.swing.JFrame {
         }
     }
     
-    public void carregarDados(){
-        List <Usuario> usuarios = new ArrayList<>();
+    public void carregarDados(String termoPesquisa) {
         
-        Usuario exemplo = new Usuario();
-        exemplo.setId(1);
-        exemplo.setNome("teste");
-        exemplo.setLogin("login.teste");
-        exemplo.setCpf("123.456.789-19");
-        exemplo.setNivelAcesso(NivelAcesso.OPERADOR);
-        exemplo.setSenhaHash("senha");
-        
-        usuarios.add(exemplo);
-        usuarios.add(exemplo);
-        usuarios.add(exemplo);
-        
-        // 1. Capturar o modelo da tabela que o NetBeans criou
         DefaultTableModel modelo = (DefaultTableModel) tblUsuario.getModel();
 
-        // 2. Limpar a tabela antes de carregar (evita duplicar linhas se chamar o método 2 vezes)
+        //limpa a tabela antes de carregar
         modelo.setRowCount(0);
         
-        for (int i = 0; i < usuarios.size(); i++){
-            modelo.addRow(new Object[]{
-                false, // Coluna 0: Checkbox (Boolean) gerado pelo NetBeans, inicia desmarcado
-                usuarios.get(i).getNome(),
-                usuarios.get(i).getLogin(),
-                usuarios.get(i).getNivelAcesso(),
-                usuarios.get(i).getCpf(),
-            });
+        try {
+            
+            Controller.UsuarioController controller = new Controller.UsuarioController();
+            List<model.Usuario> lista = controller.buscarUsuarios(termoPesquisa);
+            
+           
+            for (model.Usuario u : lista) {
+                modelo.addRow(new Object[]{
+                    false,                  // Coluna 0: Checkbox
+                    u.getNome(),            // Coluna 1: Nome
+                    u.getLogin(),           // Coluna 2: Email/Login
+                    u.getNivelAcesso(),     // Coluna 3: Nível (ADMINISTRADOR/OPERADOR)
+                    u.getCpf()              // Coluna 4: CPF
+                });
+            }
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao carregar dados do banco: " + e.getMessage());
         }
-        tblUsuario.setModel(modelo);
     }
     
     /**
@@ -167,7 +161,7 @@ public class Usuarios extends javax.swing.JFrame {
         tblUsuario.getTableHeader().setResizingAllowed(false);
         
         aplicarFonteCustomizada();
-        carregarDados();
+        carregarDados("");
     }
 
     /**
@@ -380,6 +374,11 @@ public class Usuarios extends javax.swing.JFrame {
         txtBarraPesquisa.setForeground(new java.awt.Color(212, 175, 55));
         txtBarraPesquisa.setText("Pesquise por nome ou e-mail");
         txtBarraPesquisa.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        txtBarraPesquisa.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtBarraPesquisaKeyReleased(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -470,6 +469,7 @@ public class Usuarios extends javax.swing.JFrame {
         btnExcluir.setMaximumSize(new java.awt.Dimension(150, 40));
         btnExcluir.setMinimumSize(new java.awt.Dimension(150, 30));
         btnExcluir.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnExcluir.addActionListener(this::btnExcluirActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -543,6 +543,48 @@ public class Usuarios extends javax.swing.JFrame {
         novoUsuario.setLocationRelativeTo(this);
         novoUsuario.setVisible(true);
     }//GEN-LAST:event_btnNovoActionPerformed
+
+    private void txtBarraPesquisaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBarraPesquisaKeyReleased
+// Toda vez que o usuário soltar uma tecla, a tabela recarrega filtrada
+        String pesquisa = txtBarraPesquisa.getText();
+        
+        // Ignora a mensagem padrão que você colocou na caixa
+        if (pesquisa.equals("Pesquise por nome ou e-mail")) {
+            carregarDados("");
+        } else {
+            carregarDados(pesquisa);
+        }
+    }//GEN-LAST:event_txtBarraPesquisaKeyReleased
+
+    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
+        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblUsuario.getModel();
+        Controller.UsuarioController controller = new Controller.UsuarioController();
+        boolean apagouAlguem = false;
+
+        try {
+            // percorre todas as linhas da tabela (de baixo para cima para evitar erros ao remover linhas)
+            for (int i = modelo.getRowCount() - 1; i >= 0; i--) {
+                Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); // Pega a checkbox
+                
+                if (selecionado != null && selecionado) {
+                    // Pega o E-mail (que está na coluna 2)
+                    String emailUsuario = modelo.getValueAt(i, 2).toString();
+                    controller.excluirPorEmail(emailUsuario);
+                    apagouAlguem = true;
+                }
+            }
+            
+            if (apagouAlguem) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Usuário(s) excluído(s) com sucesso!");
+                carregarDados(""); // aq atualiza a tabela para sumir com a linha
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos um usuário na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+            }
+            
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao excluir: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnExcluirActionPerformed
 
     /**
      * @param args the command line arguments
