@@ -210,6 +210,7 @@ public class Usuarios extends javax.swing.JFrame {
         setBackground(new java.awt.Color(10, 10, 10));
         setPreferredSize(new java.awt.Dimension(1920, 1080));
         setResizable(false);
+        getContentPane().setLayout(new java.awt.BorderLayout());
 
         pnlHeader.setBackground(new java.awt.Color(30, 30, 30));
         pnlHeader.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(212, 175, 55)));
@@ -246,7 +247,6 @@ public class Usuarios extends javax.swing.JFrame {
         btnSementes.setBackground(new java.awt.Color(10, 10, 10));
         btnSementes.setForeground(new java.awt.Color(212, 175, 55));
         btnSementes.setText("Sementes");
-        btnSementes.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnSementes.setMaximumSize(new java.awt.Dimension(150, 40));
         btnSementes.setMinimumSize(new java.awt.Dimension(150, 30));
         btnSementes.setPreferredSize(new java.awt.Dimension(150, 40));
@@ -257,7 +257,6 @@ public class Usuarios extends javax.swing.JFrame {
         btnCultivos.setBackground(new java.awt.Color(10, 10, 10));
         btnCultivos.setForeground(new java.awt.Color(212, 175, 55));
         btnCultivos.setText("Cultivos");
-        btnCultivos.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnCultivos.setMaximumSize(new java.awt.Dimension(150, 40));
         btnCultivos.setMinimumSize(new java.awt.Dimension(150, 30));
         btnCultivos.setPreferredSize(new java.awt.Dimension(150, 40));
@@ -268,7 +267,6 @@ public class Usuarios extends javax.swing.JFrame {
         btnCruzamentos.setBackground(new java.awt.Color(10, 10, 10));
         btnCruzamentos.setForeground(new java.awt.Color(212, 175, 55));
         btnCruzamentos.setText("Cruzmentos");
-        btnCruzamentos.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnCruzamentos.setMaximumSize(new java.awt.Dimension(150, 40));
         btnCruzamentos.setMinimumSize(new java.awt.Dimension(150, 30));
         btnCruzamentos.setPreferredSize(new java.awt.Dimension(150, 40));
@@ -279,7 +277,6 @@ public class Usuarios extends javax.swing.JFrame {
         btnClientes.setBackground(new java.awt.Color(10, 10, 10));
         btnClientes.setForeground(new java.awt.Color(212, 175, 55));
         btnClientes.setText("Clientes");
-        btnClientes.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnClientes.setMaximumSize(new java.awt.Dimension(150, 40));
         btnClientes.setMinimumSize(new java.awt.Dimension(150, 30));
         btnClientes.setPreferredSize(new java.awt.Dimension(150, 40));
@@ -290,7 +287,6 @@ public class Usuarios extends javax.swing.JFrame {
         btnRelatoritos.setBackground(new java.awt.Color(10, 10, 10));
         btnRelatoritos.setForeground(new java.awt.Color(212, 175, 55));
         btnRelatoritos.setText("Relatórios");
-        btnRelatoritos.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnRelatoritos.setMaximumSize(new java.awt.Dimension(150, 40));
         btnRelatoritos.setMinimumSize(new java.awt.Dimension(150, 30));
         btnRelatoritos.setPreferredSize(new java.awt.Dimension(150, 40));
@@ -301,7 +297,6 @@ public class Usuarios extends javax.swing.JFrame {
         btnPaginaIncial.setBackground(new java.awt.Color(10, 10, 10));
         btnPaginaIncial.setForeground(new java.awt.Color(212, 175, 55));
         btnPaginaIncial.setText("Pagina Inícial");
-        btnPaginaIncial.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnPaginaIncial.setMaximumSize(new java.awt.Dimension(150, 40));
         btnPaginaIncial.setMinimumSize(new java.awt.Dimension(150, 30));
         btnPaginaIncial.setPreferredSize(new java.awt.Dimension(150, 40));
@@ -378,7 +373,6 @@ public class Usuarios extends javax.swing.JFrame {
         txtBarraPesquisa.setBackground(new java.awt.Color(10, 10, 10));
         txtBarraPesquisa.setForeground(new java.awt.Color(212, 175, 55));
         txtBarraPesquisa.setText("Pesquise por nome ou e-mail");
-        txtBarraPesquisa.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtBarraPesquisa.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtBarraPesquisaKeyReleased(evt);
@@ -393,7 +387,6 @@ public class Usuarios extends javax.swing.JFrame {
 
         sclUuarios.setBackground(new java.awt.Color(30, 30, 30));
         sclUuarios.setForeground(new java.awt.Color(212, 175, 55));
-        sclUuarios.setViewportBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 2, true));
         sclUuarios.setMinimumSize(new java.awt.Dimension(1200, 400));
         sclUuarios.setPreferredSize(new java.awt.Dimension(1200, 400));
 
@@ -456,7 +449,6 @@ public class Usuarios extends javax.swing.JFrame {
         btnEditar.setBackground(new java.awt.Color(10, 10, 10));
         btnEditar.setForeground(new java.awt.Color(212, 175, 55));
         btnEditar.setText("Editar");
-        btnEditar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnEditar.setMaximumSize(new java.awt.Dimension(150, 40));
         btnEditar.setMinimumSize(new java.awt.Dimension(150, 30));
         btnEditar.setPreferredSize(new java.awt.Dimension(150, 40));
@@ -471,7 +463,6 @@ public class Usuarios extends javax.swing.JFrame {
         btnExcluir.setBackground(new java.awt.Color(10, 10, 10));
         btnExcluir.setForeground(new java.awt.Color(212, 22, 35));
         btnExcluir.setText("Excluir");
-        btnExcluir.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnExcluir.setMaximumSize(new java.awt.Dimension(150, 40));
         btnExcluir.setMinimumSize(new java.awt.Dimension(150, 30));
         btnExcluir.setPreferredSize(new java.awt.Dimension(150, 40));
@@ -545,10 +536,13 @@ public class Usuarios extends javax.swing.JFrame {
     }//GEN-LAST:event_btnPaginaIncialActionPerformed
 
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
-        // TODO add your handling code here:
+       
         NovoUsuario novoUsuario = new NovoUsuario(this, true);
         novoUsuario.setLocationRelativeTo(this);
-        novoUsuario.setVisible(true);
+        novoUsuario.setVisible(true); // O sistema pausa aqui e espera a janelinha fechar
+        
+        // ASSIM QUE A JANELINHA FECHAR, O CÓDIGO CONTINUA AQUI:
+        carregarDados(""); // Manda a tabela ir no banco e puxar os dados atualizados!
     }//GEN-LAST:event_btnNovoActionPerformed
 
     private void txtBarraPesquisaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBarraPesquisaKeyReleased
@@ -599,9 +593,38 @@ public class Usuarios extends javax.swing.JFrame {
     }//GEN-LAST:event_btnExcluirActionPerformed
 
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
-        EditarUsuario editarUsuario = new EditarUsuario(this, true);
-        editarUsuario.setLocationRelativeTo(this);
-        editarUsuario.setVisible(true);
+    javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblUsuario.getModel();
+        Controller.UsuarioController controller = new Controller.UsuarioController();
+        String emailSelecionado = null;
+
+        // Procura qual linha está com a Checkbox marcada
+        for (int i = 0; i < modelo.getRowCount(); i++) {
+            Boolean selecionado = (Boolean) modelo.getValueAt(i, 0);
+            if (selecionado != null && selecionado) {
+                emailSelecionado = modelo.getValueAt(i, 2).toString(); // A coluna 2 é onde fica o Login/Email
+                break; // Achou um marcado, já pode parar o loop
+            }
+        }
+
+        if (emailSelecionado != null) {
+            try {
+                // Busca o objeto completo no banco
+                model.Usuario usuarioParaEditar = controller.buscarPorEmail(emailSelecionado);
+                
+                // Abre a tela de Edição passando o usuário
+                EditarUsuario dialog = new EditarUsuario(this, true, usuarioParaEditar);
+                dialog.setLocationRelativeTo(this); // Centraliza na tela
+                dialog.setVisible(true); // O código pausa aqui até a tela de edição ser fechada
+                
+                // Assim que a tela de edição fechar, recarrega a tabela para mostrar os novos dados!
+                carregarDados(""); 
+                
+            } catch (Exception e) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Erro ao abrir edição: " + e.getMessage());
+            }
+        } else {
+             javax.swing.JOptionPane.showMessageDialog(this, "Selecione um usuário na caixa para editar.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+        }
     }//GEN-LAST:event_btnEditarActionPerformed
 
     /**

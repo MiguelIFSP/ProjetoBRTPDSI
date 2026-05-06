@@ -39,4 +39,32 @@ public class UsuarioController {
         
         dao.deletar(usuarioParaExcluir.getId());
     }
+    public Usuario buscarPorEmail(String email) {
+        return dao.listarTodos().stream()
+                .filter(u -> u.getLogin().equals(email))
+                .findFirst()
+                .orElse(null);
+    }
+
+    
+    public void atualizarUsuario(Integer id, String nome, String cpf, String login, model.NivelAcesso nivel, String senhaPlana) throws Exception {
+        Usuario u = dao.buscarPorId(id);
+        if (u == null) {
+            throw new Exception("Usuário não encontrado no banco de dados.");
+        }
+
+        u.setNome(nome);
+        u.setCpf(cpf);
+        u.setLogin(login);
+        u.setNivelAcesso(nivel);
+
+        // Se ele digitou uma senha nova (diferente do placeholder padrão), nós criptografamos e atualizamos.
+        // Se ele deixou em branco ou com o placeholder, a senha antiga é mantida no banco.
+        if (senhaPlana != null && !senhaPlana.trim().isEmpty() && !senhaPlana.equals("0123456789012345")) {
+            Controller.LoginController loginController = new Controller.LoginController();
+            u.setSenhaHash(loginController.gerarHashSeguro(senhaPlana));
+        }
+
+        dao.atualizar(u);
+    }
 }

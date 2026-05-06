@@ -414,12 +414,36 @@ public class NovoUsuario extends javax.swing.JDialog {
     }//GEN-LAST:event_txtLoginFocusLost
 
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
-        // TODO add your handling code here:
-        int confirmacao = 0;
-        confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente salvar o cadastro?");
-        JOptionPane.showMessageDialog(rootPane, "Dados não salvos no banco de dados :/");
-        if(confirmacao == JOptionPane.YES_OPTION){
-            this.dispose();            
+     try {
+            // 1. Coleta os dados que o usuário digitou na tela
+            String nome = txtNome.getText();
+            String cpf = txtCpf.getText();
+            String login = txtLogin.getText();
+            String senha = new String(pwdSenha.getPassword());
+            int nivelIndex = cmbNivelAcesso.getSelectedIndex();
+
+            // 2. Validações de segurança: Impede de salvar se o usuário não preencheu ou deixou o "Ex.:"
+            if (nivelIndex == 0) {
+                throw new Exception("Por favor, selecione o Nível de Acesso.");
+            }
+            if (nome.startsWith("Ex.:") || cpf.startsWith("Ex.:") || login.startsWith("Ex.:") || senha.equals("0123456789012345")) {
+                throw new Exception("Por favor, preencha todos os campos com os dados reais do novo usuário.");
+            }
+
+            // Define se é Admin ou Operador com base na combobox
+            model.NivelAcesso nivel = (nivelIndex == 1) ? model.NivelAcesso.ADMINISTRADOR : model.NivelAcesso.OPERADOR;
+
+            // 3. Chama o Controller para salvar no banco (Usamos o LoginController porque a regra de criptografia já está lá!)
+            Controller.LoginController controller = new Controller.LoginController();
+            controller.cadastrarUsuario(nome, login, senha, nivel, cpf);
+
+            // 4. Sucesso!
+            javax.swing.JOptionPane.showMessageDialog(this, "Usuário cadastrado com sucesso no sistema!");
+            this.dispose(); // Fecha a janelinha
+
+        } catch (Exception e) {
+            // Se o CPF já existir ou der outro erro, avisa na tela
+            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage(), "Erro ao cadastrar", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnNovoActionPerformed
 

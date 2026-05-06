@@ -66,6 +66,43 @@ public class EditarUsuario extends javax.swing.JDialog {
     /**
      * Creates new form NovoUsuario1
      */
+    
+    // Variável para guardar o ID do usuário que estamos editando
+    private Integer idUsuarioEdicao;
+
+    // NOVO CONSTRUTOR: Recebe o usuário e preenche os campos
+    public EditarUsuario(java.awt.Frame parent, boolean modal, model.Usuario usuario) {
+        super(parent, modal);
+        initComponents();
+        aplicarFonteCustomizada();
+
+        if (usuario != null) {
+            this.idUsuarioEdicao = usuario.getId();
+            
+            // Preenche os campos e muda a cor (tirando o efeito de placeholder)
+            txtNome.setText(usuario.getNome());
+            txtNome.setForeground(new java.awt.Color(212, 175, 55));
+            
+            txtCpf.setText(usuario.getCpf());
+            txtCpf.setForeground(new java.awt.Color(212, 175, 55));
+            
+            txtEmail.setText(usuario.getLogin()); 
+            txtEmail.setForeground(new java.awt.Color(212, 175, 55));
+            
+            txtLogin.setText(usuario.getLogin());
+            txtLogin.setForeground(new java.awt.Color(212, 175, 55));
+            
+            if (usuario.getNivelAcesso() == model.NivelAcesso.ADMINISTRADOR) {
+                cmbNivelAcesso.setSelectedIndex(1);
+            } else {
+                cmbNivelAcesso.setSelectedIndex(2);
+            }
+            
+            // Limpa o campo de senha (só preenche se quiser alterar)
+            pwdSenha.setText("");
+        }
+    }
+   
     public EditarUsuario(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
@@ -414,12 +451,33 @@ public class EditarUsuario extends javax.swing.JDialog {
     }//GEN-LAST:event_txtLoginFocusLost
 
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
-        // TODO add your handling code here:
-        int confirmacao = 0;
-        confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente salvar as alterações no cadastro?");
-        JOptionPane.showMessageDialog(rootPane, "Dados não salvos no banco de dados :/");
-        if(confirmacao == JOptionPane.YES_OPTION){
-            this.dispose();            
+      try {
+            // 1. Coleta os dados da tela
+            String nome = txtNome.getText();
+            String cpf = txtCpf.getText();
+            String login = txtLogin.getText();
+            String senha = new String(pwdSenha.getPassword());
+            int nivelIndex = cmbNivelAcesso.getSelectedIndex();
+
+            // 2. Validações básicas
+            if (nivelIndex == 0) {
+                throw new Exception("Por favor, selecione o Nível de Acesso.");
+            }
+            if (nome.startsWith("Ex.:") || cpf.startsWith("Ex.:") || login.startsWith("Ex.:")) {
+                throw new Exception("Por favor, preencha todos os campos corretamente.");
+            }
+
+            model.NivelAcesso nivel = (nivelIndex == 1) ? model.NivelAcesso.ADMINISTRADOR : model.NivelAcesso.OPERADOR;
+
+            // 3. Manda o Controller atualizar no banco
+            Controller.UsuarioController controller = new Controller.UsuarioController();
+            controller.atualizarUsuario(idUsuarioEdicao, nome, cpf, login, nivel, senha);
+
+            javax.swing.JOptionPane.showMessageDialog(this, "Usuário atualizado com sucesso no banco de dados!");
+            this.dispose(); // Fecha a tela de edição
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage(), "Erro ao salvar", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnNovoActionPerformed
 
