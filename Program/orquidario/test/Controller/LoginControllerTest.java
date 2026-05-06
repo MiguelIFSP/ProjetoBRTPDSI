@@ -45,11 +45,11 @@ public class LoginControllerTest {
     @Test
     public void testCadastrarUsuario() throws Exception {
         System.out.println("cadastrarUsuario");
-        String nome = "User";
-        String login = "User@user";
-        String senhaPlana = "User";
+        String nome = "User2";
+        String login = "User2@user2";
+        String senhaPlana = "User2";
         NivelAcesso nivel = NivelAcesso.ADMINISTRADOR;;
-        String cpf = "123.456.789-00";
+        String cpf = "222.222.222-00";
         LoginController instance = new LoginController();
         instance.cadastrarUsuario(nome, login, senhaPlana, nivel, cpf);
     }
@@ -61,8 +61,8 @@ public class LoginControllerTest {
     @Test
     public void testAutenticar() throws Exception {
         System.out.println("autenticar");
-        String login = "User@user";
-        String senhaPlana = "User";
+        String login = "User2@user2";
+        String senhaPlana = "User2";
         LoginController instance = new LoginController();
         Usuario result = instance.autenticar(login, senhaPlana);
         assertNotNull(result);
@@ -76,7 +76,7 @@ public class LoginControllerTest {
     @Test
     public void testGerarHashSeguro() {
         System.out.println("gerarHashSeguro");
-        String textoPadrao = "User";
+        String textoPadrao = "User2";
         LoginController instance = new LoginController();
         String result = instance.gerarHashSeguro(textoPadrao);
         assertNotNull(result);
