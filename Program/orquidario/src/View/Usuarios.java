@@ -4,7 +4,6 @@
  */
 package View;
 
-import View.NovoUsuario;
 import java.awt.Font;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -540,7 +539,9 @@ public class Usuarios extends javax.swing.JFrame {
 
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
         // TODO add your handling code here:
-        new NovoUsuario().setVisible(true);
+        NovoUsuario novoUsuario = new NovoUsuario(this, true);
+        novoUsuario.setLocationRelativeTo(this);
+        novoUsuario.setVisible(true);
     }//GEN-LAST:event_btnNovoActionPerformed
 
     /**

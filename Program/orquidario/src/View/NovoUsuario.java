@@ -1,23 +1,19 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JDialog.java to edit this template
  */
 package View;
 
 import java.awt.Font;
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.List;
-import javax.swing.table.DefaultTableModel;
-import model.NivelAcesso;
-import model.Usuario;
+import javax.swing.JOptionPane;
 
 /**
  *
  * @author bruno
  */
-public class NovoUsuario extends javax.swing.JFrame {
-    
+public class NovoUsuario extends javax.swing.JDialog {
+
     private void aplicarFonteCustomizada() {
         try {
             // 1. Aponta para o caminho onde a fonte está no seu projeto
@@ -37,8 +33,27 @@ public class NovoUsuario extends javax.swing.JFrame {
             
             // 4. Aplica aos seus JLabels (substitua pelos nomes reais das suas variáveis)
             lblNovoUsuario.setFont(fonteTitulomain);
+            
             lblNome.setFont(fonteLabel);
             txtNome.setFont(fonteTextField);
+            
+            lblCpf.setFont(fonteLabel);
+            txtCpf.setFont(fonteTextField);
+            
+            lblEmail.setFont(fonteLabel);
+            txtEmail.setFont(fonteTextField);
+            
+            lblNivelAcesso.setFont(fonteLabel);
+            cmbNivelAcesso.setFont(fonteTextField);
+            
+            lblLogin.setFont(fonteLabel);
+            txtLogin.setFont(fonteTextField);
+            
+            lblSenha.setFont(fonteLabel);
+            pwdSenha.setFont(fonteTextField);
+            
+            btnNovo.setFont(fonteTextField);
+            btnCancelar.setFont(fonteTextField);
         } catch (Exception e) {
             System.err.println("Erro ao carregar a fonte: " + e.getMessage());
             // Se der erro, o Java continuará usando a fonte padrão do sistema
@@ -46,13 +61,13 @@ public class NovoUsuario extends javax.swing.JFrame {
     }
    
     
-    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(NovoUsuario.class.getName());
 
     /**
-     * Creates new form NovoUsuario
+     * Creates new form NovoUsuario1
      */
-    public NovoUsuario() {
+    public NovoUsuario(java.awt.Frame parent, boolean modal) {
+        super(parent, modal);
         initComponents();
         aplicarFonteCustomizada();
     }
@@ -65,48 +80,31 @@ public class NovoUsuario extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-        java.awt.GridBagConstraints gridBagConstraints;
 
-        jPanel1 = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
         pnlBackground = new javax.swing.JPanel();
         lblNovoUsuario = new javax.swing.JLabel();
         pnlLinhaDecorativa = new javax.swing.JPanel();
         lblNome = new javax.swing.JLabel();
         txtNome = new javax.swing.JTextField();
-        lblNome1 = new javax.swing.JLabel();
-        txtNome1 = new javax.swing.JTextField();
-        lblNome2 = new javax.swing.JLabel();
-        txtNome2 = new javax.swing.JTextField();
-        lblNome3 = new javax.swing.JLabel();
-        txtNome3 = new javax.swing.JTextField();
-        lblNome4 = new javax.swing.JLabel();
-        txtNome4 = new javax.swing.JTextField();
-        lblNome5 = new javax.swing.JLabel();
-        txtNome5 = new javax.swing.JTextField();
+        lblCpf = new javax.swing.JLabel();
+        txtCpf = new javax.swing.JTextField();
+        lblEmail = new javax.swing.JLabel();
+        txtEmail = new javax.swing.JTextField();
+        lblNivelAcesso = new javax.swing.JLabel();
+        cmbNivelAcesso = new javax.swing.JComboBox<>();
+        lblLogin = new javax.swing.JLabel();
+        txtLogin = new javax.swing.JTextField();
+        lblSenha = new javax.swing.JLabel();
+        pwdSenha = new javax.swing.JPasswordField();
+        btnNovo = new javax.swing.JButton();
+        btnCancelar = new javax.swing.JButton();
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-
-        jTextArea1.setColumns(20);
-        jTextArea1.setRows(5);
-        jScrollPane1.setViewportView(jTextArea1);
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setBackground(new java.awt.Color(10, 10, 10));
-        setForeground(new java.awt.Color(212, 175, 55));
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setMinimumSize(new java.awt.Dimension(460, 316));
 
         pnlBackground.setBackground(new java.awt.Color(10, 10, 10));
         pnlBackground.setForeground(new java.awt.Color(212, 175, 55));
+        pnlBackground.setMinimumSize(new java.awt.Dimension(460, 316));
 
         lblNovoUsuario.setBackground(new java.awt.Color(10, 10, 10));
         lblNovoUsuario.setForeground(new java.awt.Color(212, 175, 55));
@@ -123,11 +121,11 @@ public class NovoUsuario extends javax.swing.JFrame {
         pnlLinhaDecorativa.setLayout(pnlLinhaDecorativaLayout);
         pnlLinhaDecorativaLayout.setHorizontalGroup(
             pnlLinhaDecorativaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 99, Short.MAX_VALUE)
+            .addGap(0, 0, Short.MAX_VALUE)
         );
         pnlLinhaDecorativaLayout.setVerticalGroup(
             pnlLinhaDecorativaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 11, Short.MAX_VALUE)
+            .addGap(0, 10, Short.MAX_VALUE)
         );
 
         lblNome.setBackground(new java.awt.Color(10, 10, 10));
@@ -149,100 +147,144 @@ public class NovoUsuario extends javax.swing.JFrame {
             }
         });
 
-        lblNome1.setBackground(new java.awt.Color(10, 10, 10));
-        lblNome1.setForeground(new java.awt.Color(212, 175, 55));
-        lblNome1.setText("Email:");
+        lblCpf.setBackground(new java.awt.Color(10, 10, 10));
+        lblCpf.setForeground(new java.awt.Color(212, 175, 55));
+        lblCpf.setText("CPF:");
 
-        txtNome1.setBackground(new java.awt.Color(10, 10, 10));
-        txtNome1.setForeground(new java.awt.Color(212, 175, 55));
-        txtNome1.setText("João da Silva");
-        txtNome1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
-        txtNome1.setMinimumSize(new java.awt.Dimension(64, 26));
-        txtNome1.setPreferredSize(new java.awt.Dimension(70, 26));
+        txtCpf.setBackground(new java.awt.Color(10, 10, 10));
+        txtCpf.setForeground(new java.awt.Color(106, 78, 28));
+        txtCpf.setText("Ex.: 12312312312");
+        txtCpf.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        txtCpf.setMinimumSize(new java.awt.Dimension(64, 26));
+        txtCpf.setPreferredSize(new java.awt.Dimension(70, 26));
+        txtCpf.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtCpfFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtCpfFocusLost(evt);
+            }
+        });
 
-        lblNome2.setBackground(new java.awt.Color(10, 10, 10));
-        lblNome2.setForeground(new java.awt.Color(212, 175, 55));
-        lblNome2.setText("CPF:");
+        lblEmail.setBackground(new java.awt.Color(10, 10, 10));
+        lblEmail.setForeground(new java.awt.Color(212, 175, 55));
+        lblEmail.setText("E-mail:");
 
-        txtNome2.setBackground(new java.awt.Color(10, 10, 10));
-        txtNome2.setForeground(new java.awt.Color(212, 175, 55));
-        txtNome2.setText("João da Silva");
-        txtNome2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
-        txtNome2.setMinimumSize(new java.awt.Dimension(64, 26));
-        txtNome2.setPreferredSize(new java.awt.Dimension(70, 26));
+        txtEmail.setBackground(new java.awt.Color(10, 10, 10));
+        txtEmail.setForeground(new java.awt.Color(106, 78, 28));
+        txtEmail.setText("Ex.: joao.silva@dominio.com");
+        txtEmail.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        txtEmail.setMinimumSize(new java.awt.Dimension(64, 26));
+        txtEmail.setPreferredSize(new java.awt.Dimension(70, 26));
+        txtEmail.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtEmailFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtEmailFocusLost(evt);
+            }
+        });
 
-        lblNome3.setBackground(new java.awt.Color(10, 10, 10));
-        lblNome3.setForeground(new java.awt.Color(212, 175, 55));
-        lblNome3.setText("Nivel de Acesso:");
+        lblNivelAcesso.setBackground(new java.awt.Color(10, 10, 10));
+        lblNivelAcesso.setForeground(new java.awt.Color(212, 175, 55));
+        lblNivelAcesso.setText("Nível de acesso:");
 
-        txtNome3.setBackground(new java.awt.Color(10, 10, 10));
-        txtNome3.setForeground(new java.awt.Color(212, 175, 55));
-        txtNome3.setText("João da Silva");
-        txtNome3.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
-        txtNome3.setMinimumSize(new java.awt.Dimension(64, 26));
-        txtNome3.setPreferredSize(new java.awt.Dimension(70, 26));
+        cmbNivelAcesso.setBackground(new java.awt.Color(10, 10, 10));
+        cmbNivelAcesso.setForeground(new java.awt.Color(106, 78, 28));
+        cmbNivelAcesso.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione", "Administrador", "Operador" }));
+        cmbNivelAcesso.addItemListener(this::cmbNivelAcessoItemStateChanged);
 
-        lblNome4.setBackground(new java.awt.Color(10, 10, 10));
-        lblNome4.setForeground(new java.awt.Color(212, 175, 55));
-        lblNome4.setText("Nome de Login:");
+        lblLogin.setBackground(new java.awt.Color(10, 10, 10));
+        lblLogin.setForeground(new java.awt.Color(212, 175, 55));
+        lblLogin.setText("Nome de Login:");
 
-        txtNome4.setBackground(new java.awt.Color(10, 10, 10));
-        txtNome4.setForeground(new java.awt.Color(212, 175, 55));
-        txtNome4.setText("João da Silva");
-        txtNome4.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
-        txtNome4.setMinimumSize(new java.awt.Dimension(64, 26));
-        txtNome4.setPreferredSize(new java.awt.Dimension(70, 26));
+        txtLogin.setBackground(new java.awt.Color(10, 10, 10));
+        txtLogin.setForeground(new java.awt.Color(106, 78, 28));
+        txtLogin.setText("Ex.: joao.silva");
+        txtLogin.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        txtLogin.setMinimumSize(new java.awt.Dimension(64, 26));
+        txtLogin.setPreferredSize(new java.awt.Dimension(70, 26));
+        txtLogin.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtLoginFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtLoginFocusLost(evt);
+            }
+        });
 
-        lblNome5.setBackground(new java.awt.Color(10, 10, 10));
-        lblNome5.setForeground(new java.awt.Color(212, 175, 55));
-        lblNome5.setText("Senha:");
+        lblSenha.setBackground(new java.awt.Color(10, 10, 10));
+        lblSenha.setForeground(new java.awt.Color(212, 175, 55));
+        lblSenha.setText("Senha:");
 
-        txtNome5.setBackground(new java.awt.Color(10, 10, 10));
-        txtNome5.setForeground(new java.awt.Color(212, 175, 55));
-        txtNome5.setText("João da Silva");
-        txtNome5.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
-        txtNome5.setMinimumSize(new java.awt.Dimension(64, 26));
-        txtNome5.setPreferredSize(new java.awt.Dimension(70, 26));
+        pwdSenha.setBackground(new java.awt.Color(10, 10, 10));
+        pwdSenha.setForeground(new java.awt.Color(212, 175, 55));
+        pwdSenha.setText("0123456789012345");
+        pwdSenha.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        pwdSenha.setMinimumSize(new java.awt.Dimension(64, 26));
+        pwdSenha.setPreferredSize(new java.awt.Dimension(90, 26));
+
+        btnNovo.setBackground(new java.awt.Color(212, 175, 55));
+        btnNovo.setForeground(new java.awt.Color(10, 10, 10));
+        btnNovo.setText("Salvar");
+        btnNovo.setMaximumSize(new java.awt.Dimension(100, 25));
+        btnNovo.setMinimumSize(new java.awt.Dimension(100, 25));
+        btnNovo.setPreferredSize(new java.awt.Dimension(100, 25));
+        btnNovo.addActionListener(this::btnNovoActionPerformed);
+
+        btnCancelar.setBackground(new java.awt.Color(10, 10, 10));
+        btnCancelar.setForeground(new java.awt.Color(212, 22, 35));
+        btnCancelar.setText("Cancelar");
+        btnCancelar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnCancelar.setMaximumSize(new java.awt.Dimension(100, 25));
+        btnCancelar.setMinimumSize(new java.awt.Dimension(100, 25));
+        btnCancelar.setPreferredSize(new java.awt.Dimension(100, 25));
+        btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
         javax.swing.GroupLayout pnlBackgroundLayout = new javax.swing.GroupLayout(pnlBackground);
         pnlBackground.setLayout(pnlBackgroundLayout);
         pnlBackgroundLayout.setHorizontalGroup(
             pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(16, 16, 16)
+                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(pnlBackgroundLayout.createSequentialGroup()
+                            .addGap(49, 49, 49)
+                            .addComponent(lblNome)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(pnlBackgroundLayout.createSequentialGroup()
+                            .addGap(9, 9, 9)
+                            .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(lblNovoUsuario)
+                                .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                        .addComponent(lblNovoUsuario)
-                        .addGap(0, 0, Short.MAX_VALUE))
+                        .addComponent(btnNovo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pnlBackgroundLayout.createSequentialGroup()
+                        .addComponent(lblSenha)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(pwdSenha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(195, 195, 195))
+                    .addGroup(pnlBackgroundLayout.createSequentialGroup()
+                        .addComponent(lblLogin)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlBackgroundLayout.createSequentialGroup()
+                        .addComponent(lblCpf)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtCpf, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlBackgroundLayout.createSequentialGroup()
+                        .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lblEmail)
+                            .addComponent(lblNivelAcesso))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                                .addComponent(lblNome5)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtNome5, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                                .addComponent(lblNome4)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtNome4, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                                .addComponent(lblNome3)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtNome3, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                                .addComponent(lblNome2)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtNome2, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                                .addComponent(lblNome1)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtNome1, javax.swing.GroupLayout.PREFERRED_SIZE, 164, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(lblNome)
-                                    .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, 265, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addContainerGap(23, Short.MAX_VALUE))))
+                            .addComponent(cmbNivelAcesso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(68, Short.MAX_VALUE))
         );
         pnlBackgroundLayout.setVerticalGroup(
             pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -250,39 +292,45 @@ public class NovoUsuario extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(lblNovoUsuario)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(22, 22, 22)
+                .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(23, 23, 23)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblNome))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtNome1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblNome1))
+                    .addComponent(txtCpf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblCpf))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtNome2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblNome2))
+                    .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblEmail))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtNome3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblNome3))
+                    .addComponent(lblNivelAcesso)
+                    .addComponent(cmbNivelAcesso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtNome4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblNome4))
+                    .addComponent(txtLogin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblLogin))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtNome5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblNome5))
-                .addContainerGap(53, Short.MAX_VALUE))
+                    .addComponent(lblSenha)
+                    .addComponent(pwdSenha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnNovo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(24, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlBackground, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(pnlBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -296,17 +344,69 @@ public class NovoUsuario extends javax.swing.JFrame {
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtNome.getText().equals("Ex.: João da Silva")) {
             txtNome.setText("");
-            txtNome.setForeground(new java.awt.Color(212, 175, 55)); 
+            txtNome.setForeground(new java.awt.Color(212, 175, 55));
         }
     }//GEN-LAST:event_txtNomeFocusGained
 
     private void txtNomeFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNomeFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtNome.getText().isEmpty()) {
-            txtNome.setForeground(new java.awt.Color(106, 78, 28)); 
+            txtNome.setForeground(new java.awt.Color(106, 78, 28));
             txtNome.setText("Ex.: João da Silva");
         }
     }//GEN-LAST:event_txtNomeFocusLost
+
+    private void txtCpfFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCpfFocusGained
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtCpfFocusGained
+
+    private void txtCpfFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCpfFocusLost
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtCpfFocusLost
+
+    private void txtEmailFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusGained
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtEmailFocusGained
+
+    private void txtEmailFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusLost
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtEmailFocusLost
+
+    private void cmbNivelAcessoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbNivelAcessoItemStateChanged
+        if(cmbNivelAcesso.toString() == "Selecione"){
+            cmbNivelAcesso.setForeground(new java.awt.Color(106, 78, 28));
+        }
+        else{
+            cmbNivelAcesso.setForeground(new java.awt.Color(212, 175, 55));
+        }
+    }//GEN-LAST:event_cmbNivelAcessoItemStateChanged
+
+    private void txtLoginFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtLoginFocusGained
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtLoginFocusGained
+
+    private void txtLoginFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtLoginFocusLost
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtLoginFocusLost
+
+    private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
+        // TODO add your handling code here:
+        int confirmacao = 0;
+        confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente salvar o cadastro?");
+        JOptionPane.showMessageDialog(rootPane, "Dados não salvos no banco de dados :/");
+        if(confirmacao == JOptionPane.YES_OPTION){
+            this.dispose();            
+        }
+    }//GEN-LAST:event_btnNovoActionPerformed
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+        // TODO add your handling code here:
+        int confirmacao = 0;
+        confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente cancelar o cadastro?\nObs.: Os dados inseridos nesta tela serão perdidos!");
+        if(confirmacao == JOptionPane.YES_OPTION){
+            this.dispose();            
+        }
+    }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -329,28 +429,39 @@ public class NovoUsuario extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new NovoUsuario().setVisible(true));
+        /* Create and display the dialog */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                NovoUsuario dialog = new NovoUsuario(new javax.swing.JFrame(), true);
+                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
+                    @Override
+                    public void windowClosing(java.awt.event.WindowEvent e) {
+                        System.exit(0);
+                    }
+                });
+                dialog.setVisible(true);
+            }
+        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea jTextArea1;
+    private javax.swing.JButton btnCancelar;
+    private javax.swing.JButton btnNovo;
+    private javax.swing.JComboBox<String> cmbNivelAcesso;
+    private javax.swing.JLabel lblCpf;
+    private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblLogin;
+    private javax.swing.JLabel lblNivelAcesso;
     private javax.swing.JLabel lblNome;
-    private javax.swing.JLabel lblNome1;
-    private javax.swing.JLabel lblNome2;
-    private javax.swing.JLabel lblNome3;
-    private javax.swing.JLabel lblNome4;
-    private javax.swing.JLabel lblNome5;
     private javax.swing.JLabel lblNovoUsuario;
+    private javax.swing.JLabel lblSenha;
     private javax.swing.JPanel pnlBackground;
     private javax.swing.JPanel pnlLinhaDecorativa;
+    private javax.swing.JPasswordField pwdSenha;
+    private javax.swing.JTextField txtCpf;
+    private javax.swing.JTextField txtEmail;
+    private javax.swing.JTextField txtLogin;
     private javax.swing.JTextField txtNome;
-    private javax.swing.JTextField txtNome1;
-    private javax.swing.JTextField txtNome2;
-    private javax.swing.JTextField txtNome3;
-    private javax.swing.JTextField txtNome4;
-    private javax.swing.JTextField txtNome5;
     // End of variables declaration//GEN-END:variables
 }
