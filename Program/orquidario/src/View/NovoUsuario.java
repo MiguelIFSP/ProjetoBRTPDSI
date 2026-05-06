@@ -357,23 +357,39 @@ public class NovoUsuario extends javax.swing.JDialog {
     }//GEN-LAST:event_txtNomeFocusLost
 
     private void txtCpfFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCpfFocusGained
-        // TODO add your handling code here:
+        // Tira o place Holder e volta a cor da fonte ao normal
+        if (txtCpf.getText().equals("Ex.: 12312312312")) {
+            txtCpf.setText("");
+            txtCpf.setForeground(new java.awt.Color(212, 175, 55));
+        }
     }//GEN-LAST:event_txtCpfFocusGained
 
     private void txtCpfFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCpfFocusLost
-        // TODO add your handling code here:
+        // Adiciona novamente o Place Holder com a cor mais escura
+        if (txtCpf.getText().isEmpty()) {
+            txtCpf.setForeground(new java.awt.Color(106, 78, 28));
+            txtCpf.setText("Ex.: 12312312312");
+        }
     }//GEN-LAST:event_txtCpfFocusLost
 
     private void txtEmailFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusGained
-        // TODO add your handling code here:
+        // Tira o place Holder e volta a cor da fonte ao normal
+        if (txtEmail.getText().equals("Ex.: joao.silva@dominio.com")) {
+            txtEmail.setText("");
+            txtEmail.setForeground(new java.awt.Color(212, 175, 55));
+        }
     }//GEN-LAST:event_txtEmailFocusGained
 
     private void txtEmailFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusLost
-        // TODO add your handling code here:
+        // Adiciona novamente o Place Holder com a cor mais escura
+        if (txtEmail.getText().isEmpty()) {
+            txtEmail.setForeground(new java.awt.Color(106, 78, 28));
+            txtEmail.setText("Ex.: joao.silva@dominio.com");
+        }
     }//GEN-LAST:event_txtEmailFocusLost
 
     private void cmbNivelAcessoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbNivelAcessoItemStateChanged
-        if(cmbNivelAcesso.toString() == "Selecione"){
+        if(cmbNivelAcesso.toString().equals("Selecione")){
             cmbNivelAcesso.setForeground(new java.awt.Color(106, 78, 28));
         }
         else{
@@ -382,11 +398,19 @@ public class NovoUsuario extends javax.swing.JDialog {
     }//GEN-LAST:event_cmbNivelAcessoItemStateChanged
 
     private void txtLoginFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtLoginFocusGained
-        // TODO add your handling code here:
+        // Tira o place Holder e volta a cor da fonte ao normal
+        if (txtLogin.getText().equals("Ex.: joao.silva")) {
+            txtLogin.setText("");
+            txtLogin.setForeground(new java.awt.Color(212, 175, 55));
+        }
     }//GEN-LAST:event_txtLoginFocusGained
 
     private void txtLoginFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtLoginFocusLost
-        // TODO add your handling code here:
+        // Adiciona novamente o Place Holder com a cor mais escura
+        if (txtLogin.getText().isEmpty()) {
+            txtLogin.setForeground(new java.awt.Color(106, 78, 28));
+            txtLogin.setText("Ex.: joao.silva");
+        }
     }//GEN-LAST:event_txtLoginFocusLost
 
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed

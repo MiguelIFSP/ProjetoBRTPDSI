@@ -8,6 +8,7 @@ import java.awt.Font;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.NivelAcesso;
 import model.Usuario;
@@ -47,6 +48,10 @@ public class Usuarios extends javax.swing.JFrame {
             btnPaginaIncial.setFont(fonteSubtitulo);
             
             lblControleUsuarios.setFont(fonteTitulomain);
+            
+            btnNovo.setFont(fonteSubtitulo);
+            btnEditar.setFont(fonteSubtitulo);
+            btnExcluir.setFont(fonteSubtitulo);
         } catch (Exception e) {
             System.err.println("Erro ao carregar a fonte: " + e.getMessage());
             // Se der erro, o Java continuará usando a fonte padrão do sistema
@@ -201,7 +206,7 @@ public class Usuarios extends javax.swing.JFrame {
         lblLocalizacao = new javax.swing.JLabel();
         pnlSeparadorBottom = new javax.swing.JPanel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setBackground(new java.awt.Color(10, 10, 10));
         setPreferredSize(new java.awt.Dimension(1920, 1080));
         setResizable(false);
@@ -450,11 +455,12 @@ public class Usuarios extends javax.swing.JFrame {
 
         btnEditar.setBackground(new java.awt.Color(10, 10, 10));
         btnEditar.setForeground(new java.awt.Color(212, 175, 55));
-        btnEditar.setText("Sementes");
+        btnEditar.setText("Editar");
         btnEditar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnEditar.setMaximumSize(new java.awt.Dimension(150, 40));
         btnEditar.setMinimumSize(new java.awt.Dimension(150, 30));
         btnEditar.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnEditar.addActionListener(this::btnEditarActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
@@ -535,6 +541,7 @@ public class Usuarios extends javax.swing.JFrame {
 
     private void btnPaginaIncialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaginaIncialActionPerformed
         // TODO add your handling code here:
+        
     }//GEN-LAST:event_btnPaginaIncialActionPerformed
 
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
@@ -566,25 +573,36 @@ public class Usuarios extends javax.swing.JFrame {
             for (int i = modelo.getRowCount() - 1; i >= 0; i--) {
                 Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); // Pega a checkbox
                 
-                if (selecionado != null && selecionado) {
-                    // Pega o E-mail (que está na coluna 2)
-                    String emailUsuario = modelo.getValueAt(i, 2).toString();
-                    controller.excluirPorEmail(emailUsuario);
-                    apagouAlguem = true;
+                if(selecionado != null && selecionado){
+                    int confirmacao = 0;
+                    confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente cancelar o cadastro com nome"+modelo.getValueAt(i,1)+"\ne-mail "+modelo.getValueAt(i,2)+"?\n");
+                    if(confirmacao == JOptionPane.YES_OPTION){
+                        // Pega o E-mail (que está na coluna 2)
+                        String emailUsuario = modelo.getValueAt(i, 2).toString();
+                        controller.excluirPorEmail(emailUsuario);
+                        apagouAlguem = true;
+                    }
+                }
+                if (apagouAlguem) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Usuário(s) excluído(s) com sucesso!");
+                    carregarDados(""); // aq atualiza a tabela para sumir com a linha
+                } else {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos um usuário na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
                 }
             }
             
-            if (apagouAlguem) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Usuário(s) excluído(s) com sucesso!");
-                carregarDados(""); // aq atualiza a tabela para sumir com a linha
-            } else {
-                javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos um usuário na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
-            }
+            
             
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Erro ao excluir: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnExcluirActionPerformed
+
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
+        EditarUsuario editarUsuario = new EditarUsuario(this, true);
+        editarUsuario.setLocationRelativeTo(this);
+        editarUsuario.setVisible(true);
+    }//GEN-LAST:event_btnEditarActionPerformed
 
     /**
      * @param args the command line arguments
