@@ -107,5 +107,13 @@ public class SementeController {
         dao.atualizar(semente);
     }
     
-    
+    public void excluirPorNome(String nome) throws Exception {
+        List<Semente> todas = dao.listarTodos();
+        Semente sementeParaExcluir = todas.stream()
+                .filter(s -> s.getNome().equals(nome))
+                .findFirst()
+                .orElseThrow(() -> new Exception("Semente não encontrada."));
+        
+        dao.deletar(sementeParaExcluir.getId());
+    }
 }

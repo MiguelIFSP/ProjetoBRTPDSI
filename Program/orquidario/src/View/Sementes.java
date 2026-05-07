@@ -53,37 +53,31 @@ public class Sementes extends javax.swing.JFrame {
         }
     }
     
-    public void carregarDados(){
-        List <Usuario> usuarios = new ArrayList<>();
+    public void carregarDados(String termoPesquisa) {
         
-        Usuario exemplo = new Usuario();
-        exemplo.setId(1);
-        exemplo.setNome("teste");
-        exemplo.setLogin("login.teste");
-        exemplo.setCpf("123.456.789-19");
-        exemplo.setNivelAcesso(NivelAcesso.OPERADOR);
-        exemplo.setSenhaHash("senha");
-        
-        usuarios.add(exemplo);
-        usuarios.add(exemplo);
-        usuarios.add(exemplo);
-        
-        // 1. Capturar o modelo da tabela que o NetBeans criou
         DefaultTableModel modelo = (DefaultTableModel) tblSementes.getModel();
 
-        // 2. Limpar a tabela antes de carregar (evita duplicar linhas se chamar o método 2 vezes)
+        //limpa a tabela antes de carregar (pra nao dar BO)
         modelo.setRowCount(0);
         
-        for (int i = 0; i < usuarios.size(); i++){
-            modelo.addRow(new Object[]{
-                false, // Coluna 0: Checkbox (Boolean) gerado pelo NetBeans, inicia desmarcado
-                usuarios.get(i).getNome(),
-                usuarios.get(i).getLogin(),
-                usuarios.get(i).getNivelAcesso(),
-                usuarios.get(i).getCpf(),
-            });
+        try {
+            
+            Controller.SementeController controller = new Controller.SementeController();
+            List<model.Semente> lista = controller.buscarPorNome(termoPesquisa);
+            
+           
+            for (model.Semente s : lista) {
+                modelo.addRow(new Object[]{
+                    false,                  // Coluna 0: Checkbox
+                    s.getNome(),            // Coluna 1: Nome da Semente
+                    s.getOrigem(),          // Coluna 2: Laboratório/Cápsulas (Origem)
+                    s.getViabilidade(),     // Coluna 3: Retorno/Perda (Viabilidade)
+                    s.getQuantidade()       // Coluna 4: Estoque
+                });
+            }
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao carregar sementes: " + e.getMessage());
         }
-        tblSementes.setModel(modelo);
     }
     
     /**
@@ -167,7 +161,7 @@ public class Sementes extends javax.swing.JFrame {
         tblSementes.getTableHeader().setResizingAllowed(false);
         
         aplicarFonteCustomizada();
-        carregarDados();
+        carregarDados("");
     }
 
     /**
@@ -250,6 +244,7 @@ public class Sementes extends javax.swing.JFrame {
         btnSementes.setMaximumSize(new java.awt.Dimension(150, 40));
         btnSementes.setMinimumSize(new java.awt.Dimension(150, 30));
         btnSementes.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnSementes.addActionListener(this::btnSementesActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 10);
         pnlBotoes.add(btnSementes, gridBagConstraints);
@@ -380,6 +375,11 @@ public class Sementes extends javax.swing.JFrame {
         txtBarraPesquisa.setText("Pesquise por nome ou espécie");
         txtBarraPesquisa.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtBarraPesquisa.addActionListener(this::txtBarraPesquisaActionPerformed);
+        txtBarraPesquisa.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtBarraPesquisaKeyReleased(evt);
+            }
+        });
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 2;
@@ -469,6 +469,7 @@ public class Sementes extends javax.swing.JFrame {
         btnExcluir.setMaximumSize(new java.awt.Dimension(150, 40));
         btnExcluir.setMinimumSize(new java.awt.Dimension(150, 30));
         btnExcluir.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnExcluir.addActionListener(this::btnExcluirActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 2;
         gridBagConstraints.gridy = 0;
@@ -533,12 +534,69 @@ public class Sementes extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnPaginaIncialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaginaIncialActionPerformed
-        // TODO add your handling code here:
+   
+        View.Usuarios telaHome = new View.Usuarios();
+        telaHome.setLocationRelativeTo(null);
+        telaHome.setVisible(true);
+      
+        this.dispose();
     }//GEN-LAST:event_btnPaginaIncialActionPerformed
 
     private void txtBarraPesquisaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBarraPesquisaActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtBarraPesquisaActionPerformed
+
+    private void txtBarraPesquisaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBarraPesquisaKeyReleased
+    String pesquisa = txtBarraPesquisa.getText();
+        
+        if (pesquisa.equals("Pesquise por nome ou espécie")) {
+            carregarDados("");
+        } else {
+            carregarDados(pesquisa);
+        }
+    }//GEN-LAST:event_txtBarraPesquisaKeyReleased
+
+    private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
+     javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblSementes.getModel();
+        Controller.SementeController controller = new Controller.SementeController();
+        boolean apagouAlguma = false;
+
+        try {
+            // Percorre a tabela de baixo para cima
+            for (int i = modelo.getRowCount() - 1; i >= 0; i--) {
+                Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); 
+                
+                if (selecionado != null && selecionado) {
+                    // Pega o Nome da Semente (Coluna 1)
+                    String nomeSemente = modelo.getValueAt(i, 1).toString();
+                    
+                    // Exclui do banco
+                    controller.excluirPorNome(nomeSemente);
+                    apagouAlguma = true;
+                }
+            }
+            
+            if (apagouAlguma) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Semente(s) excluída(s) com sucesso do estoque!");
+                carregarDados(""); // Atualiza a tabela
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos uma semente na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+            }
+            
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao excluir: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnExcluirActionPerformed
+
+    private void btnSementesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSementesActionPerformed
+        
+        View.Sementes telaSementes = new View.Sementes();
+        telaSementes.setLocationRelativeTo(null); 
+        telaSementes.setVisible(true);
+        
+        
+        this.dispose();
+    }//GEN-LAST:event_btnSementesActionPerformed
 
     /**
      * @param args the command line arguments
