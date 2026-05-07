@@ -39,7 +39,7 @@ public class Sementes extends javax.swing.JFrame {
             // 4. Aplica aos seus JLabels (substitua pelos nomes reais das suas variáveis)
             lblTitulo.setFont(fonteTitulo);
             lblSubtitulo.setFont(fonteSubtitulo);
-            btnSementes.setFont(fonteSubtitulo);
+            btnUsuarios.setFont(fonteSubtitulo);
             btnCultivos.setFont(fonteSubtitulo);
             btnCruzamentos.setFont(fonteSubtitulo);
             btnClientes.setFont(fonteSubtitulo);
@@ -180,7 +180,7 @@ public class Sementes extends javax.swing.JFrame {
         lblTitulo = new javax.swing.JLabel();
         lblSubtitulo = new javax.swing.JLabel();
         pnlBotoes = new javax.swing.JPanel();
-        btnSementes = new javax.swing.JButton();
+        btnUsuarios = new javax.swing.JButton();
         btnCultivos = new javax.swing.JButton();
         btnCruzamentos = new javax.swing.JButton();
         btnClientes = new javax.swing.JButton();
@@ -201,7 +201,7 @@ public class Sementes extends javax.swing.JFrame {
         lblLocalizacao = new javax.swing.JLabel();
         pnlSeparadorBottom = new javax.swing.JPanel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setBackground(new java.awt.Color(10, 10, 10));
         setResizable(false);
 
@@ -237,17 +237,17 @@ public class Sementes extends javax.swing.JFrame {
         pnlBotoes.setMinimumSize(new java.awt.Dimension(350, 100));
         pnlBotoes.setLayout(new java.awt.GridBagLayout());
 
-        btnSementes.setBackground(new java.awt.Color(10, 10, 10));
-        btnSementes.setForeground(new java.awt.Color(212, 175, 55));
-        btnSementes.setText("Sementes");
-        btnSementes.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btnSementes.setMaximumSize(new java.awt.Dimension(150, 40));
-        btnSementes.setMinimumSize(new java.awt.Dimension(150, 30));
-        btnSementes.setPreferredSize(new java.awt.Dimension(150, 40));
-        btnSementes.addActionListener(this::btnSementesActionPerformed);
+        btnUsuarios.setBackground(new java.awt.Color(10, 10, 10));
+        btnUsuarios.setForeground(new java.awt.Color(212, 175, 55));
+        btnUsuarios.setText("Usuarios");
+        btnUsuarios.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnUsuarios.setMaximumSize(new java.awt.Dimension(150, 40));
+        btnUsuarios.setMinimumSize(new java.awt.Dimension(150, 30));
+        btnUsuarios.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnUsuarios.addActionListener(this::btnUsuariosActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 10);
-        pnlBotoes.add(btnSementes, gridBagConstraints);
+        pnlBotoes.add(btnUsuarios, gridBagConstraints);
 
         btnCultivos.setBackground(new java.awt.Color(10, 10, 10));
         btnCultivos.setForeground(new java.awt.Color(212, 175, 55));
@@ -403,7 +403,7 @@ public class Sementes extends javax.swing.JFrame {
                 {null, null, null, null, null}
             },
             new String [] {
-                "Selecionar", "Nome", "Laborátorio/Cápsulas", "Retorno/Perda", "Estoque"
+                "Selecionar", "Nome", "Origem", "Viabilidade", "Estoque"
             }
         ) {
             Class[] types = new Class [] {
@@ -590,15 +590,15 @@ public class Sementes extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnExcluirActionPerformed
 
-    private void btnSementesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSementesActionPerformed
+    private void btnUsuariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUsuariosActionPerformed
         
-        View.Sementes telaSementes = new View.Sementes();
-        telaSementes.setLocationRelativeTo(null); 
-        telaSementes.setVisible(true);
+        Usuarios usuario = new Usuarios();
+        usuario.setLocationRelativeTo(null); 
+        usuario.setVisible(true);
         
         
         this.dispose();
-    }//GEN-LAST:event_btnSementesActionPerformed
+    }//GEN-LAST:event_btnUsuariosActionPerformed
 
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
     NovaSemente nova = new NovaSemente(this, true);
@@ -671,7 +671,7 @@ public class Sementes extends javax.swing.JFrame {
     private javax.swing.JButton btnNovo;
     private javax.swing.JButton btnPaginaIncial;
     private javax.swing.JButton btnRelatoritos;
-    private javax.swing.JButton btnSementes;
+    private javax.swing.JButton btnUsuarios;
     private javax.swing.JLabel lblControleUsuarios;
     private javax.swing.JLabel lblLocalizacao;
     private javax.swing.JLabel lblLogo;

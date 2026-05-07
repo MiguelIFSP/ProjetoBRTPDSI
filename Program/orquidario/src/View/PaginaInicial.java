@@ -296,6 +296,11 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnCruzamentos.setMaximumSize(new java.awt.Dimension(300, 300));
         pnlBtnCruzamentos.setMinimumSize(new java.awt.Dimension(200, 200));
         pnlBtnCruzamentos.setPreferredSize(new java.awt.Dimension(250, 250));
+        pnlBtnCruzamentos.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                pnlBtnCruzamentosMouseClicked(evt);
+            }
+        });
         pnlBtnCruzamentos.setLayout(new java.awt.GridBagLayout());
 
         lblImagem2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Cruzamento.png"))); // NOI18N
@@ -523,6 +528,11 @@ public class PaginaInicial extends javax.swing.JFrame {
         Sementes sementes = new Sementes();
         sementes.setVisible(true);
     }//GEN-LAST:event_pnlBtnSementesMouseClicked
+
+    private void pnlBtnCruzamentosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlBtnCruzamentosMouseClicked
+        Cruzamentos cruzamentos = new Cruzamentos();
+        cruzamentos.setVisible(true);
+    }//GEN-LAST:event_pnlBtnCruzamentosMouseClicked
 
     /**
      * @param args the command line arguments
