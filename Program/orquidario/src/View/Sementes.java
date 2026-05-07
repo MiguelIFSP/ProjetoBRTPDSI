@@ -437,10 +437,11 @@ public class Sementes extends javax.swing.JFrame {
 
         btnNovo.setBackground(new java.awt.Color(212, 175, 55));
         btnNovo.setForeground(new java.awt.Color(10, 10, 10));
-        btnNovo.setText("Novo Usuário");
+        btnNovo.setText("Nova Semente");
         btnNovo.setMaximumSize(new java.awt.Dimension(150, 40));
         btnNovo.setMinimumSize(new java.awt.Dimension(150, 30));
         btnNovo.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnNovo.addActionListener(this::btnNovoActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -450,11 +451,12 @@ public class Sementes extends javax.swing.JFrame {
 
         btnEditar.setBackground(new java.awt.Color(10, 10, 10));
         btnEditar.setForeground(new java.awt.Color(212, 175, 55));
-        btnEditar.setText("Sementes");
+        btnEditar.setText("Editar");
         btnEditar.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnEditar.setMaximumSize(new java.awt.Dimension(150, 40));
         btnEditar.setMinimumSize(new java.awt.Dimension(150, 30));
         btnEditar.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnEditar.addActionListener(this::btnEditarActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 0;
@@ -597,6 +599,43 @@ public class Sementes extends javax.swing.JFrame {
         
         this.dispose();
     }//GEN-LAST:event_btnSementesActionPerformed
+
+    private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
+    NovaSemente nova = new NovaSemente(this, true);
+        nova.setLocationRelativeTo(this);
+        nova.setVisible(true);
+        carregarDados(""); // Recarrega a tabela quando fechar
+    }//GEN-LAST:event_btnNovoActionPerformed
+
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
+    javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblSementes.getModel();
+        Controller.SementeController controller = new Controller.SementeController();
+        String nomeSelecionado = null;
+
+        for (int i = 0; i < modelo.getRowCount(); i++) {
+            Boolean selecionado = (Boolean) modelo.getValueAt(i, 0);
+            if (selecionado != null && selecionado) {
+                nomeSelecionado = modelo.getValueAt(i, 1).toString(); // Pega o nome
+                break;
+            }
+        }
+
+        if (nomeSelecionado != null) {
+            try {
+                // Busca no banco e abre a tela
+                model.Semente semente = controller.buscarPorNome(nomeSelecionado).get(0);
+                EditarSemente editar = new EditarSemente(this, true, semente);
+                editar.setLocationRelativeTo(this);
+                editar.setVisible(true);
+                
+                carregarDados(""); // Recarrega a tabela quando fechar
+            } catch (Exception e) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Erro ao abrir edição: " + e.getMessage());
+            }
+        } else {
+             javax.swing.JOptionPane.showMessageDialog(this, "Selecione uma semente para editar.");
+        }
+    }//GEN-LAST:event_btnEditarActionPerformed
 
     /**
      * @param args the command line arguments

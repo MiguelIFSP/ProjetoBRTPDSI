@@ -256,7 +256,6 @@ public class EditarUsuario extends javax.swing.JDialog {
 
         pwdSenha.setBackground(new java.awt.Color(10, 10, 10));
         pwdSenha.setForeground(new java.awt.Color(212, 175, 55));
-        pwdSenha.setText("0123456789012345");
         pwdSenha.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         pwdSenha.setMinimumSize(new java.awt.Dimension(64, 26));
         pwdSenha.setPreferredSize(new java.awt.Dimension(90, 26));
