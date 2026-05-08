@@ -113,6 +113,12 @@ public class Sementes extends javax.swing.JFrame {
      */
     public Sementes() {
         initComponents();
+        
+        //Desabilitando visualização de componentes ainda não implementados
+        btnClientes.setVisible(false);
+        btnCultivos.setVisible(false);
+        btnRelatoritos.setVisible(false);
+        
         //Maximiza a tela e bloqueia o redimensionamento
         // 1. Captura o ambiente gráfico atual e os limites máximos permitidos (isso respeita a barra de tarefas)
         java.awt.GraphicsEnvironment env = java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment();
@@ -186,6 +192,7 @@ public class Sementes extends javax.swing.JFrame {
         
         aplicarFonteCustomizada();
         carregarDados("");
+        
     }
 
     /**
