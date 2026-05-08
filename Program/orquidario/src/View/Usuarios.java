@@ -268,11 +268,12 @@ public class Usuarios extends javax.swing.JFrame {
 
         btnCruzamentos.setBackground(new java.awt.Color(10, 10, 10));
         btnCruzamentos.setForeground(new java.awt.Color(212, 175, 55));
-        btnCruzamentos.setText("Cruzmentos");
+        btnCruzamentos.setText("Cruzamentos");
         btnCruzamentos.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnCruzamentos.setMaximumSize(new java.awt.Dimension(150, 40));
         btnCruzamentos.setMinimumSize(new java.awt.Dimension(150, 30));
         btnCruzamentos.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnCruzamentos.addActionListener(this::btnCruzamentosActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.insets = new java.awt.Insets(0, 10, 0, 10);
         pnlBotoes.add(btnCruzamentos, gridBagConstraints);
@@ -377,9 +378,17 @@ public class Usuarios extends javax.swing.JFrame {
         pnlMain.add(pnlLinhaDecorativa, gridBagConstraints);
 
         txtBarraPesquisa.setBackground(new java.awt.Color(10, 10, 10));
-        txtBarraPesquisa.setForeground(new java.awt.Color(212, 175, 55));
+        txtBarraPesquisa.setForeground(new java.awt.Color(106, 78, 28));
         txtBarraPesquisa.setText("Pesquise por nome ou e-mail");
         txtBarraPesquisa.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        txtBarraPesquisa.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtBarraPesquisaFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtBarraPesquisaFocusLost(evt);
+            }
+        });
         txtBarraPesquisa.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtBarraPesquisaKeyReleased(evt);
@@ -541,13 +550,7 @@ public class Usuarios extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnPaginaIncialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaginaIncialActionPerformed
-        View.Usuarios telaHome = new View.Usuarios();
-        telaHome.setLocationRelativeTo(null);
-        telaHome.setVisible(true);
-        
-        // Fecha a tela atual
         this.dispose(); 
-        
     }//GEN-LAST:event_btnPaginaIncialActionPerformed
 
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
@@ -584,7 +587,7 @@ public class Usuarios extends javax.swing.JFrame {
                 
                 if(selecionado != null && selecionado){
                     int confirmacao = 0;
-                    confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente cancelar o cadastro com nome"+modelo.getValueAt(i,1)+"\ne-mail "+modelo.getValueAt(i,2)+"?\n");
+                    confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente excluir o cadastro com nome"+modelo.getValueAt(i,1)+"\ne-mail "+modelo.getValueAt(i,2)+"?\n");
                     if(confirmacao == JOptionPane.YES_OPTION){
                         // Pega o E-mail (que está na coluna 2)
                         String emailUsuario = modelo.getValueAt(i, 2).toString();
@@ -592,16 +595,13 @@ public class Usuarios extends javax.swing.JFrame {
                         apagouAlguem = true;
                     }
                 }
-                if (apagouAlguem) {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Usuário(s) excluído(s) com sucesso!");
-                    carregarDados(""); // aq atualiza a tabela para sumir com a linha
-                } else {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos um usuário na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
-                }
             }
-            
-            
-            
+            if (apagouAlguem) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Usuário(s) excluído(s) com sucesso!");
+                carregarDados(""); // aq atualiza a tabela para sumir com a linha
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos um usuário na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+            }
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Erro ao excluir: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
@@ -650,6 +650,28 @@ public class Usuarios extends javax.swing.JFrame {
         
         this.dispose();
     }//GEN-LAST:event_btnSementesActionPerformed
+
+    private void btnCruzamentosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCruzamentosActionPerformed
+        Cruzamentos cruzamentos = new Cruzamentos();
+        cruzamentos.setLocationRelativeTo(null);
+        cruzamentos.setVisible(true);
+        
+        this.dispose();
+    }//GEN-LAST:event_btnCruzamentosActionPerformed
+
+    private void txtBarraPesquisaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtBarraPesquisaFocusGained
+        if (txtBarraPesquisa.getText().equals("Pesquise por nome ou e-mail")) {
+            txtBarraPesquisa.setText("");
+            txtBarraPesquisa.setForeground(new java.awt.Color(212, 175, 55));
+        }
+    }//GEN-LAST:event_txtBarraPesquisaFocusGained
+
+    private void txtBarraPesquisaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtBarraPesquisaFocusLost
+        if (txtBarraPesquisa.getText().isEmpty()) {
+            txtBarraPesquisa.setForeground(new java.awt.Color(106, 78, 28));
+            txtBarraPesquisa.setText("Pesquise por nome ou e-mail");
+        }
+    }//GEN-LAST:event_txtBarraPesquisaFocusLost
 
     /**
      * @param args the command line arguments

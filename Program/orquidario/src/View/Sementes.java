@@ -8,6 +8,7 @@ import java.awt.Font;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.NivelAcesso;
 import model.Usuario;
@@ -136,22 +137,18 @@ public class Sementes extends javax.swing.JFrame {
             colunas.getColumn(0).setMaxWidth(80);
             colunas.getColumn(0).setPreferredWidth(80);
 
-            // Coluna 1: Nome (Deixa livre para esticar, mas define um tamanho inicial bom)
-            colunas.getColumn(1).setMinWidth(670);
-            colunas.getColumn(1).setMaxWidth(670);
-            colunas.getColumn(1).setPreferredWidth(670);
+            colunas.getColumn(1).setMinWidth(435);
+            colunas.getColumn(1).setMaxWidth(435);
+            colunas.getColumn(1).setPreferredWidth(435);
 
-            // Coluna 2: Login
-            colunas.getColumn(2).setMinWidth(150);
-            colunas.getColumn(2).setMaxWidth(150);
-            colunas.getColumn(2).setPreferredWidth(150);
+            colunas.getColumn(2).setMinWidth(385);
+            colunas.getColumn(2).setMaxWidth(385);
+            colunas.getColumn(2).setPreferredWidth(385);
 
-            // Coluna 3: Nível de Acesso (Trava em 120 pixels)
             colunas.getColumn(3).setMinWidth(150);
             colunas.getColumn(3).setMaxWidth(150);
             colunas.getColumn(3).setPreferredWidth(150);
 
-            // Coluna 4: CPF (Trava em 120 pixels, ideal para o formato de CPF)
             colunas.getColumn(4).setMinWidth(150);
             colunas.getColumn(4).setMaxWidth(150);
             colunas.getColumn(4).setPreferredWidth(150);
@@ -262,11 +259,12 @@ public class Sementes extends javax.swing.JFrame {
 
         btnCruzamentos.setBackground(new java.awt.Color(10, 10, 10));
         btnCruzamentos.setForeground(new java.awt.Color(212, 175, 55));
-        btnCruzamentos.setText("Cruzmentos");
+        btnCruzamentos.setText("Cruzamentos");
         btnCruzamentos.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnCruzamentos.setMaximumSize(new java.awt.Dimension(150, 40));
         btnCruzamentos.setMinimumSize(new java.awt.Dimension(150, 30));
         btnCruzamentos.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnCruzamentos.addActionListener(this::btnCruzamentosActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.insets = new java.awt.Insets(0, 10, 0, 10);
         pnlBotoes.add(btnCruzamentos, gridBagConstraints);
@@ -371,9 +369,17 @@ public class Sementes extends javax.swing.JFrame {
         pnlMain.add(pnlLinhaDecorativa, gridBagConstraints);
 
         txtBarraPesquisa.setBackground(new java.awt.Color(10, 10, 10));
-        txtBarraPesquisa.setForeground(new java.awt.Color(212, 175, 55));
+        txtBarraPesquisa.setForeground(new java.awt.Color(106, 78, 28));
         txtBarraPesquisa.setText("Pesquise por nome ou espécie");
         txtBarraPesquisa.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        txtBarraPesquisa.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtBarraPesquisaFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtBarraPesquisaFocusLost(evt);
+            }
+        });
         txtBarraPesquisa.addActionListener(this::txtBarraPesquisaActionPerformed);
         txtBarraPesquisa.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -403,7 +409,7 @@ public class Sementes extends javax.swing.JFrame {
                 {null, null, null, null, null}
             },
             new String [] {
-                "Selecionar", "Nome", "Origem", "Viabilidade", "Estoque"
+                "Selecionar", "Nome", "Espécie", "Origem", "Viabilidade"
             }
         ) {
             Class[] types = new Class [] {
@@ -536,11 +542,6 @@ public class Sementes extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnPaginaIncialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaginaIncialActionPerformed
-   
-        View.Usuarios telaHome = new View.Usuarios();
-        telaHome.setLocationRelativeTo(null);
-        telaHome.setVisible(true);
-      
         this.dispose();
     }//GEN-LAST:event_btnPaginaIncialActionPerformed
 
@@ -572,9 +573,13 @@ public class Sementes extends javax.swing.JFrame {
                     // Pega o Nome da Semente (Coluna 1)
                     String nomeSemente = modelo.getValueAt(i, 1).toString();
                     
-                    // Exclui do banco
-                    controller.excluirPorNome(nomeSemente);
-                    apagouAlguma = true;
+                    // Verifica e Exclui do banco
+                    int confirmacao = 0;
+                    confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente excluir o cadastro com nome "+modelo.getValueAt(i,1)+"?");
+                    if(confirmacao == JOptionPane.YES_OPTION){
+                        controller.excluirPorNome(nomeSemente);
+                        apagouAlguma = true;
+                    }
                 }
             }
             
@@ -592,10 +597,9 @@ public class Sementes extends javax.swing.JFrame {
 
     private void btnUsuariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUsuariosActionPerformed
         
-        Usuarios usuario = new Usuarios();
-        usuario.setLocationRelativeTo(null); 
-        usuario.setVisible(true);
-        
+        Usuarios usuarios = new Usuarios();
+        usuarios.setLocationRelativeTo(null); 
+        usuarios.setVisible(true);
         
         this.dispose();
     }//GEN-LAST:event_btnUsuariosActionPerformed
@@ -636,6 +640,29 @@ public class Sementes extends javax.swing.JFrame {
              javax.swing.JOptionPane.showMessageDialog(this, "Selecione uma semente para editar.");
         }
     }//GEN-LAST:event_btnEditarActionPerformed
+
+    private void btnCruzamentosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCruzamentosActionPerformed
+        Cruzamentos cruzamentos = new Cruzamentos();
+        cruzamentos.setLocationRelativeTo(null); 
+        cruzamentos.setVisible(true);
+        
+        
+        this.dispose();
+    }//GEN-LAST:event_btnCruzamentosActionPerformed
+
+    private void txtBarraPesquisaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtBarraPesquisaFocusGained
+        if (txtBarraPesquisa.getText().equals("Pesquise por nome ou espécie")) {
+            txtBarraPesquisa.setText("");
+            txtBarraPesquisa.setForeground(new java.awt.Color(212, 175, 55));
+        }
+    }//GEN-LAST:event_txtBarraPesquisaFocusGained
+
+    private void txtBarraPesquisaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtBarraPesquisaFocusLost
+        if (txtBarraPesquisa.getText().isEmpty()) {
+            txtBarraPesquisa.setForeground(new java.awt.Color(106, 78, 28));
+            txtBarraPesquisa.setText("Pesquise por nome ou espécie");
+        }
+    }//GEN-LAST:event_txtBarraPesquisaFocusLost
 
     /**
      * @param args the command line arguments

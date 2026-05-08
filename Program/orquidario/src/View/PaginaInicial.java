@@ -75,7 +75,6 @@ public class PaginaInicial extends javax.swing.JFrame {
     private void initComponents() {
         java.awt.GridBagConstraints gridBagConstraints;
 
-        pnlBackground = new javax.swing.JPanel();
         pnlLogo = new javax.swing.JPanel();
         lblLogo = new javax.swing.JLabel();
         pnlSeparador = new javax.swing.JPanel();
@@ -119,15 +118,6 @@ public class PaginaInicial extends javax.swing.JFrame {
         setPreferredSize(new java.awt.Dimension(1280, 920));
         setSize(new java.awt.Dimension(1280, 720));
 
-        pnlBackground.setBackground(new java.awt.Color(10, 10, 10));
-        pnlBackground.setAlignmentX(0.0F);
-        pnlBackground.setAlignmentY(0.0F);
-        pnlBackground.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        pnlBackground.setMinimumSize(new java.awt.Dimension(1280, 720));
-        pnlBackground.setName("pnlBackground"); // NOI18N
-        pnlBackground.setPreferredSize(new java.awt.Dimension(1280, 820));
-        pnlBackground.setLayout(new java.awt.BorderLayout());
-
         pnlLogo.setBackground(new java.awt.Color(10, 10, 10));
         pnlLogo.setMinimumSize(new java.awt.Dimension(1280, 1000));
         pnlLogo.setName("pnlLogo"); // NOI18N
@@ -137,7 +127,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         lblLogo.setBackground(new java.awt.Color(10, 10, 10));
         lblLogo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo256.jpg"))); // NOI18N
-        lblLogo.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
+        lblLogo.setVerticalAlignment(javax.swing.SwingConstants.TOP);
         lblLogo.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         lblLogo.setMaximumSize(new java.awt.Dimension(256, 256));
         lblLogo.setMinimumSize(new java.awt.Dimension(256, 256));
@@ -148,7 +138,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         gridBagConstraints.gridy = 0;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
-        gridBagConstraints.insets = new java.awt.Insets(30, 0, 10, 0);
+        gridBagConstraints.insets = new java.awt.Insets(10, 0, 10, 0);
         pnlLogo.add(lblLogo, gridBagConstraints);
 
         pnlSeparador.setBackground(new java.awt.Color(217, 175, 55));
@@ -496,22 +486,20 @@ public class PaginaInicial extends javax.swing.JFrame {
         gridBagConstraints.gridx = 0;
         pnlLogo.add(pnlBottom, gridBagConstraints);
 
-        pnlBackground.add(pnlLogo, java.awt.BorderLayout.CENTER);
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(pnlBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap()
+                .addComponent(pnlLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 1297, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(41, 41, 41)
-                .addComponent(pnlBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap()
+                .addComponent(pnlLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 867, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -563,7 +551,6 @@ public class PaginaInicial extends javax.swing.JFrame {
     private javax.swing.JLabel lblTituloBtnRelatorios;
     private javax.swing.JLabel lblTituloBtnSementes;
     private javax.swing.JLabel lblTituloBtnUsuarios;
-    private javax.swing.JPanel pnlBackground;
     private javax.swing.JPanel pnlBotoesTelas;
     private javax.swing.JPanel pnlBottom;
     private javax.swing.JPanel pnlBtnClientes;

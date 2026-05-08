@@ -79,7 +79,9 @@ public class Login extends javax.swing.JFrame {
         pwdSenha = new javax.swing.JPasswordField();
         btnEntrar = new javax.swing.JButton();
         btnAlterarSenha = new javax.swing.JButton();
+        pnlLinhaDivisoria = new javax.swing.JPanel();
         lblBottom = new javax.swing.JLabel();
+        lblBottom2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1280, 720));
@@ -112,24 +114,26 @@ public class Login extends javax.swing.JFrame {
         pnlLogin.add(lblSistemaGestao, gridBagConstraints);
 
         pnlLinhaDecorativa.setBackground(new java.awt.Color(217, 175, 55));
-        pnlLinhaDecorativa.setMinimumSize(new java.awt.Dimension(70, 5));
-        pnlLinhaDecorativa.setPreferredSize(new java.awt.Dimension(70, 5));
+        pnlLinhaDecorativa.setMaximumSize(new java.awt.Dimension(32767, 1));
+        pnlLinhaDecorativa.setMinimumSize(new java.awt.Dimension(70, 1));
+        pnlLinhaDecorativa.setPreferredSize(new java.awt.Dimension(70, 1));
 
         javax.swing.GroupLayout pnlLinhaDecorativaLayout = new javax.swing.GroupLayout(pnlLinhaDecorativa);
         pnlLinhaDecorativa.setLayout(pnlLinhaDecorativaLayout);
         pnlLinhaDecorativaLayout.setHorizontalGroup(
             pnlLinhaDecorativaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 70, Short.MAX_VALUE)
+            .addGap(0, 270, Short.MAX_VALUE)
         );
         pnlLinhaDecorativaLayout.setVerticalGroup(
             pnlLinhaDecorativaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 5, Short.MAX_VALUE)
+            .addGap(0, 1, Short.MAX_VALUE)
         );
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 10);
+        gridBagConstraints.gridy = 11;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.insets = new java.awt.Insets(10, 0, 20, 0);
         pnlLogin.add(pnlLinhaDecorativa, gridBagConstraints);
 
         lblSubtitulo.setForeground(new java.awt.Color(212, 175, 55));
@@ -155,14 +159,23 @@ public class Login extends javax.swing.JFrame {
 
         txtUsuario.setBackground(new java.awt.Color(10, 10, 10));
         txtUsuario.setForeground(new java.awt.Color(212, 175, 55));
-        txtUsuario.setText("email@exemplo.com");
+        txtUsuario.setText("oliveira.lucas@dominio.com");
         txtUsuario.setToolTipText("");
         txtUsuario.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        txtUsuario.setMinimumSize(new java.awt.Dimension(250, 18));
+        txtUsuario.setPreferredSize(new java.awt.Dimension(250, 18));
+        txtUsuario.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtUsuarioFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtUsuarioFocusLost(evt);
+            }
+        });
         txtUsuario.addActionListener(this::txtUsuarioActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
         gridBagConstraints.insets = new java.awt.Insets(0, 10, 0, 10);
         pnlLogin.add(txtUsuario, gridBagConstraints);
@@ -181,21 +194,23 @@ public class Login extends javax.swing.JFrame {
         pwdSenha.setBackground(new java.awt.Color(10, 10, 10));
         pwdSenha.setForeground(new java.awt.Color(212, 175, 55));
         pwdSenha.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        pwdSenha.setMinimumSize(new java.awt.Dimension(250, 18));
+        pwdSenha.setPreferredSize(new java.awt.Dimension(250, 18));
         pwdSenha.addActionListener(this::pwdSenhaActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 8;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_START;
+        gridBagConstraints.insets = new java.awt.Insets(0, 10, 0, 10);
         pnlLogin.add(pwdSenha, gridBagConstraints);
 
         btnEntrar.setBackground(new java.awt.Color(212, 175, 55));
         btnEntrar.setForeground(new java.awt.Color(10, 10, 10));
         btnEntrar.setText("Entrar");
         btnEntrar.setBorder(null);
-        btnEntrar.setMaximumSize(new java.awt.Dimension(300, 30));
-        btnEntrar.setMinimumSize(new java.awt.Dimension(31, 25));
-        btnEntrar.setPreferredSize(new java.awt.Dimension(31, 25));
+        btnEntrar.setMaximumSize(new java.awt.Dimension(250, 30));
+        btnEntrar.setMinimumSize(new java.awt.Dimension(250, 25));
+        btnEntrar.setPreferredSize(new java.awt.Dimension(250, 25));
         btnEntrar.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 btnEntrarMouseClicked(evt);
@@ -205,7 +220,6 @@ public class Login extends javax.swing.JFrame {
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 9;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(20, 10, 10, 10);
         pnlLogin.add(btnEntrar, gridBagConstraints);
 
@@ -214,24 +228,51 @@ public class Login extends javax.swing.JFrame {
         btnAlterarSenha.setText("Alterar Senha");
         btnAlterarSenha.setBorder(null);
         btnAlterarSenha.setMaximumSize(new java.awt.Dimension(300, 30));
-        btnAlterarSenha.setMinimumSize(new java.awt.Dimension(31, 25));
-        btnAlterarSenha.setPreferredSize(new java.awt.Dimension(31, 25));
+        btnAlterarSenha.setMinimumSize(new java.awt.Dimension(250, 25));
+        btnAlterarSenha.setPreferredSize(new java.awt.Dimension(250, 25));
         btnAlterarSenha.addActionListener(this::btnAlterarSenhaActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 10;
-        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.insets = new java.awt.Insets(0, 10, 10, 10);
         pnlLogin.add(btnAlterarSenha, gridBagConstraints);
 
-        lblBottom.setBackground(new java.awt.Color(10, 10, 10));
-        lblBottom.setForeground(new java.awt.Color(212, 175, 55));
-        lblBottom.setText("Ricardo Vilches Aprile - Orquidário\\nSão José do Rio Preto - SP");
+        pnlLinhaDivisoria.setBackground(new java.awt.Color(217, 175, 55));
+        pnlLinhaDivisoria.setMinimumSize(new java.awt.Dimension(70, 5));
+
+        javax.swing.GroupLayout pnlLinhaDivisoriaLayout = new javax.swing.GroupLayout(pnlLinhaDivisoria);
+        pnlLinhaDivisoria.setLayout(pnlLinhaDivisoriaLayout);
+        pnlLinhaDivisoriaLayout.setHorizontalGroup(
+            pnlLinhaDivisoriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 70, Short.MAX_VALUE)
+        );
+        pnlLinhaDivisoriaLayout.setVerticalGroup(
+            pnlLinhaDivisoriaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 5, Short.MAX_VALUE)
+        );
+
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 11;
-        gridBagConstraints.insets = new java.awt.Insets(0, 10, 0, 10);
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 10);
+        pnlLogin.add(pnlLinhaDivisoria, gridBagConstraints);
+
+        lblBottom.setBackground(new java.awt.Color(10, 10, 10));
+        lblBottom.setForeground(new java.awt.Color(212, 175, 55));
+        lblBottom.setText("São José do Rio Preto - SP");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 13;
         pnlLogin.add(lblBottom, gridBagConstraints);
+
+        lblBottom2.setBackground(new java.awt.Color(10, 10, 10));
+        lblBottom2.setForeground(new java.awt.Color(212, 175, 55));
+        lblBottom2.setText("Ricardo Vilches Aprile - Orquidário");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 12;
+        gridBagConstraints.insets = new java.awt.Insets(0, 10, 0, 10);
+        pnlLogin.add(lblBottom2, gridBagConstraints);
 
         pnlBackground.add(pnlLogin, new java.awt.GridBagConstraints());
 
@@ -292,6 +333,21 @@ public class Login extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtUsuarioActionPerformed
 
+    private void txtUsuarioFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtUsuarioFocusGained
+        if (txtUsuario.getText().equals("oliveira.lucas@dominio.com")) {
+            txtUsuario.setText("");
+            txtUsuario.setForeground(new java.awt.Color(212, 175, 55));
+        }
+    }//GEN-LAST:event_txtUsuarioFocusGained
+
+    private void txtUsuarioFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtUsuarioFocusLost
+        // TODO add your handling code here:
+        if (txtUsuario.getText().isEmpty()) {
+            txtUsuario.setForeground(new java.awt.Color(106, 78, 28));
+            txtUsuario.setText("oliveira.lucas@dominio.com");
+        }
+    }//GEN-LAST:event_txtUsuarioFocusLost
+
     /**
      * @param args the command line arguments
      */
@@ -321,6 +377,7 @@ public class Login extends javax.swing.JFrame {
     private javax.swing.JButton btnAlterarSenha;
     private javax.swing.JButton btnEntrar;
     private javax.swing.JLabel lblBottom;
+    private javax.swing.JLabel lblBottom2;
     private javax.swing.JLabel lblLogo;
     private javax.swing.JLabel lblSenha;
     private javax.swing.JLabel lblSistemaGestao;
@@ -328,6 +385,7 @@ public class Login extends javax.swing.JFrame {
     private javax.swing.JLabel lblUsuario;
     private javax.swing.JPanel pnlBackground;
     private javax.swing.JPanel pnlLinhaDecorativa;
+    private javax.swing.JPanel pnlLinhaDivisoria;
     private javax.swing.JPanel pnlLogin;
     private javax.swing.JPasswordField pwdSenha;
     private javax.swing.JTextField txtUsuario;

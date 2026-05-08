@@ -380,7 +380,7 @@ public class Cruzamentos extends javax.swing.JFrame {
         pnlMain.add(pnlLinhaDecorativa, gridBagConstraints);
 
         txtBarraPesquisa.setBackground(new java.awt.Color(10, 10, 10));
-        txtBarraPesquisa.setForeground(new java.awt.Color(212, 175, 55));
+        txtBarraPesquisa.setForeground(new java.awt.Color(106, 78, 28));
         txtBarraPesquisa.setText("Pesquise por código");
         txtBarraPesquisa.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtBarraPesquisa.addFocusListener(new java.awt.event.FocusAdapter() {
@@ -657,7 +657,7 @@ public class Cruzamentos extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSementesActionPerformed
 
     private void txtBarraPesquisaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtBarraPesquisaFocusGained
-        if (txtBarraPesquisa.getText().equals("Ex.: João da Silva")) {
+        if (txtBarraPesquisa.getText().equals("Pesquise por código")) {
             txtBarraPesquisa.setText("");
             txtBarraPesquisa.setForeground(new java.awt.Color(212, 175, 55));
         }
@@ -666,7 +666,7 @@ public class Cruzamentos extends javax.swing.JFrame {
     private void txtBarraPesquisaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtBarraPesquisaFocusLost
         if (txtBarraPesquisa.getText().isEmpty()) {
             txtBarraPesquisa.setForeground(new java.awt.Color(106, 78, 28));
-            txtBarraPesquisa.setText("Ex.: João da Silva");
+            txtBarraPesquisa.setText("Pesquise por código");
         }
     }//GEN-LAST:event_txtBarraPesquisaFocusLost
 
