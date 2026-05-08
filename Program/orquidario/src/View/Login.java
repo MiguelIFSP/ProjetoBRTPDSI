@@ -11,13 +11,31 @@ import javax.swing.JOptionPane;
 import model.Usuario;
 
 /**
+ * Classe responsável por renderizar e gerenciar a interface gráfica de autenticação.
+ * <p>
+ * Esta janela (JFrame) serve como o ponto de entrada seguro para o Sistema de Gestão 
+ * (Controle de Sementes e Clientes). Ela valida as credenciais do usuário e, em caso 
+ * de sucesso, concede acesso à página inicial da aplicação. A interface foi construída 
+ * seguindo uma identidade visual com tema escuro e detalhes estilizados.
+ * </p>
  *
  * @author bruno
+ * @version 1.0
  */
 public class Login extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Login.class.getName());
-
+    
+    /**
+     * Carrega e aplica as fontes tipográficas customizadas aos componentes visuais da tela.
+     * <p>
+     * O método busca os arquivos {@code .ttf} (PlayFair Display e Montserrat) no diretório 
+     * de recursos ({@code /fonts/}). Em seguida, deriva os tamanhos e estilos apropriados 
+     * para títulos, subtítulos e rótulos (labels). Caso ocorra uma falha na leitura dos 
+     * arquivos, o sistema registrará o erro no console e aplicará um fallback automático 
+     * para a fonte padrão do sistema operacional, garantindo que a tela continue utilizável.
+     * </p>
+     */
     private void aplicarFonteCustomizada() {
         try {
             // 1. Aponta para o caminho onde a fonte está no seu projeto
@@ -50,7 +68,11 @@ public class Login extends javax.swing.JFrame {
     }
     
     /**
-     * Creates new form Login
+     * Construtor padrão da classe {@code Login}.
+     * <p>
+     * Inicializa todos os componentes gerados pelo construtor de GUI e, logo em seguida,
+     * invoca o método {@link #aplicarFonteCustomizada()} para padronizar a tipografia da tela.
+     * </p>
      */
     public Login() {
         initComponents();
@@ -172,7 +194,6 @@ public class Login extends javax.swing.JFrame {
                 txtUsuarioFocusLost(evt);
             }
         });
-        txtUsuario.addActionListener(this::txtUsuarioActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 6;
@@ -196,7 +217,6 @@ public class Login extends javax.swing.JFrame {
         pwdSenha.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         pwdSenha.setMinimumSize(new java.awt.Dimension(250, 18));
         pwdSenha.setPreferredSize(new java.awt.Dimension(250, 18));
-        pwdSenha.addActionListener(this::pwdSenhaActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 8;
@@ -211,11 +231,6 @@ public class Login extends javax.swing.JFrame {
         btnEntrar.setMaximumSize(new java.awt.Dimension(250, 30));
         btnEntrar.setMinimumSize(new java.awt.Dimension(250, 25));
         btnEntrar.setPreferredSize(new java.awt.Dimension(250, 25));
-        btnEntrar.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                btnEntrarMouseClicked(evt);
-            }
-        });
         btnEntrar.addActionListener(this::btnEntrarActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -289,57 +304,79 @@ public class Login extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+    
+    /**
+     * Acionado quando o botão "Alterar Senha" é pressionado.
+     * * @param evt Evento de ação disparado pelo botão, ainda não implementado.
+     */
     private void btnAlterarSenhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlterarSenhaActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnAlterarSenhaActionPerformed
-
+    
+    /**
+     * Processa a solicitação de login ao clicar no botão "Entrar".
+     * <p>
+     * Recupera o e-mail e a senha informados nos campos de texto e invoca o {@link Controller.LoginController} 
+     * para autenticação. Se as credenciais forem validadas com sucesso, o usuário logado é saudado 
+     * através de um {@link JOptionPane}, a janela atual é descartada ({@code dispose()}) e a 
+     * tela principal ({@link PaginaInicial}) é instanciada e exibida. Se houver falha, um modal de erro é apresentado.
+     * </p>
+     *
+     * @param evt Evento de ação disparado pelo botão.
+     */
     private void btnEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEntrarActionPerformed
-    try {
-    LoginController controller = new LoginController();
-    
-    // pega o que foi digitado nos campos
-    String email = txtUsuario.getText();
-    String senha = new String(pwdSenha.getPassword());
-    
-    // aqui ele vai tentar autenticar
-    Usuario usuarioLogado = controller.autenticar(email, senha);
-    
-    // se passar da linha acima sem dar erro, ta tudo certo >:)
-    
-    JOptionPane.showMessageDialog(this, "Bem-vindo(a), " + usuarioLogado.getNome());
-    
-    PaginaInicial home = new PaginaInicial();
-    
-    home.setVisible(true);
-    
-    this.dispose();
+        try {
+            LoginController controller = new LoginController();
 
-} catch (Exception ex) {
-    // vai mostrar o erro na tela
-    JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro de Login", JOptionPane.ERROR_MESSAGE);
-}
+            // pega o que foi digitado nos campos
+            String email = txtUsuario.getText();
+            String senha = new String(pwdSenha.getPassword());
+
+            // aqui ele vai tentar autenticar
+            Usuario usuarioLogado = controller.autenticar(email, senha);
+
+            // se passar da linha acima sem dar erro, ta tudo certo >:)
+
+            JOptionPane.showMessageDialog(this, "Bem-vindo(a), " + usuarioLogado.getNome());
+
+            PaginaInicial home = new PaginaInicial();
+
+            home.setVisible(true);
+
+            this.dispose();
+        } catch (Exception ex) {
+            // vai mostrar o erro na tela
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro de Login", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnEntrarActionPerformed
-
-    private void btnEntrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnEntrarMouseClicked
-        
-    }//GEN-LAST:event_btnEntrarMouseClicked
-
-    private void pwdSenhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pwdSenhaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_pwdSenhaActionPerformed
-
-    private void txtUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsuarioActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtUsuarioActionPerformed
-
+    
+    /**
+     * Manipula o evento de ganho de foco (Focus Gained) do campo de usuário.
+     * <p>
+     * Implementa o comportamento de "placeholder". Se o campo estiver preenchido com o texto padrão 
+     * ("oliveira.lucas@dominio.com"), ele será limpo e a cor da fonte será alterada para a 
+     * cor principal de digitação (dourado) assim que o usuário clicar no campo.
+     * </p>
+     *
+     * @param evt Evento de foco disparado pelo componente.
+     */
     private void txtUsuarioFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtUsuarioFocusGained
         if (txtUsuario.getText().equals("oliveira.lucas@dominio.com")) {
             txtUsuario.setText("");
             txtUsuario.setForeground(new java.awt.Color(212, 175, 55));
         }
     }//GEN-LAST:event_txtUsuarioFocusGained
-
+    
+    /**
+     * Manipula o evento de perda de foco (Focus Lost) do campo de usuário.
+     * <p>
+     * Implementa o comportamento de "placeholder". Se o usuário sair do campo sem digitar nada 
+     * (campo vazio), o texto padrão ("oliveira.lucas@dominio.com") é restaurado juntamente com 
+     * uma cor de fonte mais escura, indicando que é apenas um texto de dica.
+     * </p>
+     *
+     * @param evt Evento de foco disparado pelo componente.
+     */
     private void txtUsuarioFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtUsuarioFocusLost
         // TODO add your handling code here:
         if (txtUsuario.getText().isEmpty()) {
@@ -349,7 +386,12 @@ public class Login extends javax.swing.JFrame {
     }//GEN-LAST:event_txtUsuarioFocusLost
 
     /**
-     * @param args the command line arguments
+     * Método principal responsável por instanciar a aplicação e exibir a tela de Login.
+     * <p>
+     * Este método configura o padrão visual "Nimbus" (se disponível no sistema) para garantir 
+     * que os componentes do Swing tenham uma renderização mais moderna antes de tornar a janela visível.
+     * </p>
+     * * @param args Argumentos passados via linha de comando (não utilizados nesta implementação).
      */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
