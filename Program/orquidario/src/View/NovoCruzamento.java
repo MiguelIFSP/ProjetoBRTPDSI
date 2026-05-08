@@ -155,8 +155,8 @@ public class NovoCruzamento extends javax.swing.JDialog {
 
         pnlMain.setBackground(new java.awt.Color(30, 30, 30));
         pnlMain.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        pnlMain.setMinimumSize(new java.awt.Dimension(869, 0));
-        pnlMain.setPreferredSize(new java.awt.Dimension(869, 321));
+        pnlMain.setMinimumSize(new java.awt.Dimension(880, 277));
+        pnlMain.setPreferredSize(new java.awt.Dimension(880, 277));
 
         lblNome1.setBackground(new java.awt.Color(10, 10, 10));
         lblNome1.setForeground(new java.awt.Color(212, 175, 55));
@@ -164,7 +164,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
 
         txtNome1.setBackground(new java.awt.Color(10, 10, 10));
         txtNome1.setForeground(new java.awt.Color(106, 78, 28));
-        txtNome1.setText("Ex.: João da Silva");
+        txtNome1.setText("Ex.: Cattleya labiata");
         txtNome1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtNome1.setMinimumSize(new java.awt.Dimension(64, 26));
         txtNome1.setPreferredSize(new java.awt.Dimension(70, 26));
@@ -183,18 +183,9 @@ public class NovoCruzamento extends javax.swing.JDialog {
 
         txtEspecie1.setBackground(new java.awt.Color(10, 10, 10));
         txtEspecie1.setForeground(new java.awt.Color(106, 78, 28));
-        txtEspecie1.setText("Ex.: 12312312312");
         txtEspecie1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtEspecie1.setMinimumSize(new java.awt.Dimension(64, 26));
         txtEspecie1.setPreferredSize(new java.awt.Dimension(70, 26));
-        txtEspecie1.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                txtEspecie1FocusGained(evt);
-            }
-            public void focusLost(java.awt.event.FocusEvent evt) {
-                txtEspecie1FocusLost(evt);
-            }
-        });
 
         lblViabilidade1.setBackground(new java.awt.Color(10, 10, 10));
         lblViabilidade1.setForeground(new java.awt.Color(212, 175, 55));
@@ -203,6 +194,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
         cmbViabilidade1.setBackground(new java.awt.Color(10, 10, 10));
         cmbViabilidade1.setForeground(new java.awt.Color(106, 78, 28));
         cmbViabilidade1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione", "Administrador", "Operador" }));
+        cmbViabilidade1.setEnabled(false);
         cmbViabilidade1.addItemListener(this::cmbViabilidade1ItemStateChanged);
 
         lblLocal1.setBackground(new java.awt.Color(10, 10, 10));
@@ -246,7 +238,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
         );
         pnlLinhaDivisoraLayout.setVerticalGroup(
             pnlLinhaDivisoraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 231, Short.MAX_VALUE)
+            .addGap(0, 237, Short.MAX_VALUE)
         );
 
         lblNome2.setBackground(new java.awt.Color(10, 10, 10));
@@ -255,7 +247,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
 
         txtNome2.setBackground(new java.awt.Color(10, 10, 10));
         txtNome2.setForeground(new java.awt.Color(106, 78, 28));
-        txtNome2.setText("Ex.: João da Silva");
+        txtNome2.setText("Ex.: Cattleya walkeriana");
         txtNome2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtNome2.setMinimumSize(new java.awt.Dimension(64, 26));
         txtNome2.setPreferredSize(new java.awt.Dimension(70, 26));
@@ -272,20 +264,12 @@ public class NovoCruzamento extends javax.swing.JDialog {
         lblEspecie2.setForeground(new java.awt.Color(212, 175, 55));
         lblEspecie2.setText("Espécie:");
 
+        txtEspecie2.setEditable(false);
         txtEspecie2.setBackground(new java.awt.Color(10, 10, 10));
         txtEspecie2.setForeground(new java.awt.Color(106, 78, 28));
-        txtEspecie2.setText("Ex.: 12312312312");
         txtEspecie2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtEspecie2.setMinimumSize(new java.awt.Dimension(64, 26));
         txtEspecie2.setPreferredSize(new java.awt.Dimension(70, 26));
-        txtEspecie2.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                txtEspecie2FocusGained(evt);
-            }
-            public void focusLost(java.awt.event.FocusEvent evt) {
-                txtEspecie2FocusLost(evt);
-            }
-        });
 
         lblViabilidade2.setBackground(new java.awt.Color(10, 10, 10));
         lblViabilidade2.setForeground(new java.awt.Color(212, 175, 55));
@@ -294,6 +278,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
         cmbViabilidade2.setBackground(new java.awt.Color(10, 10, 10));
         cmbViabilidade2.setForeground(new java.awt.Color(106, 78, 28));
         cmbViabilidade2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione", "Administrador", "Operador" }));
+        cmbViabilidade2.setEnabled(false);
         cmbViabilidade2.addItemListener(this::cmbViabilidade2ItemStateChanged);
 
         lblLocal2.setBackground(new java.awt.Color(10, 10, 10));
@@ -302,7 +287,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
 
         txtLocal2.setBackground(new java.awt.Color(10, 10, 10));
         txtLocal2.setForeground(new java.awt.Color(106, 78, 28));
-        txtLocal2.setText("Ex.: Laboratório Oliveira");
+        txtLocal2.setText("Ex.: Cultivo Local");
         txtLocal2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtLocal2.setMinimumSize(new java.awt.Dimension(64, 26));
         txtLocal2.setPreferredSize(new java.awt.Dimension(70, 26));
@@ -330,107 +315,107 @@ public class NovoCruzamento extends javax.swing.JDialog {
         pnlMainLayout.setHorizontalGroup(
             pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMainLayout.createSequentialGroup()
-                .addGap(19, 19, 19)
                 .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
-                        .addComponent(lblNome1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtNome1, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
-                        .addComponent(lblEspecie1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtEspecie1, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
+                    .addGroup(pnlMainLayout.createSequentialGroup()
+                        .addGap(19, 19, 19)
+                        .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
+                                .addComponent(lblNome1)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtNome1, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
+                                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(lblObservacao1)
+                                    .addComponent(lblLocal1))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(txtLocal1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(sclObservacao1, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
+                                .addComponent(lblEspecie1)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtEspecie1, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(pnlMainLayout.createSequentialGroup()
+                        .addGap(50, 50, 50)
                         .addComponent(lblViabilidade1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cmbViabilidade1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(175, 175, 175))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
-                        .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(lblObservacao1)
-                            .addComponent(lblLocal1))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtLocal1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(sclObservacao1, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addComponent(cmbViabilidade1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(18, 18, 18)
                 .addComponent(pnlLinhaDivisora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 96, Short.MAX_VALUE)
                 .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
                         .addComponent(lblNome2)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtNome2, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
-                        .addComponent(lblEspecie2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtEspecie2, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
-                        .addComponent(lblViabilidade2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cmbViabilidade2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(175, 175, 175))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
-                        .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblObservacao2)
-                            .addComponent(lblLocal2))
+                        .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lblLocal2)
+                            .addComponent(lblObservacao2))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(txtLocal2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(sclObservacao2, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(57, Short.MAX_VALUE))
+                            .addComponent(sclObservacao2, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
+                        .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lblEspecie2)
+                            .addComponent(lblViabilidade2))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cmbViabilidade2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtEspecie2, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addGap(27, 27, 27))
         );
         pnlMainLayout.setVerticalGroup(
             pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
-                .addContainerGap(21, Short.MAX_VALUE)
+            .addGroup(pnlMainLayout.createSequentialGroup()
+                .addGap(31, 31, 31)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtNome2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblNome2))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtEspecie2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblEspecie2))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(cmbViabilidade2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblViabilidade2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtLocal2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblLocal2))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlMainLayout.createSequentialGroup()
-                        .addGap(9, 9, 9)
-                        .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(pnlMainLayout.createSequentialGroup()
-                                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(txtNome2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lblNome2))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(txtEspecie2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lblEspecie2))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(lblViabilidade2)
-                                    .addComponent(cmbViabilidade2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(txtLocal2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lblLocal2))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(lblObservacao2)
-                                    .addComponent(sclObservacao2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(pnlMainLayout.createSequentialGroup()
-                                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(txtNome1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lblNome1))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(txtEspecie1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lblEspecie1))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(lblViabilidade1)
-                                    .addComponent(cmbViabilidade1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(txtLocal1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(lblLocal1))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(lblObservacao1)
-                                    .addComponent(sclObservacao1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(pnlLinhaDivisora, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(21, 21, 21))
+                    .addComponent(lblObservacao2)
+                    .addComponent(sclObservacao2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap())
+            .addGroup(pnlMainLayout.createSequentialGroup()
+                .addGap(29, 29, 29)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtNome1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblNome1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtEspecie1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblEspecie1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblViabilidade1)
+                    .addComponent(cmbViabilidade1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtLocal1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblLocal1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblObservacao1)
+                    .addComponent(sclObservacao1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(pnlLinhaDivisora, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15))
         );
 
         btnSalvar.setBackground(new java.awt.Color(212, 175, 55));
@@ -460,15 +445,12 @@ public class NovoCruzamento extends javax.swing.JDialog {
                     .addGroup(pnlBackgroundLayout.createSequentialGroup()
                         .addComponent(btnSalvar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(32, 32, 32))
-                    .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                        .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(lblNovoCruzamento)
-                            .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(772, 772, 772))
-                    .addComponent(pnlMain, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(28, Short.MAX_VALUE))
+                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(lblNovoCruzamento)
+                        .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(pnlMain, javax.swing.GroupLayout.PREFERRED_SIZE, 917, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(19, Short.MAX_VALUE))
         );
         pnlBackgroundLayout.setVerticalGroup(
             pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -478,7 +460,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
-                .addComponent(pnlMain, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnlMain, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnSalvar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -502,7 +484,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
 
     private void txtNome1FocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNome1FocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
-        if (txtNome1.getText().equals("Ex.: João da Silva")) {
+        if (txtNome1.getText().equals("Ex.: Cattleya labiata")) {
             txtNome1.setText("");
             txtNome1.setForeground(new java.awt.Color(212, 175, 55));
         }
@@ -512,25 +494,9 @@ public class NovoCruzamento extends javax.swing.JDialog {
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtNome1.getText().isEmpty()) {
             txtNome1.setForeground(new java.awt.Color(106, 78, 28));
-            txtNome1.setText("Ex.: João da Silva");
+            txtNome1.setText("Ex.: Cattleya labiata");
         }
     }//GEN-LAST:event_txtNome1FocusLost
-
-    private void txtEspecie1FocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEspecie1FocusGained
-        // Tira o place Holder e volta a cor da fonte ao normal
-        if (txtEspecie1.getText().equals("Ex.: 12312312312")) {
-            txtEspecie1.setText("");
-            txtEspecie1.setForeground(new java.awt.Color(212, 175, 55));
-        }
-    }//GEN-LAST:event_txtEspecie1FocusGained
-
-    private void txtEspecie1FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEspecie1FocusLost
-        // Adiciona novamente o Place Holder com a cor mais escura
-        if (txtEspecie1.getText().isEmpty()) {
-            txtEspecie1.setForeground(new java.awt.Color(106, 78, 28));
-            txtEspecie1.setText("Ex.: 12312312312");
-        }
-    }//GEN-LAST:event_txtEspecie1FocusLost
 
     private void cmbViabilidade1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbViabilidade1ItemStateChanged
         if(cmbViabilidade1.toString().equals("Selecione")){
@@ -543,7 +509,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
 
     private void txtLocal1FocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtLocal1FocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
-        if (txtLocal1.getText().equals("Ex.: joao.silva")) {
+        if (txtLocal1.getText().equals("Ex.: Laboratório Oliveira")) {
             txtLocal1.setText("");
             txtLocal1.setForeground(new java.awt.Color(212, 175, 55));
         }
@@ -553,44 +519,56 @@ public class NovoCruzamento extends javax.swing.JDialog {
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtLocal1.getText().isEmpty()) {
             txtLocal1.setForeground(new java.awt.Color(106, 78, 28));
-            txtLocal1.setText("Ex.: joao.silva");
+            txtLocal1.setText("Ex.: Laboratório Oliveira");
         }
     }//GEN-LAST:event_txtLocal1FocusLost
 
     private void txtNome2FocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNome2FocusGained
-        // TODO add your handling code here:
+        if (txtNome2.getText().equals("Ex.: Cattleya walkeriana")) {
+            txtNome2.setText("");
+            txtNome2.setForeground(new java.awt.Color(212, 175, 55));
+        }
     }//GEN-LAST:event_txtNome2FocusGained
 
     private void txtNome2FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNome2FocusLost
-        // TODO add your handling code here:
+        if (txtNome2.getText().isEmpty()) {
+            txtNome2.setForeground(new java.awt.Color(106, 78, 28));
+            txtNome2.setText("Ex.: Cattleya walkeriana");
+        }
     }//GEN-LAST:event_txtNome2FocusLost
-
-    private void txtEspecie2FocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEspecie2FocusGained
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtEspecie2FocusGained
-
-    private void txtEspecie2FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEspecie2FocusLost
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtEspecie2FocusLost
 
     private void cmbViabilidade2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbViabilidade2ItemStateChanged
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbViabilidade2ItemStateChanged
 
     private void txtLocal2FocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtLocal2FocusGained
-        // TODO add your handling code here:
+        if (txtLocal2.getText().equals("Ex.: Cultivo Local")) {
+            txtLocal2.setText("");
+            txtLocal2.setForeground(new java.awt.Color(212, 175, 55));
+        }
     }//GEN-LAST:event_txtLocal2FocusGained
 
     private void txtLocal2FocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtLocal2FocusLost
-        // TODO add your handling code here:
+        if (txtLocal2.getText().isEmpty()) {
+            txtLocal2.setForeground(new java.awt.Color(106, 78, 28));
+            txtLocal2.setText("Ex.: Cultivo Local");
+        }
     }//GEN-LAST:event_txtLocal2FocusLost
 
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
-        // TODO add your handling code here:
+        int confirmacao = 0;
+        confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente salvar o cadastro?");
+        if(confirmacao == JOptionPane.YES_OPTION){
+            this.dispose();            
+        }
     }//GEN-LAST:event_btnSalvarActionPerformed
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
-        // TODO add your handling code here:
+        int confirmacao = 0;
+        confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente cancelar o cadastro?\nObs.: Os dados inseridos nesta tela serão perdidos!");
+        if(confirmacao == JOptionPane.YES_OPTION){
+            this.dispose();            
+        }
     }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**

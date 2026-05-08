@@ -275,6 +275,7 @@ public class Cruzamentos extends javax.swing.JFrame {
         btnUsuarios.setMaximumSize(new java.awt.Dimension(150, 40));
         btnUsuarios.setMinimumSize(new java.awt.Dimension(150, 30));
         btnUsuarios.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnUsuarios.addActionListener(this::btnUsuariosActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.insets = new java.awt.Insets(0, 10, 0, 10);
         pnlBotoes.add(btnUsuarios, gridBagConstraints);
@@ -453,9 +454,9 @@ public class Cruzamentos extends javax.swing.JFrame {
         btnNovo.setBackground(new java.awt.Color(212, 175, 55));
         btnNovo.setForeground(new java.awt.Color(10, 10, 10));
         btnNovo.setText("Novo Cruzamento");
-        btnNovo.setMaximumSize(new java.awt.Dimension(150, 40));
-        btnNovo.setMinimumSize(new java.awt.Dimension(150, 30));
-        btnNovo.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnNovo.setMaximumSize(new java.awt.Dimension(200, 40));
+        btnNovo.setMinimumSize(new java.awt.Dimension(200, 30));
+        btnNovo.setPreferredSize(new java.awt.Dimension(200, 40));
         btnNovo.addActionListener(this::btnNovoActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -551,13 +552,7 @@ public class Cruzamentos extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnPaginaIncialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaginaIncialActionPerformed
-        View.Cruzamentos telaHome = new View.Cruzamentos();
-        telaHome.setLocationRelativeTo(null);
-        telaHome.setVisible(true);
-        
-        // Fecha a tela atual
-        this.dispose(); 
-        
+        this.dispose();     
     }//GEN-LAST:event_btnPaginaIncialActionPerformed
 
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
@@ -637,7 +632,7 @@ public class Cruzamentos extends javax.swing.JFrame {
                 model.Usuario usuarioParaEditar = controller.buscarPorEmail(emailSelecionado);
                 
                 // Abre a tela de Edição passando o usuário
-                EditarUsuario dialog = new EditarUsuario(this, true, usuarioParaEditar);
+                EditarCruzamento dialog = new EditarCruzamento(this, true);
                 dialog.setLocationRelativeTo(this); // Centraliza na tela
                 dialog.setVisible(true); // O código pausa aqui até a tela de edição ser fechada
                 
@@ -674,6 +669,14 @@ public class Cruzamentos extends javax.swing.JFrame {
             txtBarraPesquisa.setText("Ex.: João da Silva");
         }
     }//GEN-LAST:event_txtBarraPesquisaFocusLost
+
+    private void btnUsuariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUsuariosActionPerformed
+        Usuarios usuarios = new Usuarios();
+        usuarios.setLocationRelativeTo(null); // Centraliza na tela
+        usuarios.setVisible(true);
+        
+        this.dispose();
+    }//GEN-LAST:event_btnUsuariosActionPerformed
 
     /**
      * @param args the command line arguments
