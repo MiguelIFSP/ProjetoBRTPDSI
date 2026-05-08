@@ -14,13 +14,23 @@ import model.NivelAcesso;
 import model.Usuario;
 
 /**
+ * Interface gráfica para o gerenciamento (CRUD) de Sementes e Plantas.
+ * <p>
+ * Esta classe permite a visualização, pesquisa, adição, edição e exclusão de registros 
+ * do inventário botânico do orquidário. Apresenta os dados em uma tabela customizada 
+ * ({@code JTable}) para integrar com o tema escuro/dourado do sistema.
+ * </p>
  *
- * @author ALUNO
+ * @author bruno
+ * @version 1.0
  */
 public class Sementes extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Sementes.class.getName());
 
+    /**
+     * Configura a tipografia da tela importando e aplicando fontes customizadas aos componentes.
+     */
     private void aplicarFonteCustomizada() {
         try {
             // 1. Aponta para o caminho onde a fonte está no seu projeto
@@ -54,6 +64,17 @@ public class Sementes extends javax.swing.JFrame {
         }
     }
     
+    /**
+     * Consulta o banco de dados via {@link Controller.SementeController} e popula a tabela da interface.
+     * <p>
+     * Este método limpa o modelo atual da tabela e insere as linhas correspondentes aos 
+     * registros encontrados. Pode ser usado para carregar todos os dados ou filtrar 
+     * com base em um termo de pesquisa.
+     * </p>
+     *
+     * @param termoPesquisa O nome ou espécie da semente a ser pesquisada. Passe uma string 
+     * vazia ({@code ""}) para listar todos os registros.
+     */
     public void carregarDados(String termoPesquisa) {
         // capturar o modelo da tabela
         DefaultTableModel modelo = (DefaultTableModel) tblSementes.getModel();
@@ -83,7 +104,12 @@ public class Sementes extends javax.swing.JFrame {
     }
     
     /**
-     * Creates new form Usuarios
+     * Construtor padrão da tela de Gerenciamento de Sementes.
+     * <p>
+     * Configura a interface gráfica, maximiza a janela respeitando a barra de tarefas do 
+     * sistema operacional e aplica renderizadores customizados ao cabeçalho da {@code JTable} 
+     * para alinhá-la à identidade visual escura. Por fim, carrega a lista completa de sementes.
+     * </p>
      */
     public Sementes() {
         initComponents();
@@ -381,7 +407,6 @@ public class Sementes extends javax.swing.JFrame {
                 txtBarraPesquisaFocusLost(evt);
             }
         });
-        txtBarraPesquisa.addActionListener(this::txtBarraPesquisaActionPerformed);
         txtBarraPesquisa.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtBarraPesquisaKeyReleased(evt);
@@ -542,14 +567,20 @@ public class Sementes extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Fecha a tela atual para deixar somente a tela da Pagina Inicial
+     * @param evt Evento de ação disparado pelo botão Pagina Inicial.
+     */
     private void btnPaginaIncialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaginaIncialActionPerformed
         this.dispose();
     }//GEN-LAST:event_btnPaginaIncialActionPerformed
 
-    private void txtBarraPesquisaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBarraPesquisaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtBarraPesquisaActionPerformed
-
+    /**
+     * Captura alterações no texto da barra de pesquisa,
+     * verifica se está com valor de place holder ou de busca
+     * e faz a busca dos dados no banco para serem exibidos na tabela.
+     * @param evt Evento de ação disparado por soltar uma tecla.
+     */
     private void txtBarraPesquisaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBarraPesquisaKeyReleased
     String pesquisa = txtBarraPesquisa.getText();
         
@@ -560,6 +591,12 @@ public class Sementes extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_txtBarraPesquisaKeyReleased
 
+    /**
+     * Executa a rotina de exclusão das sementes selecionadas na tabela.
+     * Verifica os itens marcados na checkbox e solicita a deleção ao Controller.
+     *
+     * @param evt Evento de ação disparado pelo botão Excluir.
+     */
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
      javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblSementes.getModel();
         Controller.SementeController controller = new Controller.SementeController();
@@ -596,6 +633,7 @@ public class Sementes extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnExcluirActionPerformed
 
+    
     private void btnUsuariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUsuariosActionPerformed
         
         Usuarios usuarios = new Usuarios();
@@ -612,6 +650,7 @@ public class Sementes extends javax.swing.JFrame {
         carregarDados(""); // Recarrega a tabela quando fechar
     }//GEN-LAST:event_btnNovoActionPerformed
 
+    
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
     javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblSementes.getModel();
         Controller.SementeController controller = new Controller.SementeController();

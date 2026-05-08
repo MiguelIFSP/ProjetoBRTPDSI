@@ -8,13 +8,25 @@ import java.awt.Font;
 import java.io.InputStream;
 
 /**
+ * Classe responsável por renderizar o painel principal (Dashboard) do sistema.
+ * <p>
+ * A {@code PaginaInicial} atua como o menu central do Sistema de Gestão do Orquidário,
+ * fornecendo acesso rápido a todos os módulos da aplicação, como Controle de Sementes,
+ * Cultivos, Cruzamentos, Clientes, Relatórios e Usuários. A interface utiliza uma 
+ * grade de botões estilizados para facilitar a navegação.
+ * </p>
  *
- * @author ALUNO
+ * @author bruno
+ * @version 1.0
  */
 public class PaginaInicial extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PaginaInicial.class.getName());
     
+    /**
+     * Carrega e aplica as fontes tipográficas customizadas (PlayFair Display e Montserrat)
+     * aos elementos visuais da página inicial, garantindo a consistência da identidade visual.
+     */
     private void aplicarFonteCustomizada() {
         try {
             // 1. Aponta para o caminho onde a fonte está no seu projeto
@@ -56,8 +68,13 @@ public class PaginaInicial extends javax.swing.JFrame {
             // Se der erro, o Java continuará usando a fonte padrão do sistema
         }
     }
+    
     /**
-     * Creates new form NewJFrame
+     * Construtor da classe {@code PaginaInicial}.
+     * <p>
+     * Inicializa os componentes gráficos da tela, aplica as fontes customizadas e 
+     * define a cor de fundo padrão (modo escuro) do formulário principal.
+     * </p>
      */
     public PaginaInicial() {
         initComponents();
@@ -506,17 +523,35 @@ public class PaginaInicial extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Evento acionado ao clicar no painel do módulo de "Usuários".
+     * Instancia e exibe a tela de gerenciamento de usuários.
+     *
+     * @param evt Evento de clique do mouse.
+     */
     private void pnlBtnUsuariosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlBtnUsuariosMouseClicked
         // TODO add your handling code here:
         Usuarios usuarios = new Usuarios();
         usuarios.setVisible(true);
     }//GEN-LAST:event_pnlBtnUsuariosMouseClicked
 
+    /**
+     * Evento acionado ao clicar no painel do módulo de "Sementes".
+     * Instancia e exibe a tela de controle e cadastro de sementes/plantas.
+     *
+     * @param evt Evento de clique do mouse.
+     */
     private void pnlBtnSementesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlBtnSementesMouseClicked
         Sementes sementes = new Sementes();
         sementes.setVisible(true);
     }//GEN-LAST:event_pnlBtnSementesMouseClicked
-
+    
+    /**
+     * Evento acionado ao clicar no painel do módulo de "Cruzamentos".
+     * Instancia e exibe a tela de gerenciamento de cruzamentos do orquidário.
+     *
+     * @param evt Evento de clique do mouse.
+     */
     private void pnlBtnCruzamentosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlBtnCruzamentosMouseClicked
         Cruzamentos cruzamentos = new Cruzamentos();
         cruzamentos.setVisible(true);
