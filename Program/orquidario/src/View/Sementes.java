@@ -55,25 +55,26 @@ public class Sementes extends javax.swing.JFrame {
     }
     
     public void carregarDados(String termoPesquisa) {
-        
+        // capturar o modelo da tabela
         DefaultTableModel modelo = (DefaultTableModel) tblSementes.getModel();
 
-        //limpa a tabela antes de carregar (pra nao dar BO)
+        // limpa a tabela antes de carregar
         modelo.setRowCount(0);
         
         try {
-            
+           
             Controller.SementeController controller = new Controller.SementeController();
             List<model.Semente> lista = controller.buscarPorNome(termoPesquisa);
             
-           
+            
             for (model.Semente s : lista) {
                 modelo.addRow(new Object[]{
-                    false,                  // Coluna 0: Checkbox
-                    s.getNome(),            // Coluna 1: Nome da Semente
-                    s.getOrigem(),          // Coluna 2: Laboratório/Cápsulas (Origem)
-                    s.getViabilidade(),     // Coluna 3: Retorno/Perda (Viabilidade)
-                    s.getQuantidade()       // Coluna 4: Estoque
+                    false,                  // Coluna 0: Selecionar (Checkbox)
+                    s.getNome(),            // Coluna 1: Nome
+                    s.getEspecie(),         // Coluna 2: Espécie
+                    s.getOrigem(),          // Coluna 3: Origem
+                    s.getViabilidade(),      // Coluna 4: Viabilidade
+                    s.getQuantidade()       // Coluna 5: Quantidade
                 });
             }
         } catch (Exception e) {
@@ -403,20 +404,20 @@ public class Sementes extends javax.swing.JFrame {
         tblSementes.setForeground(new java.awt.Color(212, 175, 55));
         tblSementes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "Selecionar", "Nome", "Espécie", "Origem", "Viabilidade"
+                "Selecionar", "Nome", "Espécie", "Origem", "Viabilidade", "Quantidade"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+                java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
             };
             boolean[] canEdit = new boolean [] {
-                true, false, false, false, false
+                true, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {

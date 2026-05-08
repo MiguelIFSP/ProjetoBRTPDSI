@@ -169,7 +169,7 @@ public class Login extends javax.swing.JFrame {
         pnlLogin.add(lblSubtitulo, gridBagConstraints);
 
         lblUsuario.setForeground(new java.awt.Color(212, 175, 55));
-        lblUsuario.setText("Usuário");
+        lblUsuario.setText("E-mail");
         lblUsuario.setMaximumSize(new java.awt.Dimension(200, 32));
         lblUsuario.setMinimumSize(new java.awt.Dimension(200, 32));
         gridBagConstraints = new java.awt.GridBagConstraints();

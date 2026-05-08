@@ -59,29 +59,32 @@ public class Cruzamentos extends javax.swing.JFrame {
     }
     
     public void carregarDados(String termoPesquisa) {
-        
-        DefaultTableModel modelo = (DefaultTableModel) tblCruzamentos.getModel();
-
-        //limpa a tabela antes de carregar
-        modelo.setRowCount(0);
+        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblCruzamentos.getModel();
+        modelo.setRowCount(0); // Limpa a tabela para não duplicar quando atualizar
         
         try {
+            Controller.CruzamentoController controller = new Controller.CruzamentoController();
+            java.util.List<model.Cruzamento> lista = controller.buscarCruzamentos(termoPesquisa);
             
-            Controller.UsuarioController controller = new Controller.UsuarioController();
-            List<model.Usuario> lista = controller.buscarUsuarios(termoPesquisa);
-            
-           
-            for (model.Usuario u : lista) {
+            // Formatador para a Data ficar no padrão brasileiro (DD/MM/AAAA)
+            java.time.format.DateTimeFormatter formatador = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+            for (model.Cruzamento c : lista) {
+                // Se a data de cadastro existir, formata. Se for antiga (antes da gente criar isso), fica com um traço "-"
+                String dataFormatada = (c.getDataCadastro() != null) ? c.getDataCadastro().format(formatador) : "-";
+
                 modelo.addRow(new Object[]{
                     false,                  // Coluna 0: Checkbox
-                    u.getNome(),            // Coluna 1: Nome
-                    u.getLogin(),           // Coluna 2: Email/Login
-                    u.getNivelAcesso(),     // Coluna 3: Nível (ADMINISTRADOR/OPERADOR)
-                    u.getCpf()              // Coluna 4: CPF
+                    c.getId(),              // Coluna 1: Código (ID)
+                    c.getPlanta1Nome(),     // Coluna 2: Matriz
+                    c.getPlanta2Nome(),     // Coluna 3: Doadora
+                    c.getPlanta1Observacao(), // Coluna 4: Obs Matriz
+                    c.getPlanta2Observacao(), // Coluna 5: Obs Doadora
+                    dataFormatada           // Coluna 6: Data de Cadastro
                 });
             }
         } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao carregar dados do banco: " + e.getMessage());
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao carregar cruzamentos: " + e.getMessage());
         }
     }
     
@@ -381,7 +384,7 @@ public class Cruzamentos extends javax.swing.JFrame {
 
         txtBarraPesquisa.setBackground(new java.awt.Color(10, 10, 10));
         txtBarraPesquisa.setForeground(new java.awt.Color(106, 78, 28));
-        txtBarraPesquisa.setText("Pesquise por código");
+        txtBarraPesquisa.setText("Pesquise por código ou nome");
         txtBarraPesquisa.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtBarraPesquisa.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
@@ -391,6 +394,7 @@ public class Cruzamentos extends javax.swing.JFrame {
                 txtBarraPesquisaFocusLost(evt);
             }
         });
+        txtBarraPesquisa.addActionListener(this::txtBarraPesquisaActionPerformed);
         txtBarraPesquisa.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtBarraPesquisaKeyReleased(evt);
@@ -419,11 +423,11 @@ public class Cruzamentos extends javax.swing.JFrame {
                 {null, null, null, null, null, null, null}
             },
             new String [] {
-                "Selecionar", "Código", "Data Cruzamento", "Data Envio", "Data Retorno", "Observação", "Laboratório"
+                "Selecionar", "Código", "Matriz", "Doadora", "Obs. Matriz", "Obs. Doadora", "Data de Cadastro"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+                java.lang.Boolean.class, java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
             };
             boolean[] canEdit = new boolean [] {
                 true, false, false, false, false, false, false
@@ -557,20 +561,18 @@ public class Cruzamentos extends javax.swing.JFrame {
 
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
        
-        NovoCruzamento novoCruzamento = new NovoCruzamento(this, true);
+       NovoCruzamento novoCruzamento = new NovoCruzamento(this, true); 
         novoCruzamento.setLocationRelativeTo(this);
-        novoCruzamento.setVisible(true); // O sistema pausa aqui e espera a janelinha fechar
+        novoCruzamento.setVisible(true); 
         
-        // ASSIM QUE A JANELINHA FECHAR, O CÓDIGO CONTINUA AQUI:
-        carregarDados(""); // Manda a tabela ir no banco e puxar os dados atualizados!
+        // Esta linha só vai ser executada quando a telinha de NovoCruzamento fizer o this.dispose()
+        carregarDados("");
     }//GEN-LAST:event_btnNovoActionPerformed
 
     private void txtBarraPesquisaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBarraPesquisaKeyReleased
-// Toda vez que o usuário soltar uma tecla, a tabela recarrega filtrada
         String pesquisa = txtBarraPesquisa.getText();
         
-        // Ignora a mensagem padrão que você colocou na caixa
-        if (pesquisa.equals("Pesquise por nome ou e-mail")) {
+        if (pesquisa.equals("Pesquise por código ou nome")) {
             carregarDados("");
         } else {
             carregarDados(pesquisa);
@@ -579,33 +581,30 @@ public class Cruzamentos extends javax.swing.JFrame {
 
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
         javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblCruzamentos.getModel();
-        Controller.UsuarioController controller = new Controller.UsuarioController();
-        boolean apagouAlguem = false;
+        Controller.CruzamentoController controller = new Controller.CruzamentoController();
+        boolean apagouAlgum = false;
 
         try {
-            // percorre todas as linhas da tabela (de baixo para cima para evitar erros ao remover linhas)
             for (int i = modelo.getRowCount() - 1; i >= 0; i--) {
-                Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); // Pega a checkbox
+                Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); 
                 
                 if(selecionado != null && selecionado){
-                    int confirmacao = 0;
-                    confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente cancelar o cadastro com nome"+modelo.getValueAt(i,1)+"\ne-mail "+modelo.getValueAt(i,2)+"?\n");
+                    int confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente cancelar e excluir este cruzamento?");
                     if(confirmacao == JOptionPane.YES_OPTION){
-                        // Pega o E-mail (que está na coluna 2)
-                        String emailUsuario = modelo.getValueAt(i, 2).toString();
-                        controller.excluirPorEmail(emailUsuario);
-                        apagouAlguem = true;
+                        
+                        Integer idCruzamento = (Integer) modelo.getValueAt(i, 1);
+                        // Chama o método para deletar no banco passando o ID
+                        controller.excluirPorId(idCruzamento); 
+                        apagouAlgum = true;
                     }
                 }
-                if (apagouAlguem) {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Usuário(s) excluído(s) com sucesso!");
-                    carregarDados(""); // aq atualiza a tabela para sumir com a linha
-                } else {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos um usuário na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
-                }
             }
-            
-            
+            if (apagouAlgum) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Cruzamento(s) excluído(s) com sucesso!");
+                carregarDados(""); 
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos um cruzamento na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+            }
             
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Erro ao excluir: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
@@ -614,36 +613,40 @@ public class Cruzamentos extends javax.swing.JFrame {
 
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
     javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblCruzamentos.getModel();
-        Controller.UsuarioController controller = new Controller.UsuarioController();
-        String emailSelecionado = null;
+        Controller.CruzamentoController controller = new Controller.CruzamentoController();
+        
+        Integer idSelecionado = null;
 
-        // Procura qual linha está com a Checkbox marcada
+       
         for (int i = 0; i < modelo.getRowCount(); i++) {
             Boolean selecionado = (Boolean) modelo.getValueAt(i, 0);
             if (selecionado != null && selecionado) {
-                emailSelecionado = modelo.getValueAt(i, 2).toString(); // A coluna 2 é onde fica o Login/Email
-                break; // Achou um marcado, já pode parar o loop
+                
+                idSelecionado = (Integer) modelo.getValueAt(i, 1); 
+                break;
             }
         }
 
-        if (emailSelecionado != null) {
+        
+        if (idSelecionado != null) {
             try {
-                // Busca o objeto completo no banco
-                model.Usuario usuarioParaEditar = controller.buscarPorEmail(emailSelecionado);
                 
-                // Abre a tela de Edição passando o usuário
-                EditarCruzamento dialog = new EditarCruzamento(this, true);
+                model.Cruzamento cruzamentoParaEditar = controller.buscarPorId(idSelecionado);
+                
+               
+                EditarCruzamento dialog = new EditarCruzamento(this, true, cruzamentoParaEditar);
                 dialog.setLocationRelativeTo(this); // Centraliza na tela
-                dialog.setVisible(true); // O código pausa aqui até a tela de edição ser fechada
+                dialog.setVisible(true); 
                 
-                // Assim que a tela de edição fechar, recarrega a tabela para mostrar os novos dados!
+               
                 carregarDados(""); 
                 
             } catch (Exception e) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Erro ao abrir edição: " + e.getMessage());
+                javax.swing.JOptionPane.showMessageDialog(this, "Erro ao abrir edição: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
             }
         } else {
-             javax.swing.JOptionPane.showMessageDialog(this, "Selecione um usuário na caixa para editar.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+             
+             javax.swing.JOptionPane.showMessageDialog(this, "Selecione um cruzamento na caixa para editar.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
         }
     }//GEN-LAST:event_btnEditarActionPerformed
 
@@ -657,7 +660,7 @@ public class Cruzamentos extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSementesActionPerformed
 
     private void txtBarraPesquisaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtBarraPesquisaFocusGained
-        if (txtBarraPesquisa.getText().equals("Pesquise por código")) {
+        if (txtBarraPesquisa.getText().equals("Pesquise por código ou nome")) {
             txtBarraPesquisa.setText("");
             txtBarraPesquisa.setForeground(new java.awt.Color(212, 175, 55));
         }
@@ -666,7 +669,7 @@ public class Cruzamentos extends javax.swing.JFrame {
     private void txtBarraPesquisaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtBarraPesquisaFocusLost
         if (txtBarraPesquisa.getText().isEmpty()) {
             txtBarraPesquisa.setForeground(new java.awt.Color(106, 78, 28));
-            txtBarraPesquisa.setText("Pesquise por código");
+            txtBarraPesquisa.setText("Pesquise por código ou nome");
         }
     }//GEN-LAST:event_txtBarraPesquisaFocusLost
 
@@ -677,6 +680,10 @@ public class Cruzamentos extends javax.swing.JFrame {
         
         this.dispose();
     }//GEN-LAST:event_btnUsuariosActionPerformed
+
+    private void txtBarraPesquisaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBarraPesquisaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtBarraPesquisaActionPerformed
 
     /**
      * @param args the command line arguments
