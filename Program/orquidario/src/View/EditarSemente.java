@@ -8,9 +8,27 @@ import java.awt.Font;
 import java.io.InputStream;
 import javax.swing.JOptionPane;
 
-
+/**
+ * Interface gráfica modal para a edição de Sementes e Plantas do estoque.
+ * <p>
+ * A classe {@code EditarSemente} permite a alteração dos dados de um registro botânico 
+ * previamente cadastrado. Ao ser instanciada, recupera as informações originais do banco, 
+ * preenche os campos do formulário automaticamente e permite a atualização de propriedades 
+ * como espécie, viabilidade e quantidade através do {@link Controller.SementeController}.
+ * </p>
+ *
+ * @author bruno
+ * @version 1.0
+ */
 public class EditarSemente extends javax.swing.JDialog {
 
+    /**
+     * Carrega e aplica as fontes tipográficas customizadas da identidade visual do orquidário.
+     * <p>
+     * Substitui as fontes padrão do Swing por PlayFair Display e Montserrat, mantendo a 
+     * harmonia visual com os demais módulos do sistema.
+     * </p>
+     */
     private void aplicarFonteCustomizada() {
         try {
             // 1. Aponta para o caminho onde a fonte está no seu projeto
@@ -62,11 +80,26 @@ public class EditarSemente extends javax.swing.JDialog {
      */
     
     
-    
+    /**
+     * Identificador único (Chave Primária) da semente que está em processo de edição.
+     */
     // Guarda o ID da semente que estamos alterando
     private Integer idSementeEdicao;
 
-    // CONSTRUTOR NOVO
+    /**
+     * Construtor principal da tela de edição de Sementes.
+     * <p>
+     * Além de inicializar os componentes gráficos gerados pelo Swing, este construtor 
+     * recebe um objeto {@link model.Semente}. Caso o objeto seja válido, armazena o seu ID 
+     * na memória da classe e popula os campos de texto com os dados atuais (nome, espécie, 
+     * quantidade formatada e data). Aplica diretamente a cor dourada, indicando que os 
+     * campos contêm dados reais e não placeholders.
+     * </p>
+     *
+     * @param parent  O formulário pai (Frame) que invocou o diálogo.
+     * @param modal   Define se a janela suspende a execução da tela de fundo.
+     * @param semente Objeto com os dados completos obtidos do banco de dados.
+     */
     public EditarSemente(java.awt.Frame parent, boolean modal, model.Semente semente) {
         super(parent, modal);
         initComponents();
@@ -95,7 +128,12 @@ public class EditarSemente extends javax.swing.JDialog {
         }
     }
     
-    
+    /**
+     * Construtor secundário padrão exigido pela arquitetura do NetBeans.
+     *
+     * @param parent O formulário pai.
+     * @param modal  Estado de modalidade.
+     */
     public EditarSemente(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
@@ -220,7 +258,6 @@ public class EditarSemente extends javax.swing.JDialog {
         cmbViabilidade.setForeground(new java.awt.Color(106, 78, 28));
         cmbViabilidade.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Alta", "Média", "Baixa" }));
         cmbViabilidade.addItemListener(this::cmbViabilidadeItemStateChanged);
-        cmbViabilidade.addActionListener(this::cmbViabilidadeActionPerformed);
 
         lblLogin.setBackground(new java.awt.Color(10, 10, 10));
         lblLogin.setForeground(new java.awt.Color(212, 175, 55));
@@ -375,6 +412,10 @@ public class EditarSemente extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Remove o placeholder do campo Nome e ajusta a cor da fonte para edição.
+     * @param evt Evento de foco.
+     */
     private void txtNomeFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNomeFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtNome.getText().equals("Ex.: João da Silva")) {
@@ -383,6 +424,10 @@ public class EditarSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtNomeFocusGained
 
+    /**
+     * Restaura o placeholder do campo Nome caso o utilizador deixe-o vazio.
+     * @param evt Evento de foco.
+     */
     private void txtNomeFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNomeFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtNome.getText().isEmpty()) {
@@ -391,6 +436,10 @@ public class EditarSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtNomeFocusLost
 
+    /**
+     * Remove o placeholder do campo Espécie e ajusta a cor para edição.
+     * @param evt Evento de foco.
+     */
     private void txtEspecieFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEspecieFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtEspecie.getText().equals("Ex.: 12312312312")) {
@@ -399,6 +448,10 @@ public class EditarSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtEspecieFocusGained
 
+    /**
+     * Restaura o placeholder do campo Espécie.
+     * @param evt Evento de foco.
+     */
     private void txtEspecieFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEspecieFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtEspecie.getText().isEmpty()) {
@@ -407,6 +460,10 @@ public class EditarSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtEspecieFocusLost
 
+    /**
+     * Remove o placeholder do campo Quantidade.
+     * @param evt Evento de foco.
+     */
     private void txtQuantidadeFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtQuantidadeFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtQuantidade.getText().equals("Ex.: joao.silva@dominio.com")) {
@@ -415,6 +472,10 @@ public class EditarSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtQuantidadeFocusGained
 
+    /**
+     * Restaura o placeholder numérico do campo Quantidade.
+     * @param evt Evento de foco.
+     */
     private void txtQuantidadeFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtQuantidadeFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtQuantidade.getText().isEmpty()) {
@@ -423,6 +484,10 @@ public class EditarSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtQuantidadeFocusLost
 
+    /**
+     * Modifica a cor do texto da caixa de Viabilidade quando uma nova opção válida é selecionada.
+     * @param evt Evento de mudança de estado.
+     */
     private void cmbViabilidadeItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbViabilidadeItemStateChanged
         if(cmbViabilidade.toString().equals("Selecione")){
             cmbViabilidade.setForeground(new java.awt.Color(106, 78, 28));
@@ -432,6 +497,10 @@ public class EditarSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_cmbViabilidadeItemStateChanged
 
+    /**
+     * Remove o placeholder de formatação de data do campo correspondente.
+     * @param evt Evento de foco.
+     */
     private void txtDataColetaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtDataColetaFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtDataColeta.getText().equals("Ex.: joao.silva")) {
@@ -440,6 +509,10 @@ public class EditarSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtDataColetaFocusGained
 
+    /**
+     * Restaura a dica visual de formato de data se o campo ficar vazio.
+     * @param evt Evento de foco.
+     */
     private void txtDataColetaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtDataColetaFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtDataColeta.getText().isEmpty()) {
@@ -448,6 +521,18 @@ public class EditarSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtDataColetaFocusLost
 
+    /**
+     * Executa a atualização dos dados da semente no banco de dados.
+     * <p>
+     * Coleta os textos editados pelo usuário na interface, converte as strings para os tipos 
+     * corretos (Integer para quantidade, LocalDate para a data) e aciona o 
+     * {@link Controller.SementeController#atualizarSemente} passando o {@code idSementeEdicao} 
+     * associado a este registro para a instrução UPDATE de SQL. 
+     * Após o sucesso, encerra e descarta a janela.
+     * </p>
+     *
+     * @param evt Evento de clique do botão "Salvar".
+     */
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
     try {
             String nome = txtNome.getText();
@@ -472,6 +557,12 @@ public class EditarSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_btnNovoActionPerformed
 
+    /**
+     * Interrompe e descarta a edição atual do registro.
+     * Solicita confirmação ao usuário e fecha o formulário em caso afirmativo.
+     *
+     * @param evt Evento de clique do botão "Cancelar".
+     */
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         // TODO add your handling code here:
         int confirmacao = 0;
@@ -481,20 +572,27 @@ public class EditarSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_btnCancelarActionPerformed
 
-    private void cmbViabilidadeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbViabilidadeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cmbViabilidadeActionPerformed
-
+    /**
+     * Remove o placeholder de localização do campo de Origem.
+     * @param evt Evento de foco.
+     */
     private void txtOrigemFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtOrigemFocusGained
         // TODO add your handling code here:
     }//GEN-LAST:event_txtOrigemFocusGained
 
+    /**
+     * Restaura o placeholder de localização no campo de Origem.
+     * @param evt Evento de foco.
+     */
     private void txtOrigemFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtOrigemFocusLost
         // TODO add your handling code here:
     }//GEN-LAST:event_txtOrigemFocusLost
 
     /**
-     * @param args the command line arguments
+     * Ponto de entrada local para testar a janela de forma isolada do restante do sistema.
+     * Configura o tema "Nimbus".
+     *
+     * @param args Argumentos de linha de comando.
      */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */

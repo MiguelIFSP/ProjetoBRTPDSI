@@ -14,13 +14,29 @@ import model.NivelAcesso;
 import model.Usuario;
 
 /**
+ * Interface gráfica principal para a gestão de Cruzamentos do orquidário.
+ * <p>
+ * A classe {@code Cruzamentos} compõe o módulo botânico do sistema, permitindo a 
+ * visualização, pesquisa, edição e exclusão de registos de hibridação (cruzamentos 
+ * entre plantas matrizes e doadoras). A interface utiliza uma tabela customizada e 
+ * segue rigorosamente a identidade visual escura e dourada da aplicação.
+ * </p>
  *
  * @author ALUNO
+ * @version 1.0
  */
 public class Cruzamentos extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Cruzamentos.class.getName());
 
+    /**
+     * Carrega e aplica as fontes tipográficas customizadas (PlayFair Display e Montserrat) 
+     * aos componentes visuais da tela de cruzamentos.
+     * <p>
+     * Garante a consistência do design, aplicando derivações de tamanho e estilo apropriados 
+     * para títulos, subtítulos e botões de navegação lateral.
+     * </p>
+     */
     private void aplicarFonteCustomizada() {
         try {
             // 1. Aponta para o caminho onde a fonte está no seu projeto
@@ -58,6 +74,17 @@ public class Cruzamentos extends javax.swing.JFrame {
         }
     }
     
+    /**
+     * Popula a tabela de cruzamentos ({@code tblCruzamentos}) buscando os dados no banco.
+     * <p>
+     * Utiliza o {@link Controller.CruzamentoController} para recuperar uma lista de objetos 
+     * {@code Cruzamento}. Aplica uma formatação amigável para as datas (Padrão DD/MM/AAAA) 
+     * e lida graciosamente com registos antigos que não possuam data de cadastro inserindo um traço ("-").
+     * </p>
+     *
+     * @param termoPesquisa O ID numérico ou nome da planta para filtrar os resultados. 
+     * Passe {@code ""} para carregar a lista completa.
+     */
     public void carregarDados(String termoPesquisa) {
         javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblCruzamentos.getModel();
         modelo.setRowCount(0); // Limpa a tabela para não duplicar quando atualizar
@@ -89,7 +116,12 @@ public class Cruzamentos extends javax.swing.JFrame {
     }
     
     /**
-     * Creates new form Usuarios
+     * Construtor padrão da tela de Controle de Cruzamentos.
+     * <p>
+     * Inicializa os componentes do formulário, oculta temporariamente módulos ainda não 
+     * implementados (Clientes, Cultivos, Relatórios), maximiza a janela respeitando a 
+     * área útil da tela e aplica a renderização customizada ao cabeçalho da tabela.
+     * </p>
      */
     public Cruzamentos() {
         initComponents();
@@ -400,7 +432,6 @@ public class Cruzamentos extends javax.swing.JFrame {
                 txtBarraPesquisaFocusLost(evt);
             }
         });
-        txtBarraPesquisa.addActionListener(this::txtBarraPesquisaActionPerformed);
         txtBarraPesquisa.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtBarraPesquisaKeyReleased(evt);
@@ -561,10 +592,24 @@ public class Cruzamentos extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Fecha a interface atual e retorna à tela anterior ou inicial do sistema.
+     * @param evt Evento de clique do botão "Página Inicial".
+     */
     private void btnPaginaIncialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaginaIncialActionPerformed
         this.dispose();     
     }//GEN-LAST:event_btnPaginaIncialActionPerformed
 
+    /**
+     * Acionado ao clicar no botão "Novo Cruzamento".
+     * <p>
+     * Abre a janela modal {@link NovoCruzamento} para o registo de uma nova hibridação. 
+     * A execução desta classe fica suspensa até o fechamento do modal, momento em que 
+     * a tabela é automaticamente recarregada com os dados atualizados.
+     * </p>
+     *
+     * @param evt Evento de ação disparado pelo botão.
+     */
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
        
        NovoCruzamento novoCruzamento = new NovoCruzamento(this, true); 
@@ -575,6 +620,13 @@ public class Cruzamentos extends javax.swing.JFrame {
         carregarDados("");
     }//GEN-LAST:event_btnNovoActionPerformed
 
+    /**
+     * Realiza a pesquisa de cruzamentos em tempo real.
+     * A cada tecla solta no campo de busca, o conteúdo é enviado ao método 
+     * {@link #carregarDados(String)} para filtragem imediata na tabela.
+     *
+     * @param evt Evento de teclado contendo a tecla manipulada.
+     */
     private void txtBarraPesquisaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBarraPesquisaKeyReleased
         String pesquisa = txtBarraPesquisa.getText();
         
@@ -585,6 +637,16 @@ public class Cruzamentos extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_txtBarraPesquisaKeyReleased
 
+    /**
+     * Processa a remoção de registos de cruzamento selecionados na tabela.
+     * <p>
+     * Percorre o modelo da tabela de forma decrescente verificando a coluna de checkboxes. 
+     * Para cada item selecionado, solicita confirmação e, se aprovado, invoca o Controller 
+     * para deleção física no banco de dados com base no ID do cruzamento.
+     * </p>
+     *
+     * @param evt Evento de ação disparado pelo botão "Excluir".
+     */
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
         javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblCruzamentos.getModel();
         Controller.CruzamentoController controller = new Controller.CruzamentoController();
@@ -617,6 +679,16 @@ public class Cruzamentos extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnExcluirActionPerformed
 
+    /**
+     * Prepara a interface para a alteração de um cruzamento existente.
+     * <p>
+     * Identifica a linha selecionada via checkbox, recupera o ID correspondente e busca 
+     * os dados completos no banco de dados. Em seguida, instancia e exibe a janela 
+     * modal {@link EditarCruzamento} injetando o objeto encontrado.
+     * </p>
+     *
+     * @param evt Evento de clique do botão "Editar".
+     */
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
     javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblCruzamentos.getModel();
         Controller.CruzamentoController controller = new Controller.CruzamentoController();
@@ -656,6 +728,12 @@ public class Cruzamentos extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnEditarActionPerformed
 
+    /**
+     * Navega para o módulo de Gestão de Sementes.
+     * Descarta a janela atual de cruzamentos e exibe a nova interface centralizada.
+     *
+     * @param evt Evento de clique do botão "Sementes".
+     */
     private void btnSementesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSementesActionPerformed
         View.Sementes telaSementes = new View.Sementes();
         telaSementes.setLocationRelativeTo(null); // Centraliza na tela
@@ -665,6 +743,12 @@ public class Cruzamentos extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnSementesActionPerformed
 
+    /**
+     * Manipula o evento de ganho de foco do campo de pesquisa.
+     * Remove o texto instrutivo ("Pesquise por código ou nome") e aplica a cor dourada para edição.
+     *
+     * @param evt Evento de ganho de foco.
+     */
     private void txtBarraPesquisaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtBarraPesquisaFocusGained
         if (txtBarraPesquisa.getText().equals("Pesquise por código ou nome")) {
             txtBarraPesquisa.setText("");
@@ -672,6 +756,12 @@ public class Cruzamentos extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_txtBarraPesquisaFocusGained
 
+    /**
+     * Manipula o evento de perda de foco do campo de pesquisa.
+     * Restaura o texto instrutivo caso o utilizador abandone o campo vazio.
+     *
+     * @param evt Evento de perda de foco.
+     */
     private void txtBarraPesquisaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtBarraPesquisaFocusLost
         if (txtBarraPesquisa.getText().isEmpty()) {
             txtBarraPesquisa.setForeground(new java.awt.Color(106, 78, 28));
@@ -679,6 +769,10 @@ public class Cruzamentos extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_txtBarraPesquisaFocusLost
 
+    /**
+     * Navega para o módulo de Controle de Usuários.
+     * @param evt Evento de clique do botão "Usuarios".
+     */
     private void btnUsuariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUsuariosActionPerformed
         Usuarios usuarios = new Usuarios();
         usuarios.setLocationRelativeTo(null); // Centraliza na tela
@@ -687,12 +781,11 @@ public class Cruzamentos extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnUsuariosActionPerformed
 
-    private void txtBarraPesquisaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBarraPesquisaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtBarraPesquisaActionPerformed
-
     /**
-     * @param args the command line arguments
+     * Método principal responsável por arrancar a tela de Cruzamentos de forma isolada.
+     * Aplica o visual "Nimbus" padrão da arquitetura Java Swing.
+     *
+     * @param args Argumentos de inicialização (ignorados).
      */
     public void main(String args[]) {
         /* Set the Nimbus look and feel */

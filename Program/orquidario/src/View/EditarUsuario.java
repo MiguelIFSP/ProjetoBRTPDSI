@@ -9,11 +9,28 @@ import java.io.InputStream;
 import javax.swing.JOptionPane;
 
 /**
+ * Interface gráfica modal para a edição de Usuários do Sistema de Gestão.
+ * <p>
+ * A classe {@code EditarUsuario} compõe o módulo de segurança da aplicação. 
+ * Ela é responsável por carregar os dados de um usuário existente (nome, CPF, login, 
+ * e-mail e nível de acesso) e permitir sua atualização segura através do 
+ * {@link Controller.UsuarioController}. Mantém a consistência visual aplicando 
+ * o tema escuro com detalhes em dourado.
+ * </p>
  *
  * @author bruno
+ * @version 1.0
  */
 public class EditarUsuario extends javax.swing.JDialog {
 
+    /**
+     * Carrega e aplica as fontes tipográficas customizadas (PlayFair Display e Montserrat).
+     * <p>
+     * Garante que os rótulos, campos de texto e botões desta janela modal 
+     * utilizem a identidade visual oficial do orquidário, realizando o fallback 
+     * automático para a fonte do sistema em caso de erro de leitura dos arquivos.
+     * </p>
+     */
     private void aplicarFonteCustomizada() {
         try {
             // 1. Aponta para o caminho onde a fonte está no seu projeto
@@ -62,15 +79,29 @@ public class EditarUsuario extends javax.swing.JDialog {
    
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(EditarUsuario.class.getName());
-
-    /**
-     * Creates new form NovoUsuario1
-     */
     
     // Variável para guardar o ID do usuário que estamos editando
+    /**
+     * Identificador único (ID) do usuário que está sendo alterado no banco de dados.
+     */
     private Integer idUsuarioEdicao;
 
     // NOVO CONSTRUTOR: Recebe o usuário e preenche os campos
+    /**
+     * Construtor principal da tela de edição de Usuários.
+     * <p>
+     * Este construtor é inicializado passando o objeto do usuário selecionado na tabela. 
+     * Ele guarda o ID do usuário em memória, preenche todos os campos de texto com os 
+     * dados atuais e ajusta a caixa de seleção para refletir o nível de acesso correto 
+     * (Administrador ou Operador). Também altera a cor da fonte para dourado, indicando 
+     * que os campos já possuem dados preenchidos e não texto de dica (placeholder). O campo 
+     * de senha é intencionalmente limpo por questões de segurança.
+     * </p>
+     *
+     * @param parent  O formulário pai (Frame) que invocou a janela.
+     * @param modal   Se {@code true}, suspende a interação com a tela principal.
+     * @param usuario O objeto {@link model.Usuario} contendo as informações recuperadas do banco.
+     */
     public EditarUsuario(java.awt.Frame parent, boolean modal, model.Usuario usuario) {
         super(parent, modal);
         initComponents();
@@ -102,7 +133,13 @@ public class EditarUsuario extends javax.swing.JDialog {
             pwdSenha.setText("");
         }
     }
-   
+
+    /**
+     * Construtor secundário padrão gerado pelo GUI Builder.
+     *
+     * @param parent O formulário pai.
+     * @param modal  Estado de modalidade.
+     */
     public EditarUsuario(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
@@ -376,6 +413,10 @@ public class EditarUsuario extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Manipula o evento de ganho de foco do campo Nome, removendo o texto de placeholder.
+     * @param evt Evento de foco.
+     */
     private void txtNomeFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNomeFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtNome.getText().equals("Ex.: João da Silva")) {
@@ -384,6 +425,10 @@ public class EditarUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtNomeFocusGained
 
+    /**
+     * Manipula o evento de perda de foco do campo Nome, restaurando o placeholder se vazio.
+     * @param evt Evento de foco.
+     */
     private void txtNomeFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNomeFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtNome.getText().isEmpty()) {
@@ -392,6 +437,10 @@ public class EditarUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtNomeFocusLost
 
+    /**
+     * Manipula o evento de ganho de foco do campo CPF.
+     * @param evt Evento de foco.
+     */
     private void txtCpfFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCpfFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtCpf.getText().equals("Ex.: 12312312312")) {
@@ -400,6 +449,10 @@ public class EditarUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtCpfFocusGained
 
+    /**
+     * Manipula o evento de perda de foco do campo CPF.
+     * @param evt Evento de foco.
+     */
     private void txtCpfFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCpfFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtCpf.getText().isEmpty()) {
@@ -408,6 +461,10 @@ public class EditarUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtCpfFocusLost
 
+    /**
+     * Manipula o evento de ganho de foco do campo E-mail.
+     * @param evt Evento de foco.
+     */
     private void txtEmailFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtEmail.getText().equals("Ex.: joao.silva@dominio.com")) {
@@ -416,6 +473,10 @@ public class EditarUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtEmailFocusGained
 
+    /**
+     * Manipula o evento de perda de foco do campo E-mail.
+     * @param evt Evento de foco.
+     */
     private void txtEmailFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtEmail.getText().isEmpty()) {
@@ -424,6 +485,14 @@ public class EditarUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtEmailFocusLost
 
+    /**
+     * Atualiza dinamicamente a cor da fonte da ComboBox de Nível de Acesso.
+     * <p>
+     * Se uma opção válida (Administrador/Operador) for selecionada, o texto fica dourado. 
+     * Se retornar à opção neutra ("Selecione"), volta para a cor escura.
+     * </p>
+     * @param evt Evento de mudança de seleção.
+     */
     private void cmbNivelAcessoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbNivelAcessoItemStateChanged
         if(cmbNivelAcesso.toString() == "Selecione"){
             cmbNivelAcesso.setForeground(new java.awt.Color(106, 78, 28));
@@ -433,6 +502,10 @@ public class EditarUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_cmbNivelAcessoItemStateChanged
 
+    /**
+     * Manipula o evento de ganho de foco do campo de Login.
+     * @param evt Evento de foco.
+     */
     private void txtLoginFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtLoginFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtLogin.getText().equals("Ex.: joao.silva")) {
@@ -441,6 +514,10 @@ public class EditarUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtLoginFocusGained
 
+    /**
+     * Manipula o evento de perda de foco do campo de Login.
+     * @param evt Evento de foco.
+     */
     private void txtLoginFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtLoginFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtLogin.getText().isEmpty()) {
@@ -449,6 +526,18 @@ public class EditarUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtLoginFocusLost
 
+    /**
+     * Processa a validação e atualização do usuário no banco de dados.
+     * <p>
+     * Este método extrai as modificações feitas pelo administrador, converte o índice 
+     * da ComboBox de volta para o Enum {@link model.NivelAcesso} e impede que textos de 
+     * placeholders ou dados em branco sejam enviados. Uma vez validados, despacha a 
+     * requisição de UPDATE para o {@link Controller.UsuarioController} através da 
+     * referência do {@code idUsuarioEdicao}.
+     * </p>
+     *
+     * @param evt Evento de ação disparado pelo botão "Salvar".
+     */
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
       try {
             // 1. Coleta os dados da tela
@@ -480,6 +569,12 @@ public class EditarUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_btnNovoActionPerformed
 
+    /**
+     * Interrompe o processo de edição, fecha a janela e descarta as informações não salvas.
+     * Requer confirmação através de uma caixa de diálogo antes de fechar.
+     *
+     * @param evt Evento de clique do botão "Cancelar".
+     */
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         // TODO add your handling code here:
         int confirmacao = 0;
@@ -490,7 +585,10 @@ public class EditarUsuario extends javax.swing.JDialog {
     }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**
-     * @param args the command line arguments
+     * Método principal para executar a tela de edição de forma avulsa para testes visuais.
+     * Configura o tema "Nimbus".
+     *
+     * @param args Argumentos da linha de comando.
      */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */

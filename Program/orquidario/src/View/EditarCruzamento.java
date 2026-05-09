@@ -9,11 +9,27 @@ import java.io.InputStream;
 import javax.swing.JOptionPane;
 
 /**
+ * Interface gráfica modal para a edição de Cruzamentos botânicos já registrados.
+ * <p>
+ * A classe {@code EditarCruzamento} permite a alteração de dados de uma hibridação 
+ * existente. Ela recupera as informações originais do cruzamento, preenche os campos 
+ * automaticamente e disponibiliza a atualização das plantas matrizes, viabilidades 
+ * e observações através do {@link Controller.CruzamentoController}.
+ * </p>
  *
  * @author bruno
+ * @version 1.0
  */
 public class EditarCruzamento extends javax.swing.JDialog {
 
+    /**
+     * Carrega e aplica as fontes personalizadas (PlayFair Display e Montserrat) aos 
+     * componentes da interface de edição.
+     * <p>
+     * Mantém a identidade visual luxuosa do sistema (tema escuro e dourado), garantindo 
+     * que títulos e rótulos sigam o padrão tipográfico estabelecido no protótipo.
+     * </p>
+     */
     private void aplicarFonteCustomizada() {
         try {
             // 1. Aponta para o caminho onde a fonte está no seu projeto
@@ -68,56 +84,84 @@ public class EditarCruzamento extends javax.swing.JDialog {
         }
     }
     
+    /**
+     * Popula as caixas de seleção (ComboBoxes) com a lista atualizada de plantas do estoque.
+     * <p>
+     * Este método é invocado durante a inicialização para garantir que o usuário possa 
+     * trocar as plantas envolvidas no cruzamento por quaisquer outras sementes/plantas 
+     * presentes na base de dados.
+     * </p>
+     */
     private void carregarPlantasDoBanco() {
-    try {
-        Controller.SementeController sementeController = new Controller.SementeController();
-        java.util.List<model.Semente> sementes = sementeController.listarSementes();
-        cmbPlanta1.removeAllItems();
-        cmbPlanta2.removeAllItems();
-        
-        for (model.Semente s : sementes) {
-            cmbPlanta1.addItem(s.getNome());
-            cmbPlanta2.addItem(s.getNome());
+        try {
+            Controller.SementeController sementeController = new Controller.SementeController();
+            java.util.List<model.Semente> sementes = sementeController.listarSementes();
+            cmbPlanta1.removeAllItems();
+            cmbPlanta2.removeAllItems();
+
+            for (model.Semente s : sementes) {
+                cmbPlanta1.addItem(s.getNome());
+                cmbPlanta2.addItem(s.getNome());
+            }
+        } catch (Exception e) {
+            System.out.println("Erro: " + e.getMessage());
         }
-    } catch (Exception e) {
-        System.out.println("Erro: " + e.getMessage());
     }
-}
+    
+    /**
+     * Identificador único do cruzamento que está sendo editado.
+     */
     private Integer idEdicao;
 
+    /**
+     * Construtor principal da tela de edição.
+     * <p>
+     * Além de inicializar os componentes e fontes, este construtor recebe um objeto 
+     * {@link model.Cruzamento}. Se o objeto não for nulo, o ID é armazenado para a 
+     * atualização posterior e todos os campos da tela (comboboxes, textos e áreas 
+     * de observação) são preenchidos com os dados atuais do registro.
+     * </p>
+     *
+     * @param parent     O formulário pai (Frame) que invocou este diálogo.
+     * @param modal      Define se a janela bloqueia o acesso à tela principal.
+     * @param cruzamento O objeto contendo os dados atuais vindos do banco de dados.
+     */
     public EditarCruzamento(java.awt.Frame parent, boolean modal, model.Cruzamento cruzamento) {
-    super(parent, modal);
-    initComponents();
-    aplicarFonteCustomizada();
-    carregarPlantasDoBanco(); // Carrega as opções primeiro
+        super(parent, modal);
+        initComponents();
+        aplicarFonteCustomizada();
+        carregarPlantasDoBanco(); // Carrega as opções primeiro
 
-    if (cruzamento != null) {
-        this.idEdicao = cruzamento.getId();
-        
-        // Seleciona a planta certa na ComboBox
-        cmbPlanta1.setSelectedItem(cruzamento.getPlanta1Nome());
-        cmbPlanta2.setSelectedItem(cruzamento.getPlanta2Nome());
-        
-        // Preenche o resto
-        txtEspecie1.setText(cruzamento.getPlanta1Especie());
-        txtViabilidade1.setText(cruzamento.getPlanta1Viabilidade());
-        txtAreaObservacao1.setText(cruzamento.getPlanta1Observacao());
-        
-        txtEspecie2.setText(cruzamento.getPlanta2Especie());
-        txtViabilidade2.setText(cruzamento.getPlanta2Viabilidade());
-        txtAreaObservacao2.setText(cruzamento.getPlanta2Observacao());
+        if (cruzamento != null) {
+            this.idEdicao = cruzamento.getId();
 
-        // Deixa tudo com a cor dourada
-        java.awt.Color dourado = new java.awt.Color(212, 175, 55);
-        txtEspecie1.setForeground(dourado); txtViabilidade1.setForeground(dourado);
-        txtEspecie2.setForeground(dourado); txtViabilidade2.setForeground(dourado);
+            // Seleciona a planta certa na ComboBox
+            cmbPlanta1.setSelectedItem(cruzamento.getPlanta1Nome());
+            cmbPlanta2.setSelectedItem(cruzamento.getPlanta2Nome());
+
+            // Preenche o resto
+            txtEspecie1.setText(cruzamento.getPlanta1Especie());
+            txtViabilidade1.setText(cruzamento.getPlanta1Viabilidade());
+            txtAreaObservacao1.setText(cruzamento.getPlanta1Observacao());
+
+            txtEspecie2.setText(cruzamento.getPlanta2Especie());
+            txtViabilidade2.setText(cruzamento.getPlanta2Viabilidade());
+            txtAreaObservacao2.setText(cruzamento.getPlanta2Observacao());
+
+            // Deixa tudo com a cor dourada
+            java.awt.Color dourado = new java.awt.Color(212, 175, 55);
+            txtEspecie1.setForeground(dourado); txtViabilidade1.setForeground(dourado);
+            txtEspecie2.setForeground(dourado); txtViabilidade2.setForeground(dourado);
+        }
     }
-}
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(EditarCruzamento.class.getName());
 
     /**
-     * Creates new form NovoUsuario1
+     * Construtor secundário para inicialização sem dados prévios (uso interno do NetBeans).
+     *
+     * @param parent O formulário pai.
+     * @param modal  Estado de modalidade.
      */
     public EditarCruzamento(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -447,6 +491,17 @@ public class EditarCruzamento extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Processa a gravação das alterações efetuadas no cruzamento.
+     * <p>
+     * Coleta as novas informações inseridas na tela, incluindo as plantas selecionadas 
+     * nas comboboxes e as observações. Invoca o método {@code atualizarCruzamento} 
+     * no Controller, passando o {@code idEdicao} para garantir que o registro correto 
+     * seja modificado na base de dados.
+     * </p>
+     *
+     * @param evt Evento de clique no botão "Salvar".
+     */
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
         try {
         // Pega os dados atuais da tela
@@ -467,11 +522,20 @@ public class EditarCruzamento extends javax.swing.JDialog {
         JOptionPane.showMessageDialog(this, "Edição do cruzamento salva com sucesso!");
         this.dispose();
 
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(this, "Erro ao atualizar: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
-    }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Erro ao atualizar: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+        }
     }//GEN-LAST:event_btnSalvarActionPerformed
 
+    /**
+     * Cancela a operação de edição após confirmação do usuário.
+     * <p>
+     * Exibe um alerta informando que as alterações não salvas serão perdidas. 
+     * Caso confirmado, a janela é fechada e os recursos liberados.
+     * </p>
+     *
+     * @param evt Evento de clique no botão "Cancelar".
+     */
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         int confirmacao = 0;
         confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente cancelar o cadastro?\nObs.: Os dados inseridos nesta tela serão perdidos!");
@@ -481,7 +545,8 @@ public class EditarCruzamento extends javax.swing.JDialog {
     }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**
-     * @param args the command line arguments
+     * Ponto de entrada para execução independente da janela de edição.
+     * @param args Argumentos de linha de comando.
      */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
