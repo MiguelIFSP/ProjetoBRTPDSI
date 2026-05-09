@@ -9,11 +9,28 @@ import java.io.InputStream;
 import javax.swing.JOptionPane;
 
 /**
+ * Interface gráfica modal para o registo de novas Sementes ou Plantas no sistema.
+ * <p>
+ * A classe {@code NovaSemente} atua como um formulário de entrada de dados, bloqueando 
+ * a interação com a janela principal (comportamento modal) até que o utilizador conclua 
+ * ou cancele o cadastro. A interface incorpora campos validados e lógica de "placeholders" 
+ * nativa, mantendo a consistência visual com o tema escuro e detalhes em dourado do orquidário.
+ * </p>
  *
  * @author bruno
+ * @version 1.0
  */
 public class NovaSemente extends javax.swing.JDialog {
 
+    /**
+     * Carrega e aplica as fontes personalizadas (PlayFair Display e Montserrat) aos rótulos, 
+     * botões e campos de texto do formulário.
+     * <p>
+     * Garante que a tipografia da janela modal seja idêntica à do restante do sistema,
+     * lidando silenciosamente com eventuais falhas de carregamento através do fallback 
+     * para a fonte padrão do sistema operativo.
+     * </p>
+     */
     private void aplicarFonteCustomizada() {
         try {
             // 1. Aponta para o caminho onde a fonte está no seu projeto
@@ -61,7 +78,14 @@ public class NovaSemente extends javax.swing.JDialog {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(NovaSemente.class.getName());
 
     /**
-     * Creates new form NovoUsuario1
+     * Construtor da janela modal de Nova Semente.
+     * <p>
+     * Inicializa os componentes gráficos gerados pelo Swing e aplica a identidade 
+     * visual tipográfica da aplicação.
+     * </p>
+     *
+     * @param parent O formulário pai (Frame) que invocou este diálogo.
+     * @param modal  Se {@code true}, bloqueia a interação com outras janelas enquanto esta estiver aberta.
      */
     public NovaSemente(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -190,7 +214,6 @@ public class NovaSemente extends javax.swing.JDialog {
         cmbViabilidade.setForeground(new java.awt.Color(106, 78, 28));
         cmbViabilidade.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Alta", "Média", "Baixa" }));
         cmbViabilidade.addItemListener(this::cmbViabilidadeItemStateChanged);
-        cmbViabilidade.addActionListener(this::cmbViabilidadeActionPerformed);
 
         lblLogin.setBackground(new java.awt.Color(10, 10, 10));
         lblLogin.setForeground(new java.awt.Color(212, 175, 55));
@@ -210,7 +233,6 @@ public class NovaSemente extends javax.swing.JDialog {
                 txtDataColetaFocusLost(evt);
             }
         });
-        txtDataColeta.addActionListener(this::txtDataColetaActionPerformed);
 
         btnNovo.setBackground(new java.awt.Color(212, 175, 55));
         btnNovo.setForeground(new java.awt.Color(10, 10, 10));
@@ -352,6 +374,13 @@ public class NovaSemente extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Manipula o evento de ganho de foco do campo Nome.
+     * Remove o texto de dica (placeholder) "Ex.: Sementes Cattleya labiata" e altera 
+     * a cor da fonte para dourado para a entrada de dados.
+     *
+     * @param evt Evento de foco disparado pelo componente.
+     */
     private void txtNomeFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNomeFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtNome.getText().equals("Ex.: Sementes Cattleya labiata")) {
@@ -360,6 +389,12 @@ public class NovaSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtNomeFocusGained
 
+    /**
+     * Manipula o evento de perda de foco do campo Nome.
+     * Restaura o placeholder e escurece a cor da fonte caso o campo seja deixado vazio.
+     *
+     * @param evt Evento de foco disparado pelo componente.
+     */
     private void txtNomeFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNomeFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtNome.getText().isEmpty()) {
@@ -368,6 +403,12 @@ public class NovaSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtNomeFocusLost
 
+    /**
+     * Manipula o evento de ganho de foco do campo Espécie.
+     * Remove o placeholder "Ex.: Cattleya labiata" e define a cor ativa.
+     *
+     * @param evt Evento de foco.
+     */
     private void txtEspecieFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEspecieFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtEspecie.getText().equals("Ex.: Cattleya labiata")) {
@@ -376,6 +417,12 @@ public class NovaSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtEspecieFocusGained
 
+    /**
+     * Manipula o evento de perda de foco do campo Espécie.
+     * Restaura o placeholder se nenhum dado for preenchido.
+     *
+     * @param evt Evento de foco.
+     */
     private void txtEspecieFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEspecieFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtEspecie.getText().isEmpty()) {
@@ -384,6 +431,12 @@ public class NovaSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtEspecieFocusLost
 
+    /**
+     * Manipula o evento de ganho de foco do campo Quantidade.
+     * Remove o placeholder numérico "Ex.: 10".
+     *
+     * @param evt Evento de foco.
+     */
     private void txtQuantidadeFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtQuantidadeFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtQuantidade.getText().equals("Ex.: 10")) {
@@ -392,6 +445,12 @@ public class NovaSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtQuantidadeFocusGained
 
+    /**
+     * Manipula o evento de perda de foco do campo Quantidade.
+     * Restaura o placeholder numérico caso o campo fique vazio.
+     *
+     * @param evt Evento de foco.
+     */
     private void txtQuantidadeFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtQuantidadeFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtQuantidade.getText().isEmpty()) {
@@ -400,6 +459,15 @@ public class NovaSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtQuantidadeFocusLost
 
+    /**
+     * Altera visualmente a combobox de Viabilidade quando uma nova opção é selecionada.
+     * <p>
+     * Se a opção padrão ("Selecione") estiver ativa, a cor permanece escura. Caso o utilizador 
+     * escolha "Alta", "Média" ou "Baixa", a fonte assume a cor dourada de destaque.
+     * </p>
+     *
+     * @param evt Evento de mudança de estado do item.
+     */
     private void cmbViabilidadeItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbViabilidadeItemStateChanged
         if(cmbViabilidade.toString().equals("Selecione")){
             cmbViabilidade.setForeground(new java.awt.Color(106, 78, 28));
@@ -409,6 +477,12 @@ public class NovaSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_cmbViabilidadeItemStateChanged
 
+    /**
+     * Manipula o evento de ganho de foco do campo Data de Coleta.
+     * Remove o placeholder de formatação de data ("Ex.: 10/02/2026").
+     *
+     * @param evt Evento de foco.
+     */
     private void txtDataColetaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtDataColetaFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtDataColeta.getText().equals("Ex.: 10/02/2026")) {
@@ -417,6 +491,12 @@ public class NovaSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtDataColetaFocusGained
 
+    /**
+     * Manipula o evento de perda de foco do campo Data de Coleta.
+     * Restaura o placeholder de formatação caso não haja preenchimento.
+     *
+     * @param evt Evento de foco.
+     */
     private void txtDataColetaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtDataColetaFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtDataColeta.getText().isEmpty()) {
@@ -425,6 +505,17 @@ public class NovaSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtDataColetaFocusLost
 
+    /**
+     * Executa a rotina de validação e salvamento de uma nova semente.
+     * <p>
+     * O método extrai os textos dos campos, verifica se não são placeholders vazios, e
+     * realiza as conversões necessárias (String para Integer na quantidade e formatação de Data).
+     * Em seguida, envia os dados para o {@link Controller.SementeController}. Trata exceções
+     * de formatação de números e datas exibindo mensagens amigáveis de erro.
+     * </p>
+     *
+     * @param evt Evento de clique do botão "Salvar".
+     */
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
      try {
             // 1. Coleta os dados digitados
@@ -461,6 +552,12 @@ public class NovaSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_btnNovoActionPerformed
 
+    /**
+     * Interrompe a operação de registo solicitando uma confirmação de segurança.
+     * Caso o utilizador aceite, a janela é descartada e nenhum dado é salvo.
+     *
+     * @param evt Evento de clique do botão "Cancelar".
+     */
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         // TODO add your handling code here:
         int confirmacao = 0;
@@ -470,10 +567,12 @@ public class NovaSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_btnCancelarActionPerformed
 
-    private void cmbViabilidadeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbViabilidadeActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_cmbViabilidadeActionPerformed
-
+    /**
+     * Manipula o evento de ganho de foco do campo Origem.
+     * Remove o placeholder de localização ("Ex: Estufa 1").
+     *
+     * @param evt Evento de foco.
+     */
     private void txtOrigemFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtOrigemFocusGained
         if (txtOrigem.getText().equals("Ex: Estufa 1")) {
             txtOrigem.setText("");
@@ -481,6 +580,12 @@ public class NovaSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtOrigemFocusGained
 
+    /**
+     * Manipula o evento de perda de foco do campo Origem.
+     * Restaura o placeholder de localização.
+     *
+     * @param evt Evento de foco.
+     */
     private void txtOrigemFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtOrigemFocusLost
         if (txtOrigem.getText().isEmpty()) {
             txtOrigem.setForeground(new java.awt.Color(106, 78, 28));
@@ -488,13 +593,13 @@ public class NovaSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtOrigemFocusLost
 
-    private void txtDataColetaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDataColetaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtDataColetaActionPerformed
-
+    
     /**
-     * @param args the command line arguments
-     */
+     * Método principal para instanciar e testar a janela de forma independente.
+     * Configura o Look and Feel Nimbus.
+     *
+     * @param args Argumentos de linha de comando.
+     */    
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">

@@ -8,8 +8,28 @@ import java.awt.Font;
 import java.io.InputStream;
 import javax.swing.JOptionPane;
 
+/**
+ * Interface gráfica modal para o registo de novos Cruzamentos botânicos no orquidário.
+ * <p>
+ * A classe {@code NovoCruzamento} permite ao utilizador selecionar duas plantas matrizes 
+ * (previamente cadastradas no estoque) para documentar um cruzamento. A interface 
+ * possui uma funcionalidade de preenchimento automático (auto-fill) que recupera e exibe 
+ * a espécie e a viabilidade de cada planta assim que são selecionadas, otimizando o 
+ * tempo de cadastro.
+ * </p>
+ *
+ * @author bruno
+ * @version 1.0
+ */
 public class NovoCruzamento extends javax.swing.JDialog {
 
+    /**
+     * Carrega e aplica as fontes personalizadas (PlayFair Display e Montserrat) à interface.
+     * <p>
+     * Garante a consistência visual do módulo de cruzamentos com a identidade escura e 
+     * dourada do sistema, derivando tamanhos específicos para títulos, rótulos e áreas de texto.
+     * </p>
+     */
     private void aplicarFonteCustomizada() {
         try {
             // 1. Aponta para o caminho onde a fonte está no seu projeto
@@ -66,6 +86,14 @@ public class NovoCruzamento extends javax.swing.JDialog {
         }
     }
     
+    /**
+     * Popula as caixas de seleção (ComboBoxes) com as plantas disponíveis no banco de dados.
+     * <p>
+     * Conecta-se ao {@link Controller.SementeController} para listar todas as sementes/plantas 
+     * cadastradas. Remove os itens de teste padrão da interface gráfica e insere os nomes 
+     * reais das plantas, adicionando um item de instrução ("Selecione uma planta...") no topo.
+     * </p>
+     */
     private void carregarPlantasDoBanco() {
         try {
             Controller.SementeController sementeController = new Controller.SementeController();
@@ -92,7 +120,14 @@ public class NovoCruzamento extends javax.swing.JDialog {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(NovoCruzamento.class.getName());
 
     /**
-     * Creates new form NovoUsuario1
+     * Construtor da janela modal de Novo Cruzamento.
+     * <p>
+     * Inicializa os componentes do formulário, aplica as fontes tipográficas do sistema 
+     * e invoca imediatamente o carregamento das plantas do banco para as caixas de seleção.
+     * </p>
+     *
+     * @param parent O formulário pai (Frame) que invocou este diálogo.
+     * @param modal  Se {@code true}, bloqueia a interação com a janela principal até ser fechada.
      */
     public NovoCruzamento(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -425,6 +460,17 @@ public class NovoCruzamento extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Executa a validação e o registo do cruzamento entre as duas plantas selecionadas.
+     * <p>
+     * Extrai os dados automáticos (espécie e viabilidade) e as observações inseridas 
+     * para ambas as plantas. Verifica se o utilizador efetivamente escolheu opções válidas 
+     * nas comboboxes (ignorando o item "Selecione..."). Se a validação for bem-sucedida, 
+     * envia os dados ao {@link Controller.CruzamentoController} para persistência.
+     * </p>
+     *
+     * @param evt Evento de clique no botão "Salvar".
+     */
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
         try {
             // Coleta dados automáticos e observação
@@ -452,6 +498,12 @@ public class NovoCruzamento extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_btnSalvarActionPerformed
 
+    /**
+     * Interrompe o registo do cruzamento, solicitando uma confirmação ao utilizador.
+     * Descarta a janela e perde os dados em memória caso a ação seja confirmada.
+     *
+     * @param evt Evento de clique no botão "Cancelar".
+     */
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         int confirmacao = 0;
         confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente cancelar o cadastro?\nObs.: Os dados inseridos nesta tela serão perdidos!");
@@ -460,6 +512,17 @@ public class NovoCruzamento extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_btnCancelarActionPerformed
 
+    /**
+     * Listener acionado quando uma planta é selecionada na primeira ComboBox (Planta 1).
+     * <p>
+     * Realiza o comportamento de <b>Auto-Preenchimento</b>: Ao selecionar um nome válido, 
+     * consulta o banco de dados via Controller para recuperar a espécie e a viabilidade 
+     * da planta correspondente, preenchendo automaticamente os campos de texto inativos 
+     * e ajustando a cor da fonte para dourado.
+     * </p>
+     *
+     * @param evt Evento de mudança de estado do item na caixa de seleção.
+     */
     private void cmbPlanta1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbPlanta1ItemStateChanged
     if (evt.getStateChange() == java.awt.event.ItemEvent.SELECTED) {
             String selecionada = cmbPlanta1.getSelectedItem().toString();
@@ -482,6 +545,16 @@ public class NovoCruzamento extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_cmbPlanta1ItemStateChanged
 
+    /**
+     * Listener acionado quando uma planta é selecionada na segunda ComboBox (Planta 2).
+     * <p>
+     * Realiza o comportamento de <b>Auto-Preenchimento</b>: Busca as propriedades da 
+     * segunda matriz botânica no banco de dados e popula os campos correspondentes na 
+     * interface de forma automática.
+     * </p>
+     *
+     * @param evt Evento de mudança de estado do item na caixa de seleção.
+     */
     private void cmbPlanta2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbPlanta2ItemStateChanged
     if (evt.getStateChange() == java.awt.event.ItemEvent.SELECTED) {
             String selecionada = cmbPlanta2.getSelectedItem().toString();
@@ -504,12 +577,19 @@ public class NovoCruzamento extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_cmbPlanta2ItemStateChanged
 
+    /**
+     * Ação disparada diretamente pela ComboBox da Planta 1 (não implementada/utilizada na regra atual).
+     * @param evt Evento de ação disparado pelo componente.
+     */
     private void cmbPlanta1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbPlanta1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_cmbPlanta1ActionPerformed
 
     /**
-     * @param args the command line arguments
+     * Método principal para instanciar e testar a janela de cruzamentos isoladamente.
+     * Configura a aparência nativa "Nimbus" caso esteja disponível no sistema.
+     *
+     * @param args Argumentos da linha de comando.
      */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */

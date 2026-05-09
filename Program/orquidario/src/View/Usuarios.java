@@ -14,13 +14,28 @@ import model.NivelAcesso;
 import model.Usuario;
 
 /**
- *
- * @author ALUNO
+ * Interface gráfica principal para a gestão e administração de utilizadores do sistema.
+ * <p>
+ * Esta classe é responsável por fornecer as ferramentas de visualização, filtragem 
+ * e operações CRUD (Criar, Ler, Atualizar e Eliminar) para o controlo de acesso ao 
+ * Sistema de Gestão do Orquidário. Implementa uma interface baseada em {@code JFrame} 
+ * com suporte a temas escuros e tipografia personalizada.
+ * </p>
+ * * @author bruno
+ * @version 1.0
  */
 public class Usuarios extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Usuarios.class.getName());
 
+    /**
+     * Configura e aplica fontes tipográficas externas aos componentes da interface.
+     * <p>
+     * Tenta carregar os ficheiros {@code .ttf} do diretório de recursos do projeto. 
+     * Define estilos específicos para títulos de secção e botões de navegação, 
+     * assegurando a consistência visual com a marca do Orquidário.
+     * </p>
+     */
     private void aplicarFonteCustomizada() {
         try {
             // 1. Aponta para o caminho onde a fonte está no seu projeto
@@ -58,6 +73,16 @@ public class Usuarios extends javax.swing.JFrame {
         }
     }
     
+    /**
+     * Atualiza o conteúdo da tabela de utilizadores através de uma consulta ao Controller.
+     * <p>
+     * Este método limpa o modelo atual da tabela e preenche-o com os dados devolvidos 
+     * pelo {@link Controller.UsuarioController}. Permite a filtragem dinâmica baseada 
+     * no nome ou e-mail do utilizador.
+     * </p>
+     * * @param termoPesquisa Cadeia de caracteres para filtrar os resultados. 
+     * Se estiver vazia, carrega todos os utilizadores.
+     */
     public void carregarDados(String termoPesquisa) {
         
         DefaultTableModel modelo = (DefaultTableModel) tblUsuario.getModel();
@@ -86,7 +111,13 @@ public class Usuarios extends javax.swing.JFrame {
     }
     
     /**
-     * Creates new form Usuarios
+     * Construtor padrão da classe {@code Usuarios}.
+     * <p>
+     * Inicializa os componentes da interface, configura o dimensionamento da janela 
+     * para ocupar o espaço útil do monitor (respeitando a barra de tarefas) e aplica 
+     * a estilização visual ao cabeçalho da tabela de utilizadores. Inicia a vista 
+     * carregando todos os registos presentes na base de dados.
+     * </p>
      */
     public Usuarios() {
         initComponents();
@@ -555,10 +586,22 @@ public class Usuarios extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Fecha a janela atual de gestão de utilizadores e liberta os recursos associados.
+     * * @param evt Evento de ação disparado pelo botão de regresso à Página Inicial.
+     */
     private void btnPaginaIncialActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaginaIncialActionPerformed
         this.dispose(); 
     }//GEN-LAST:event_btnPaginaIncialActionPerformed
 
+    /**
+     * Abre a interface de criação de novos utilizadores.
+     * <p>
+     * Instancia o diálogo {@link NovoUsuario} de forma modal. Após o fecho da 
+     * janela de registo, invoca automaticamente a atualização da tabela de dados.
+     * </p>
+     * * @param evt Evento de ação do botão "Novo Usuário".
+     */
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
        
         NovoUsuario novoUsuario = new NovoUsuario(this, true);
@@ -569,8 +612,12 @@ public class Usuarios extends javax.swing.JFrame {
         carregarDados(""); // Manda a tabela ir no banco e puxar os dados atualizados!
     }//GEN-LAST:event_btnNovoActionPerformed
 
+    /**
+     * Executa a filtragem em tempo real enquanto o utilizador digita na barra de pesquisa.
+     * * @param evt Evento de teclado (tecla libertada) no campo de texto de pesquisa.
+     */
     private void txtBarraPesquisaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBarraPesquisaKeyReleased
-// Toda vez que o usuário soltar uma tecla, a tabela recarrega filtrada
+    // Toda vez que o usuário soltar uma tecla, a tabela recarrega filtrada
         String pesquisa = txtBarraPesquisa.getText();
         
         // Ignora a mensagem padrão que você colocou na caixa
@@ -581,6 +628,15 @@ public class Usuarios extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_txtBarraPesquisaKeyReleased
 
+    /**
+     * Processa a remoção de utilizadores selecionados na tabela.
+     * <p>
+     * Percorre a lista de registos, identifica os itens marcados via checkbox e 
+     * solicita a confirmação do utilizador antes de proceder à exclusão definitiva 
+     * na base de dados através do Controller.
+     * </p>
+     * * @param evt Evento de ação do botão "Excluir".
+     */
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
         javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblUsuario.getModel();
         Controller.UsuarioController controller = new Controller.UsuarioController();
@@ -613,6 +669,14 @@ public class Usuarios extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnExcluirActionPerformed
 
+    /**
+     * Inicia o processo de edição para o utilizador selecionado.
+     * <p>
+     * Localiza o registo marcado na tabela, recupera o objeto {@code Usuario} completo 
+     * e abre o diálogo de edição {@link EditarUsuario}.
+     * </p>
+     * * @param evt Evento de ação do botão "Editar".
+     */
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
     javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblUsuario.getModel();
         Controller.UsuarioController controller = new Controller.UsuarioController();
@@ -648,6 +712,10 @@ public class Usuarios extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnEditarActionPerformed
 
+    /**
+     * Realiza a transição de contexto para o módulo de Gestão de Sementes.
+     * * @param evt Evento de ação do botão "Sementes".
+     */
     private void btnSementesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSementesActionPerformed
         View.Sementes telaSementes = new View.Sementes();
         telaSementes.setLocationRelativeTo(null); // Centraliza na tela
@@ -657,6 +725,10 @@ public class Usuarios extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnSementesActionPerformed
 
+    /**
+     * Realiza a transição de contexto para o módulo de Cruzamentos.
+     * * @param evt Evento de ação do botão "Cruzamentos".
+     */
     private void btnCruzamentosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCruzamentosActionPerformed
         Cruzamentos cruzamentos = new Cruzamentos();
         cruzamentos.setLocationRelativeTo(null);
@@ -665,6 +737,11 @@ public class Usuarios extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnCruzamentosActionPerformed
 
+    /**
+     * Gere o comportamento de "placeholder" quando o campo de pesquisa recebe foco.
+     * Limpa o texto informativo padrão e ajusta a cor para o modo de edição.
+     * * @param evt Evento de ganho de foco.
+     */
     private void txtBarraPesquisaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtBarraPesquisaFocusGained
         if (txtBarraPesquisa.getText().equals("Pesquise por nome ou e-mail")) {
             txtBarraPesquisa.setText("");
@@ -672,6 +749,11 @@ public class Usuarios extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_txtBarraPesquisaFocusGained
 
+    /**
+     * Restaura o texto informativo de "placeholder" caso o campo de pesquisa 
+     * seja abandonado sem conteúdo.
+     * * @param evt Evento de perda de foco.
+     */
     private void txtBarraPesquisaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtBarraPesquisaFocusLost
         if (txtBarraPesquisa.getText().isEmpty()) {
             txtBarraPesquisa.setForeground(new java.awt.Color(106, 78, 28));
@@ -680,7 +762,12 @@ public class Usuarios extends javax.swing.JFrame {
     }//GEN-LAST:event_txtBarraPesquisaFocusLost
 
     /**
-     * @param args the command line arguments
+     * Ponto de entrada da aplicação para o módulo de utilizadores.
+     * <p>
+     * Tenta configurar o Look and Feel "Nimbus" para garantir uma renderização 
+     * moderna dos componentes Swing e inicia a Thread de interface gráfica.
+     * </p>
+     * * @param args Argumentos da linha de comando (não utilizados).
      */
     public void main(String args[]) {
         /* Set the Nimbus look and feel */

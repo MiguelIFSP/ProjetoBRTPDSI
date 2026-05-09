@@ -583,10 +583,14 @@ public class Sementes extends javax.swing.JFrame {
     }//GEN-LAST:event_btnPaginaIncialActionPerformed
 
     /**
-     * Captura alterações no texto da barra de pesquisa,
-     * verifica se está com valor de place holder ou de busca
-     * e faz a busca dos dados no banco para serem exibidos na tabela.
-     * @param evt Evento de ação disparado por soltar uma tecla.
+     * Acionado ao soltar uma tecla dentro da barra de pesquisa.
+     * <p>
+     * Implementa o filtro em tempo real. A cada tecla digitada, o texto atual é capturado 
+     * e passado para o método {@link #carregarDados(String)}, que atualiza a tabela 
+     * automaticamente ignorando o texto de dica padrão.
+     * </p>
+     *
+     * @param evt Evento de teclado contendo a tecla solta.
      */
     private void txtBarraPesquisaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBarraPesquisaKeyReleased
     String pesquisa = txtBarraPesquisa.getText();
@@ -640,7 +644,12 @@ public class Sementes extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnExcluirActionPerformed
 
-    
+    /**
+     * Navega para a tela de Controle de Usuários.
+     * Descarta a janela atual e centraliza a nova interface na tela.
+     *
+     * @param evt Evento de ação disparado pelo botão.
+     */
     private void btnUsuariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUsuariosActionPerformed
         
         Usuarios usuarios = new Usuarios();
@@ -649,15 +658,34 @@ public class Sementes extends javax.swing.JFrame {
         
         this.dispose();
     }//GEN-LAST:event_btnUsuariosActionPerformed
-
+    
+    /**
+     * Acionado ao clicar no botão "Nova Semente".
+     * <p>
+     * Instancia e exibe a janela modal de cadastro ({@link NovaSemente}). 
+     * A execução desta tela principal fica pausada até que a janela de cadastro seja 
+     * fechada. Após o fechamento, a tabela é recarregada para exibir o novo item inserido.
+     * </p>
+     *
+     * @param evt Evento de ação disparado pelo botão.
+     */
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
-    NovaSemente nova = new NovaSemente(this, true);
+        NovaSemente nova = new NovaSemente(this, true);
         nova.setLocationRelativeTo(this);
         nova.setVisible(true);
         carregarDados(""); // Recarrega a tabela quando fechar
     }//GEN-LAST:event_btnNovoActionPerformed
 
-    
+    /**
+     * Acionado ao clicar no botão "Editar".
+     * <p>
+     * Verifica qual semente está com a checkbox marcada na tabela. Se houver uma seleção 
+     * válida, busca os dados completos no banco e abre a tela modal {@link EditarSemente} 
+     * passando o objeto selecionado. Caso contrário, exibe um aviso solicitando a seleção.
+     * </p>
+     *
+     * @param evt Evento de ação disparado pelo botão.
+     */
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
     javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblSementes.getModel();
         Controller.SementeController controller = new Controller.SementeController();
@@ -688,6 +716,12 @@ public class Sementes extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnEditarActionPerformed
 
+    /**
+     * Navega para a tela de Gerenciamento de Cruzamentos.
+     * Descarta a janela atual e centraliza a nova interface na tela.
+     *
+     * @param evt Evento de ação disparado pelo botão.
+     */
     private void btnCruzamentosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCruzamentosActionPerformed
         Cruzamentos cruzamentos = new Cruzamentos();
         cruzamentos.setLocationRelativeTo(null); 
@@ -697,6 +731,13 @@ public class Sementes extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnCruzamentosActionPerformed
 
+    /**
+     * Manipula o evento de ganho de foco (Focus Gained) na barra de pesquisa.
+     * Remove o texto de dica ("Pesquise por nome ou espécie") e altera a cor 
+     * da fonte para o dourado principal quando o usuário clica no campo.
+     *
+     * @param evt Evento de foco disparado pelo campo de texto.
+     */
     private void txtBarraPesquisaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtBarraPesquisaFocusGained
         if (txtBarraPesquisa.getText().equals("Pesquise por nome ou espécie")) {
             txtBarraPesquisa.setText("");
@@ -704,6 +745,12 @@ public class Sementes extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_txtBarraPesquisaFocusGained
 
+    /**
+     * Manipula o evento de perda de foco (Focus Lost) na barra de pesquisa.
+     * Se o campo for abandonado vazio, restaura o texto de dica com uma cor mais escura.
+     *
+     * @param evt Evento de foco disparado pelo campo de texto.
+     */
     private void txtBarraPesquisaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtBarraPesquisaFocusLost
         if (txtBarraPesquisa.getText().isEmpty()) {
             txtBarraPesquisa.setForeground(new java.awt.Color(106, 78, 28));
