@@ -29,13 +29,10 @@ A página inicial constitui a interface principal do sistema, sendo responsável
 
 A tela apresenta os seguintes botões de acesso:
 * Sementes / Plantas;
-* Cultivos;
 * Cruzamentos;
-* Clientes;
-* Relatórios;
 * Usuários.
 
-![Imagem da tela principal](Prints%20Orquidário/PaginaInicial.png)
+![Imagem da tela principal](Prints%20Orquidário/TelaInicial.png)
 
 Cada botão redireciona para a respectiva funcionalidade do sistema.
 
@@ -115,7 +112,7 @@ A interface destinada ao gerenciamento de cruzamentos mantém a homogeneidade es
 ### Cadastro de Novo Cruzamento
 Ao acionar o comando **"Novo Cruzamento"**, o sistema exibirá um formulário dedicado à seleção das duas matrizes (planta doadora e planta receptora) originárias do banco de dados de sementes.
 
-![Seleção de Matrizes](Prints%20OrquidárioTelaCruzamento2.png)
+![Seleção de Matrizes](Prints%20Orquidário/TelaCruzamento2.png)
 
 Durante a escolha das plantas, o sistema realiza uma busca interna e preenche, de maneira automatizada e imutável (modo somente leitura), os campos relativos ao **Nome** e à **Viabilidade** de cada exemplar selecionado. Isso visa mitigar inconsistências e erros manuais de digitação. 
 
