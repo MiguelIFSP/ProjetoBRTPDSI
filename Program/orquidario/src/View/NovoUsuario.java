@@ -9,11 +9,27 @@ import java.io.InputStream;
 import javax.swing.JOptionPane;
 
 /**
+ * Interface gráfica modal para o cadastro de novos Usuários no Sistema de Gestão.
+ * <p>
+ * A classe {@code NovoUsuario} compõe o módulo de segurança e controle de acessos, 
+ * fornecendo um formulário validado para o registro de administradores e operadores. 
+ * Funciona como uma janela de diálogo (modal) que suspende a execução da tela principal 
+ * até que o cadastro seja finalizado ou cancelado, garantindo a integridade do fluxo.
+ * </p>
  *
  * @author bruno
+ * @version 1.0
  */
 public class NovoUsuario extends javax.swing.JDialog {
 
+    /**
+     * Carrega e aplica as fontes personalizadas (PlayFair Display e Montserrat) à interface.
+     * <p>
+     * Garante a consistência visual desta janela com o padrão escuro e dourado do sistema,
+     * tratando possíveis falhas de carregamento dos arquivos {@code .ttf} com um fallback 
+     * automático para a fonte do sistema.
+     * </p>
+     */
     private void aplicarFonteCustomizada() {
         try {
             // 1. Aponta para o caminho onde a fonte está no seu projeto
@@ -64,7 +80,14 @@ public class NovoUsuario extends javax.swing.JDialog {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(NovoUsuario.class.getName());
 
     /**
-     * Creates new form NovoUsuario1
+     * Construtor da janela modal de Novo Usuário.
+     * <p>
+     * Inicializa os componentes visuais construídos via Swing e aplica o método de 
+     * estilização das fontes.
+     * </p>
+     *
+     * @param parent O formulário pai (Frame) que invocou este diálogo.
+     * @param modal  Se {@code true}, bloqueia a interação com outras janelas da aplicação.
      */
     public NovoUsuario(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
@@ -339,6 +362,14 @@ public class NovoUsuario extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    /**
+     * Manipula o evento de ganho de foco do campo Nome.
+     * <p>
+     * Remove o placeholder "Ex.: João da Silva" e restaura a cor da fonte 
+     * principal (dourado) para a entrada de dados.
+     * </p>
+     * @param evt Evento de foco disparado pelo componente.
+     */
     private void txtNomeFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNomeFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtNome.getText().equals("Ex.: João da Silva")) {
@@ -347,6 +378,13 @@ public class NovoUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtNomeFocusGained
 
+    /**
+     * Manipula o evento de perda de foco do campo Nome.
+     * <p>
+     * Retorna o texto de dica e a cor de fonte escura caso o campo fique vazio.
+     * </p>
+     * @param evt Evento de foco disparado pelo componente.
+     */
     private void txtNomeFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNomeFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtNome.getText().isEmpty()) {
@@ -355,6 +393,13 @@ public class NovoUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtNomeFocusLost
 
+    /**
+     * Manipula o evento de ganho de foco do campo CPF.
+     * <p>
+     * Remove o placeholder "Ex.: 12312312312" para permitir a digitação.
+     * </p>
+     * @param evt Evento de foco.
+     */
     private void txtCpfFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCpfFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtCpf.getText().equals("Ex.: 12312312312")) {
@@ -363,6 +408,13 @@ public class NovoUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtCpfFocusGained
 
+    /**
+     * Manipula o evento de perda de foco do campo CPF.
+     * <p>
+     * Restaura o placeholder numérico se nenhum dado for inserido.
+     * </p>
+     * @param evt Evento de foco.
+     */
     private void txtCpfFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCpfFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtCpf.getText().isEmpty()) {
@@ -371,6 +423,13 @@ public class NovoUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtCpfFocusLost
 
+    /**
+     * Manipula o evento de ganho de foco do campo E-mail.
+     * <p>
+     * Remove o placeholder de exemplo ("Ex.: joao.silva@dominio.com").
+     * </p>
+     * @param evt Evento de foco.
+     */
     private void txtEmailFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtEmail.getText().equals("Ex.: joao.silva@dominio.com")) {
@@ -379,6 +438,10 @@ public class NovoUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtEmailFocusGained
 
+    /**
+     * Manipula o evento de perda de foco do campo E-mail.
+     * @param evt Evento de foco.
+     */
     private void txtEmailFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtEmail.getText().isEmpty()) {
@@ -387,6 +450,14 @@ public class NovoUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtEmailFocusLost
 
+    /**
+     * Altera a cor do texto da caixa de seleção de Nível de Acesso (ComboBox).
+     * <p>
+     * Aplica uma cor escura caso a opção neutra ("Selecione") esteja ativa, e muda 
+     * para o dourado de destaque quando um nível válido (Administrador/Operador) é selecionado.
+     * </p>
+     * @param evt Evento de mudança de estado do item.
+     */
     private void cmbNivelAcessoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbNivelAcessoItemStateChanged
         if(cmbNivelAcesso.toString().equals("Selecione")){
             cmbNivelAcesso.setForeground(new java.awt.Color(106, 78, 28));
@@ -396,6 +467,10 @@ public class NovoUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_cmbNivelAcessoItemStateChanged
 
+    /**
+     * Manipula o evento de ganho de foco do campo Login.
+     * @param evt Evento de foco.
+     */
     private void txtLoginFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtLoginFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
         if (txtLogin.getText().equals("Ex.: joao.silva")) {
@@ -404,6 +479,10 @@ public class NovoUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtLoginFocusGained
 
+    /**
+     * Manipula o evento de perda de foco do campo Login.
+     * @param evt Evento de foco.
+     */
     private void txtLoginFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtLoginFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtLogin.getText().isEmpty()) {
@@ -412,6 +491,17 @@ public class NovoUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtLoginFocusLost
 
+    /**
+     * Processa a rotina de validação e salvamento do novo usuário.
+     * <p>
+     * Extrai os dados do formulário e realiza validações de segurança para garantir 
+     * que os placeholders não sejam salvos no banco. Mapeia o item selecionado na combobox 
+     * para o enum {@link model.NivelAcesso} e invoca a regra de negócio centralizada 
+     * no {@link Controller.LoginController#cadastrarUsuario(String, String, String, model.NivelAcesso, String)} 
+     * para persistência e criptografia de senha.
+     * </p>
+     * @param evt Evento de clique do botão "Salvar".
+     */
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
      try {
             // 1. Coleta os dados que o usuário digitou na tela
@@ -446,6 +536,13 @@ public class NovoUsuario extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_btnNovoActionPerformed
 
+    /**
+     * Interrompe o processo de cadastro do usuário.
+     * <p>
+     * Exibe um modal de confirmação. Caso aceito, descarta a janela e os dados não salvos.
+     * </p>
+     * @param evt Evento de clique do botão "Cancelar".
+     */
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         // TODO add your handling code here:
         int confirmacao = 0;
@@ -456,7 +553,9 @@ public class NovoUsuario extends javax.swing.JDialog {
     }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**
-     * @param args the command line arguments
+     * Ponto de entrada independente para instanciar a janela.
+     * Configura o tema "Nimbus" se suportado pelo sistema.
+     * @param args Argumentos de linha de comando.
      */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
