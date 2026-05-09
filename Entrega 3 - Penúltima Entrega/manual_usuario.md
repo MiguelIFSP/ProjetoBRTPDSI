@@ -106,5 +106,35 @@ Para remover um usuário, selecione o registro e clique em **“Excluir”**. O 
 
 ---
 
+## 5. Tela Cruzamentos.java
+
+A interface destinada ao gerenciamento de cruzamentos mantém a homogeneidade estética e funcional das demais telas do sistema. Este módulo destina-se primordialmente à consulta, análise e registro das hibridizações realizadas entre os espécimes botânicos previamente cadastrados.
+
+![Consulta de Cruzamentos](Prints%20Orquidário/TelaCruzamento1.png)
+
+### Cadastro de Novo Cruzamento
+Ao acionar o comando **"Novo Cruzamento"**, o sistema exibirá um formulário dedicado à seleção das duas matrizes (planta doadora e planta receptora) originárias do banco de dados de sementes.
+
+![Seleção de Matrizes](Prints%20OrquidárioTelaCruzamento2.png)
+
+Durante a escolha das plantas, o sistema realiza uma busca interna e preenche, de maneira automatizada e imutável (modo somente leitura), os campos relativos ao **Nome** e à **Viabilidade** de cada exemplar selecionado. Isso visa mitigar inconsistências e erros manuais de digitação. 
+
+Adicionalmente, disponibiliza-se um campo opcional para que o operador insira **Observações** pertinentes sobre o estado físico ou genético de cada indivíduo envolvido no processo de polinização.
+
+![Inserção de Informações Adicionais](Prints%20Orquidário/TelaCruzamento3.png)
+
+### Confirmação e Salvamento
+Após validar as informações e clicar em **"Salvar"**, o sistema processará os dados e exibirá uma caixa de diálogo informativa (pop-up) confirmando o sucesso da persistência do registro no banco de dados do sistema.
+
+![Confirmação de PopUp](Prints%20Orquidário/TelaCruzamento6.png)
+![Confirmação de Cadastro de Cruzamento](Prints%20Orquidário/TelaCruzamento4.png)
+
+### Exclusão de Cruzamentos
+Para remover um registro do histórico de hibridizações, o operador deve assinalar a caixa de seleção presente na coluna **“Selecionar”** correspondente ao registro indesejado e clicar no botão **“Excluir”**.
+
+![Exclusão de Registro de Cruzamento](Prints%20Orquidário/TelaCruzamento5.png)
+
+---
+
 > ### **Nota sobre integridade de dados**
-> Se o usuário, por qualquer motivo, sair ou fechar as janelas de confirmação (edição, exclusão ou cancelamento) sem clicar expressamente nos botões de ação final, **o sistema não realizará nenhuma alteração nos dados**, garantindo que as informações originais permaneçam intactas.
+> Se o usuário, por qualquer motivo, sair ou fechar as janelas de confirmação (sejam elas de edição, exclusão ou cancelamento) sem clicar expressamente nos botões de ação final, **o sistema não realizará nenhuma alteração nos dados**, garantindo que as informações originais permaneçam intactas na base de dados de segurança.
