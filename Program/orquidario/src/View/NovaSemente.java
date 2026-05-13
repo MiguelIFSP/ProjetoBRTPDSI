@@ -5,8 +5,13 @@
 package View;
 
 import java.awt.Font;
+import java.awt.Image;
+import java.io.File;
 import java.io.InputStream;
+import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  * Interface gráfica modal para o registo de novas Sementes ou Plantas no sistema.
@@ -74,7 +79,43 @@ public class NovaSemente extends javax.swing.JDialog {
         }
     }
    
-    
+    private void getFoto() {
+        JFileChooser fc = new JFileChooser();
+        FileNameExtensionFilter filtro = new FileNameExtensionFilter("Imagens", "jpg", "jpeg", "png", "gif");
+        fc.setFileFilter(filtro);
+        int retorno = fc.showOpenDialog(null);
+        if (retorno == JFileChooser.APPROVE_OPTION) {
+            File arquivoSelecionado = fc.getSelectedFile();
+            
+            if (arquivoSelecionado != null) {
+               
+                ImageIcon image = new ImageIcon(arquivoSelecionado.getAbsolutePath());
+ 
+                Image nova = image.getImage().getScaledInstance(
+                        lblFoto.getWidth(), 
+                        lblFoto.getHeight(), 
+                        Image.SCALE_SMOOTH
+                );
+                
+                image = new ImageIcon(nova);            
+                lblFoto.setText("");
+                lblFoto.setIcon(image);
+                //funcionario.setFoto(image);
+                
+                //Verifica se a imagem foi adicionada ao label e passa a mostrar
+                //o label de orientações para alterar a imagem.
+                //Caso a imagem não tenha sido adicionada, ou tenha sido removida,
+                //para de mostrar o label de orientações para alterar a imagem
+                if(lblFoto.getIcon() != null){
+                    lblAlterarImagem.setVisible(true);
+                }
+                else {
+                    lblAlterarImagem.setVisible(false);
+                }
+            }
+        }
+    }
+        
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(NovaSemente.class.getName());
 
     /**
@@ -91,6 +132,7 @@ public class NovaSemente extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         aplicarFonteCustomizada();
+        lblAlterarImagem.setVisible(false);
     }
 
     /**
@@ -102,6 +144,7 @@ public class NovaSemente extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel1 = new javax.swing.JLabel();
         pnlBackground = new javax.swing.JPanel();
         lblNovoUsuario = new javax.swing.JLabel();
         pnlLinhaDecorativa = new javax.swing.JPanel();
@@ -119,6 +162,10 @@ public class NovaSemente extends javax.swing.JDialog {
         btnCancelar = new javax.swing.JButton();
         txtOrigem = new javax.swing.JTextField();
         lblLogin1 = new javax.swing.JLabel();
+        lblFoto = new javax.swing.JLabel();
+        lblAlterarImagem = new javax.swing.JLabel();
+
+        jLabel1.setText("jLabel1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(460, 316));
@@ -270,6 +317,23 @@ public class NovaSemente extends javax.swing.JDialog {
         lblLogin1.setForeground(new java.awt.Color(212, 175, 55));
         lblLogin1.setText("Origem");
 
+        lblFoto.setBackground(new java.awt.Color(10, 10, 10));
+        lblFoto.setForeground(new java.awt.Color(212, 175, 55));
+        lblFoto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblFoto.setText("Clique para adicionar foto");
+        lblFoto.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        lblFoto.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lblFoto.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblFotoMouseClicked(evt);
+            }
+        });
+
+        lblAlterarImagem.setBackground(new java.awt.Color(10, 10, 10));
+        lblAlterarImagem.setForeground(new java.awt.Color(106, 88, 28));
+        lblAlterarImagem.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblAlterarImagem.setText("Clique na imagem para alterar a foto");
+
         javax.swing.GroupLayout pnlBackgroundLayout = new javax.swing.GroupLayout(pnlBackground);
         pnlBackground.setLayout(pnlBackgroundLayout);
         pnlBackgroundLayout.setHorizontalGroup(
@@ -278,15 +342,19 @@ public class NovaSemente extends javax.swing.JDialog {
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                            .addGap(65, 65, 65)
-                            .addComponent(lblNome)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(pnlBackgroundLayout.createSequentialGroup()
                             .addGap(25, 25, 25)
                             .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                 .addComponent(lblNovoUsuario)
-                                .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(pnlBackgroundLayout.createSequentialGroup()
+                            .addGap(65, 65, 65)
+                            .addComponent(lblNome)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                            .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(lblAlterarImagem, javax.swing.GroupLayout.DEFAULT_SIZE, 285, Short.MAX_VALUE)
+                                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(lblFoto, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(txtNome, javax.swing.GroupLayout.DEFAULT_SIZE, 285, Short.MAX_VALUE)))))
                     .addGroup(pnlBackgroundLayout.createSequentialGroup()
                         .addGap(50, 50, 50)
                         .addComponent(lblCpf)
@@ -329,7 +397,11 @@ public class NovaSemente extends javax.swing.JDialog {
                 .addComponent(lblNovoUsuario)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(23, 23, 23)
+                .addGap(26, 26, 26)
+                .addComponent(lblFoto, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblAlterarImagem)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblNome))
@@ -345,7 +417,7 @@ public class NovaSemente extends javax.swing.JDialog {
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtDataColeta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblLogin))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 9, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtOrigem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblLogin1))
@@ -593,6 +665,10 @@ public class NovaSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_txtOrigemFocusLost
 
+    private void lblFotoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblFotoMouseClicked
+        getFoto();   
+    }//GEN-LAST:event_lblFotoMouseClicked
+
     
     /**
      * Método principal para instanciar e testar a janela de forma independente.
@@ -638,8 +714,11 @@ public class NovaSemente extends javax.swing.JDialog {
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnNovo;
     private javax.swing.JComboBox<String> cmbViabilidade;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel lblAlterarImagem;
     private javax.swing.JLabel lblCpf;
     private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblFoto;
     private javax.swing.JLabel lblLogin;
     private javax.swing.JLabel lblLogin1;
     private javax.swing.JLabel lblNivelAcesso;
