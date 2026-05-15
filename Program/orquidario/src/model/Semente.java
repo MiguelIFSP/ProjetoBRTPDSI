@@ -13,6 +13,10 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "sementes")
 public class Semente {
+    
+    @Lob
+    @Column(name = "foto", columnDefinition="LONGBLOB")
+    private byte[] foto;
 
     /**
      * Identificador único da semente no banco de dados (Chave Primária).
@@ -94,4 +98,7 @@ public class Semente {
 
     public String getViabilidade() { return viabilidade; }
     public void setViabilidade(String viabilidade) { this.viabilidade = viabilidade; }
+    
+    public byte[] getFoto() { return foto; }
+    public void setFoto(byte[] foto) { this.foto = foto; }
 }

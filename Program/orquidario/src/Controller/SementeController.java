@@ -37,7 +37,7 @@ public class SementeController {
      * @param viabilidade O status de viabilidade da semente (ex: Alta, Média, Baixa).
      * @throws Exception Se os campos obrigatórios estiverem vazios ou se a quantidade for negativa.
      */
-    public void cadastrarSemente(String nome, String especie, Integer quantidade, LocalDate dataColeta, String origem, String viabilidade) throws Exception {
+    public void cadastrarSemente(String nome, String especie, Integer quantidade, LocalDate dataColeta, String origem, String viabilidade, byte[] foto) throws Exception {
         if (nome == null || nome.trim().isEmpty() || especie == null || especie.trim().isEmpty()) {
             throw new Exception("Os campos Nome e Espécie são obrigatórios.");
         }
@@ -52,6 +52,7 @@ public class SementeController {
         novaSemente.setDataColeta(dataColeta);
         novaSemente.setOrigem(origem);
         novaSemente.setViabilidade(viabilidade);
+        novaSemente.setFoto(foto);
 
         dao.salvar(novaSemente);
     }

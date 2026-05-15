@@ -81,34 +81,34 @@ public class NovaSemente extends javax.swing.JDialog {
             // Se der erro, o Java continuará usando a fonte padrão do sistema
         }
     }
-   
+    private byte[] imagemSelecionada = null;
+    
     private void getFoto() {
         JFileChooser fc = new JFileChooser();
         FileNameExtensionFilter filtro = new FileNameExtensionFilter("Imagens", "jpg", "jpeg", "png", "gif");
         fc.setFileFilter(filtro);
-        int retorno = fc.showOpenDialog(null);
+        int retorno = fc.showOpenDialog(this);
+        
         if (retorno == JFileChooser.APPROVE_OPTION) {
             File arquivoSelecionado = fc.getSelectedFile();
             
             if (arquivoSelecionado != null) {
-               
-                ImageIcon image = new ImageIcon(arquivoSelecionado.getAbsolutePath());
- 
-                Image nova = image.getImage().getScaledInstance(
-                        lblFoto.getWidth(), 
-                        lblFoto.getHeight(), 
-                        Image.SCALE_SMOOTH
-                );
-                
-                image = new ImageIcon(nova);            
-                lblFoto.setText("");
-                lblFoto.setIcon(image);
-                //funcionario.setFoto(image);
-                
-                //Verifica se a imagem foi adicionada ao label e passa a mostrar
-                //o label de orientações para alterar a imagem.
-                //Caso a imagem não tenha sido adicionada, ou tenha sido removida,
-                //para de mostrar o label de orientações para alterar a imagem
+                try {
+                    // Extrai os bytes da imagem para salvar no banco depois
+                    java.nio.file.Path path = arquivoSelecionado.toPath();
+                    this.imagemSelecionada = java.nio.file.Files.readAllBytes(path);
+
+                    // Mostra na tela (seu código original)
+                    ImageIcon image = new ImageIcon(arquivoSelecionado.getAbsolutePath());
+                    Image nova = image.getImage().getScaledInstance(lblFoto.getWidth(), lblFoto.getHeight(), Image.SCALE_SMOOTH);
+                    lblFoto.setText("");
+                    lblFoto.setIcon(new ImageIcon(nova));
+                    
+                    lblAlterarImagem.setText("Imagem carregada! Clique para alterar.");
+                    
+                } catch (Exception e) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Erro ao carregar a imagem: " + e.getMessage());
+                }
             }
         }
     }
@@ -404,11 +404,12 @@ public class NovaSemente extends javax.swing.JDialog {
                     .addComponent(txtOrigem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblOrigem))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(cmbViabilidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblViabilidade)
-                    .addComponent(btnNovo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(cmbViabilidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnNovo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(49, 49, 49))
         );
 
@@ -592,7 +593,7 @@ public class NovaSemente extends javax.swing.JDialog {
 
             // 4. Salva no Banco de Dados
             Controller.SementeController controller = new Controller.SementeController();
-            controller.cadastrarSemente(nome, especie, quantidade, dataColeta, origem, viabilidade);
+            controller.cadastrarSemente(nome, especie, quantidade, dataColeta, origem, viabilidade, imagemSelecionada);
 
             javax.swing.JOptionPane.showMessageDialog(this, "Semente cadastrada com sucesso no estoque!");
             this.dispose();

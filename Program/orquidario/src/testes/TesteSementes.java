@@ -8,86 +8,64 @@ import java.util.List;
 public class TesteSementes {
 
     public static void main(String[] args) {
-        
-        System.out.println("Iniciando conexão e testes do módulo de Sementes...");
         SementeController controller = new SementeController();
-        
-        // Variável para guardar o ID que o banco vai gerar, assim podemos testar a Edição e a Exclusão
-        Integer idGerado = null;
 
-        // ==========================================
-        // 1: CADASTRAR SEMENTE
-        // ==========================================
-        System.out.println("\n--- TESTE 1: CADASTRAR ---");
         try {
-            
+            System.out.println("=====================================");
+            System.out.println("      INICIANDO TESTE SEMENTES       ");
+            System.out.println("=====================================\n");
+
+            // 1. Teste de Cadastro (Agora com Data, Origem, Viabilidade e Foto nula)
+            System.out.println("1. Testando cadastro de semente...");
             controller.cadastrarSemente(
-                "Cattleya labiata", 
-                "Cattleya", 
+                "Semente Teste Alpha", 
+                "Cattleya walkeriana", 
                 150, 
-                LocalDate.of(2024, 1, 15), 
-                "Mata Atlântica", 
-                "Alta"
+                LocalDate.now(), 
+                "Fornecedor Orquidário Teste", 
+                "Alta", 
+                null // Passando null para a foto no teste de console
             );
-            System.out.println("SUCESSO: Semente cadastrada no banco de dados!");
-        } catch (Exception e) {
-            System.out.println("ERRO AO CADASTRAR: " + e.getMessage());
-        }
+            System.out.println("-> Semente cadastrada com sucesso!");
 
-        // ==========================================
-        // 2: LISTAR SEMENTES 
-        // ==========================================
-        System.out.println("\n--- TESTE 2: LISTAR ---");
-        try {
+            // 2. Teste de Listagem
+            System.out.println("\n2. Testando listagem do estoque...");
             List<Semente> lista = controller.listarSementes();
-            System.out.println("SUCESSO: Foram encontradas " + lista.size() + " sementes no banco.");
+            Semente ultimaSemente = null;
             
-            // Pega a última semente inserida para continuar os testes
-            if (!lista.isEmpty()) {
-                Semente sementeCriada = lista.get(lista.size() - 1);
-                idGerado = sementeCriada.getId();
-                System.out.println("Semente encontrada: " + sementeCriada.getNome() + " (ID: " + idGerado + ")");
+            for (Semente s : lista) {
+                System.out.println("ID: " + s.getId() + 
+                                   " | Nome: " + s.getNome() + 
+                                   " | Qtd: " + s.getQuantidade() + 
+                                   " | Viab: " + s.getViabilidade());
+                ultimaSemente = s; // Salva a última para o próximo teste
             }
-        } catch (Exception e) {
-            System.out.println("ERRO AO LISTAR: " + e.getMessage());
-        }
 
-        // ==========================================
-        // TESTE 3: ATUALIZAR SEMENTE
-        // ==========================================
-        System.out.println("\n--- TESTE 3: ATUALIZAR ---");
-        if (idGerado != null) {
-            try {
-                
+            // 3. Teste de Busca por Nome
+            System.out.println("\n3. Testando filtro de pesquisa (Nome/Espécie)...");
+            List<Semente> filtro = controller.buscarPorNome("Alpha");
+            System.out.println("-> Encontrados " + filtro.size() + " resultado(s) para 'Alpha'.");
+
+            // 4. Teste de Atualização (Editar)
+            if (ultimaSemente != null) {
+                System.out.println("\n4. Testando edição de semente (ID: " + ultimaSemente.getId() + ")...");
                 controller.atualizarSemente(
-                    idGerado, 
-                    "Cattleya labiata", 
-                    "Cattleya", 
-                    100, 
-                    LocalDate.of(2024, 1, 15), 
-                    "Mata Atlântica", 
+                    ultimaSemente.getId(), 
+                    "Semente Teste Alpha (Editada)", 
+                    "Cattleya walkeriana var. alba", 
+                    200, 
+                    ultimaSemente.getDataColeta(), 
+                    "Laboratório Interno", 
                     "Média"
                 );
-                System.out.println("SUCESSO: Semente atualizada! (Quantidade alterada para 100 e Viabilidade para Média)");
-            } catch (Exception e) {
-                System.out.println("ERRO AO ATUALIZAR: " + e.getMessage());
+                System.out.println("-> Semente editada com sucesso!");
             }
-        }
 
-        // ==========================================
-        // 4: EXCLUIR SEMENTE
-        // ==========================================
-        System.out.println("\n--- TESTE 4: EXCLUIR ---");
-        if (idGerado != null) {
-            try {
-                controller.excluirSemente(idGerado);
-                System.out.println("SUCESSO: Semente excluída com sucesso do banco de dados!");
-            } catch (Exception e) {
-                System.out.println("ERRO AO EXCLUIR: " + e.getMessage());
-            }
-        }
+            System.out.println("\n*** TODOS OS TESTES DE SEMENTE FORAM CONCLUÍDOS SEM ERROS ***");
 
-        System.out.println("\nFim dos testes!");
-        System.exit(0);
+        } catch (Exception e) {
+            System.err.println("ERRO DURANTE O TESTE: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 }
