@@ -59,17 +59,20 @@ public class NovaSemente extends javax.swing.JDialog {
             lblNome.setFont(fonteLabel);
             txtNome.setFont(fonteTextField);
             
-            lblCpf.setFont(fonteLabel);
+            lblEspecie.setFont(fonteLabel);
             txtEspecie.setFont(fonteTextField);
             
-            lblEmail.setFont(fonteLabel);
+            lblQuantidade.setFont(fonteLabel);
             txtQuantidade.setFont(fonteTextField);
             
-            lblNivelAcesso.setFont(fonteLabel);
-            cmbViabilidade.setFont(fonteTextField);
-            
-            lblLogin.setFont(fonteLabel);
+            lblColeta.setFont(fonteLabel);
             txtDataColeta.setFont(fonteTextField);
+            
+            lblOrigem.setFont(fonteLabel);
+            txtOrigem.setFont(fonteTextField);
+            
+            lblViabilidade.setFont(fonteLabel);
+            cmbViabilidade.setFont(fonteTextField);
             
             btnNovo.setFont(fonteTextField);
             btnCancelar.setFont(fonteTextField);
@@ -143,13 +146,13 @@ public class NovaSemente extends javax.swing.JDialog {
         pnlLinhaDecorativa = new javax.swing.JPanel();
         lblNome = new javax.swing.JLabel();
         txtNome = new javax.swing.JTextField();
-        lblCpf = new javax.swing.JLabel();
+        lblEspecie = new javax.swing.JLabel();
         txtEspecie = new javax.swing.JTextField();
-        lblEmail = new javax.swing.JLabel();
+        lblQuantidade = new javax.swing.JLabel();
         txtQuantidade = new javax.swing.JTextField();
-        lblNivelAcesso = new javax.swing.JLabel();
+        lblViabilidade = new javax.swing.JLabel();
         cmbViabilidade = new javax.swing.JComboBox<>();
-        lblLogin = new javax.swing.JLabel();
+        lblColeta = new javax.swing.JLabel();
         txtDataColeta = new javax.swing.JTextField();
         btnNovo = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
@@ -209,9 +212,9 @@ public class NovaSemente extends javax.swing.JDialog {
             }
         });
 
-        lblCpf.setBackground(new java.awt.Color(10, 10, 10));
-        lblCpf.setForeground(new java.awt.Color(212, 175, 55));
-        lblCpf.setText("Espécie");
+        lblEspecie.setBackground(new java.awt.Color(10, 10, 10));
+        lblEspecie.setForeground(new java.awt.Color(212, 175, 55));
+        lblEspecie.setText("Espécie:");
 
         txtEspecie.setBackground(new java.awt.Color(10, 10, 10));
         txtEspecie.setForeground(new java.awt.Color(106, 78, 28));
@@ -228,9 +231,9 @@ public class NovaSemente extends javax.swing.JDialog {
             }
         });
 
-        lblEmail.setBackground(new java.awt.Color(10, 10, 10));
-        lblEmail.setForeground(new java.awt.Color(212, 175, 55));
-        lblEmail.setText("Quantidade");
+        lblQuantidade.setBackground(new java.awt.Color(10, 10, 10));
+        lblQuantidade.setForeground(new java.awt.Color(212, 175, 55));
+        lblQuantidade.setText("Quantidade:");
 
         txtQuantidade.setBackground(new java.awt.Color(10, 10, 10));
         txtQuantidade.setForeground(new java.awt.Color(106, 78, 28));
@@ -247,18 +250,18 @@ public class NovaSemente extends javax.swing.JDialog {
             }
         });
 
-        lblNivelAcesso.setBackground(new java.awt.Color(10, 10, 10));
-        lblNivelAcesso.setForeground(new java.awt.Color(212, 175, 55));
-        lblNivelAcesso.setText("Viabilidade");
+        lblViabilidade.setBackground(new java.awt.Color(10, 10, 10));
+        lblViabilidade.setForeground(new java.awt.Color(212, 175, 55));
+        lblViabilidade.setText("Viabilidade:");
 
         cmbViabilidade.setBackground(new java.awt.Color(10, 10, 10));
         cmbViabilidade.setForeground(new java.awt.Color(106, 78, 28));
         cmbViabilidade.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Alta", "Média", "Baixa" }));
         cmbViabilidade.addItemListener(this::cmbViabilidadeItemStateChanged);
 
-        lblLogin.setBackground(new java.awt.Color(10, 10, 10));
-        lblLogin.setForeground(new java.awt.Color(212, 175, 55));
-        lblLogin.setText("Data de Coleta");
+        lblColeta.setBackground(new java.awt.Color(10, 10, 10));
+        lblColeta.setForeground(new java.awt.Color(212, 175, 55));
+        lblColeta.setText("Data de Coleta:");
 
         txtDataColeta.setBackground(new java.awt.Color(10, 10, 10));
         txtDataColeta.setForeground(new java.awt.Color(106, 78, 28));
@@ -309,7 +312,7 @@ public class NovaSemente extends javax.swing.JDialog {
 
         lblOrigem.setBackground(new java.awt.Color(10, 10, 10));
         lblOrigem.setForeground(new java.awt.Color(212, 175, 55));
-        lblOrigem.setText("Origem");
+        lblOrigem.setText("Origem:");
 
         lblFoto.setBackground(new java.awt.Color(10, 10, 10));
         lblFoto.setForeground(new java.awt.Color(212, 175, 55));
@@ -335,88 +338,75 @@ public class NovaSemente extends javax.swing.JDialog {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackgroundLayout.createSequentialGroup()
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlBackgroundLayout.createSequentialGroup()
-                        .addGap(48, 48, 48)
+                        .addGap(34, 34, 34)
                         .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(lblNovoUsuario)
-                                .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                                    .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                        .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                                            .addComponent(lblOrigem)
-                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
-                                        .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                                            .addComponent(lblLogin)
-                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
-                                        .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                                            .addComponent(lblEmail)
-                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
-                                        .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                                            .addComponent(lblCpf)
-                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
-                                    .addGap(5, 5, 5)
-                                    .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addComponent(txtEspecie, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(txtQuantidade, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(txtDataColeta, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(txtOrigem, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                            .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(lblColeta)
+                                .addComponent(lblQuantidade)
+                                .addComponent(lblEspecie)
+                                .addComponent(lblOrigem)
+                                .addComponent(lblViabilidade))
+                            .addComponent(lblNovoUsuario))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlBackgroundLayout.createSequentialGroup()
+                        .addGap(104, 104, 104)
+                        .addComponent(lblNome)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                                .addGap(40, 40, 40)
-                                .addComponent(lblNome)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, 313, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                        .addGap(16, 16, 16)
-                        .addComponent(lblNivelAcesso)
-                        .addGap(15, 15, 15)
-                        .addComponent(cmbViabilidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnNovo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(23, 23, 23))
-                    .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(lblAlterarImagem, javax.swing.GroupLayout.PREFERRED_SIZE, 313, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblFoto, javax.swing.GroupLayout.PREFERRED_SIZE, 313, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(149, 149, 149))
+                                .addComponent(cmbViabilidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnNovo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(txtOrigem, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtDataColeta, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtQuantidade, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtEspecie, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(pnlBackgroundLayout.createSequentialGroup()
+                                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblAlterarImagem, javax.swing.GroupLayout.PREFERRED_SIZE, 313, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, 313, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblFoto, javax.swing.GroupLayout.PREFERRED_SIZE, 313, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(0, 0, Short.MAX_VALUE)))))
+                .addGap(133, 133, 133))
         );
         pnlBackgroundLayout.setVerticalGroup(
             pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(12, 12, 12)
                 .addComponent(lblNovoUsuario)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(26, 26, 26)
                 .addComponent(lblFoto, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblAlterarImagem)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblNome))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtEspecie, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblCpf))
+                    .addComponent(lblEspecie))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtQuantidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblEmail))
+                    .addComponent(lblQuantidade))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtDataColeta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblLogin))
+                    .addComponent(lblColeta))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtOrigem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblOrigem))
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(cmbViabilidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblNivelAcesso)
+                    .addComponent(lblViabilidade)
                     .addComponent(btnNovo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(49, 49, 49))
@@ -426,7 +416,9 @@ public class NovaSemente extends javax.swing.JDialog {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(pnlBackground, javax.swing.GroupLayout.PREFERRED_SIZE, 521, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -706,14 +698,14 @@ public class NovaSemente extends javax.swing.JDialog {
     private javax.swing.JComboBox<String> cmbViabilidade;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblAlterarImagem;
-    private javax.swing.JLabel lblCpf;
-    private javax.swing.JLabel lblEmail;
+    private javax.swing.JLabel lblColeta;
+    private javax.swing.JLabel lblEspecie;
     private javax.swing.JLabel lblFoto;
-    private javax.swing.JLabel lblLogin;
-    private javax.swing.JLabel lblNivelAcesso;
     private javax.swing.JLabel lblNome;
     private javax.swing.JLabel lblNovoUsuario;
     private javax.swing.JLabel lblOrigem;
+    private javax.swing.JLabel lblQuantidade;
+    private javax.swing.JLabel lblViabilidade;
     private javax.swing.JPanel pnlBackground;
     private javax.swing.JPanel pnlLinhaDecorativa;
     private javax.swing.JTextField txtDataColeta;
