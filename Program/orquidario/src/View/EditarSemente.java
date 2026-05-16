@@ -5,8 +5,13 @@
 package View;
 
 import java.awt.Font;
+import java.awt.Image;
+import java.io.File;
 import java.io.InputStream;
+import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  * Interface gráfica modal para a edição de Sementes e Plantas do estoque.
@@ -47,21 +52,21 @@ public class EditarSemente extends javax.swing.JDialog {
             Font fonteTextField = fonteMSBase.deriveFont(Font.BOLD, 13f);
             
             // 4. Aplica aos seus JLabels (substitua pelos nomes reais das suas variáveis)
-            lblNovoUsuario.setFont(fonteTitulomain);
+            lblEditarSemente.setFont(fonteTitulomain);
             
             lblNome.setFont(fonteLabel);
             txtNome.setFont(fonteTextField);
             
-            lblCpf.setFont(fonteLabel);
+            lblEspecie.setFont(fonteLabel);
             txtEspecie.setFont(fonteTextField);
             
-            lblEmail.setFont(fonteLabel);
+            lblColeta.setFont(fonteLabel);
             txtQuantidade.setFont(fonteTextField);
             
-            lblNivelAcesso.setFont(fonteLabel);
+            lblViabilidade.setFont(fonteLabel);
             cmbViabilidade.setFont(fonteTextField);
             
-            lblLogin.setFont(fonteLabel);
+            lblColeta.setFont(fonteLabel);
             txtDataColeta.setFont(fonteTextField);
             
             btnNovo.setFont(fonteTextField);
@@ -72,6 +77,37 @@ public class EditarSemente extends javax.swing.JDialog {
         }
     }
    
+    private byte[] imagemSelecionada;
+
+    private void getFoto() {
+        JFileChooser fc = new JFileChooser();
+        FileNameExtensionFilter filtro = new FileNameExtensionFilter("Imagens", "jpg", "jpeg", "png", "gif");
+        fc.setFileFilter(filtro);
+        int retorno = fc.showOpenDialog(this);
+        
+        if (retorno == JFileChooser.APPROVE_OPTION) {
+            File arquivoSelecionado = fc.getSelectedFile();
+            
+            if (arquivoSelecionado != null) {
+                try {
+                    // Extrai os bytes da imagem para salvar no banco depois
+                    java.nio.file.Path path = arquivoSelecionado.toPath();
+                    this.imagemSelecionada = java.nio.file.Files.readAllBytes(path);
+
+                    // Mostra na tela (seu código original)
+                    ImageIcon image = new ImageIcon(arquivoSelecionado.getAbsolutePath());
+                    Image nova = image.getImage().getScaledInstance(lblFoto.getWidth(), lblFoto.getHeight(), Image.SCALE_SMOOTH);
+                    lblFoto.setText("");
+                    lblFoto.setIcon(new ImageIcon(nova));
+                    
+                    lblAlterarImagem.setText("Imagem carregada! Clique para alterar.");
+                    
+                } catch (Exception e) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Erro ao carregar a imagem: " + e.getMessage());
+                }
+            }
+        }
+    }
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(EditarSemente.class.getName());
 
@@ -150,22 +186,24 @@ public class EditarSemente extends javax.swing.JDialog {
     private void initComponents() {
 
         pnlBackground = new javax.swing.JPanel();
-        lblNovoUsuario = new javax.swing.JLabel();
+        lblEditarSemente = new javax.swing.JLabel();
         pnlLinhaDecorativa = new javax.swing.JPanel();
         lblNome = new javax.swing.JLabel();
         txtNome = new javax.swing.JTextField();
-        lblCpf = new javax.swing.JLabel();
+        lblEspecie = new javax.swing.JLabel();
         txtEspecie = new javax.swing.JTextField();
-        lblEmail = new javax.swing.JLabel();
+        lblQuantidade = new javax.swing.JLabel();
         txtQuantidade = new javax.swing.JTextField();
-        lblNivelAcesso = new javax.swing.JLabel();
+        lblViabilidade = new javax.swing.JLabel();
         cmbViabilidade = new javax.swing.JComboBox<>();
-        lblLogin = new javax.swing.JLabel();
+        lblColeta = new javax.swing.JLabel();
         txtDataColeta = new javax.swing.JTextField();
         btnNovo = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
         txtOrigem = new javax.swing.JTextField();
-        lblLogin1 = new javax.swing.JLabel();
+        lblOrigem = new javax.swing.JLabel();
+        lblFoto = new javax.swing.JLabel();
+        lblAlterarImagem = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(460, 316));
@@ -173,13 +211,14 @@ public class EditarSemente extends javax.swing.JDialog {
         pnlBackground.setBackground(new java.awt.Color(10, 10, 10));
         pnlBackground.setForeground(new java.awt.Color(212, 175, 55));
         pnlBackground.setMinimumSize(new java.awt.Dimension(460, 316));
+        pnlBackground.setPreferredSize(new java.awt.Dimension(520, 589));
 
-        lblNovoUsuario.setBackground(new java.awt.Color(10, 10, 10));
-        lblNovoUsuario.setForeground(new java.awt.Color(212, 175, 55));
-        lblNovoUsuario.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        lblNovoUsuario.setText("Editar Semente");
-        lblNovoUsuario.setToolTipText("");
-        lblNovoUsuario.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
+        lblEditarSemente.setBackground(new java.awt.Color(10, 10, 10));
+        lblEditarSemente.setForeground(new java.awt.Color(212, 175, 55));
+        lblEditarSemente.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblEditarSemente.setText("Editar Semente");
+        lblEditarSemente.setToolTipText("");
+        lblEditarSemente.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
 
         pnlLinhaDecorativa.setBackground(new java.awt.Color(217, 175, 55));
         pnlLinhaDecorativa.setMinimumSize(new java.awt.Dimension(80, 10));
@@ -202,6 +241,7 @@ public class EditarSemente extends javax.swing.JDialog {
 
         txtNome.setBackground(new java.awt.Color(10, 10, 10));
         txtNome.setForeground(new java.awt.Color(106, 78, 28));
+        txtNome.setText("Ex.: Sementes Cattleya labiata");
         txtNome.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtNome.setMinimumSize(new java.awt.Dimension(64, 26));
         txtNome.setPreferredSize(new java.awt.Dimension(70, 26));
@@ -214,12 +254,13 @@ public class EditarSemente extends javax.swing.JDialog {
             }
         });
 
-        lblCpf.setBackground(new java.awt.Color(10, 10, 10));
-        lblCpf.setForeground(new java.awt.Color(212, 175, 55));
-        lblCpf.setText("Espécie");
+        lblEspecie.setBackground(new java.awt.Color(10, 10, 10));
+        lblEspecie.setForeground(new java.awt.Color(212, 175, 55));
+        lblEspecie.setText("Espécie:");
 
         txtEspecie.setBackground(new java.awt.Color(10, 10, 10));
         txtEspecie.setForeground(new java.awt.Color(106, 78, 28));
+        txtEspecie.setText("Ex.: Cattleya labiata");
         txtEspecie.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtEspecie.setMinimumSize(new java.awt.Dimension(64, 26));
         txtEspecie.setPreferredSize(new java.awt.Dimension(70, 26));
@@ -232,12 +273,13 @@ public class EditarSemente extends javax.swing.JDialog {
             }
         });
 
-        lblEmail.setBackground(new java.awt.Color(10, 10, 10));
-        lblEmail.setForeground(new java.awt.Color(212, 175, 55));
-        lblEmail.setText("Quantidade");
+        lblQuantidade.setBackground(new java.awt.Color(10, 10, 10));
+        lblQuantidade.setForeground(new java.awt.Color(212, 175, 55));
+        lblQuantidade.setText("Quantidade:");
 
         txtQuantidade.setBackground(new java.awt.Color(10, 10, 10));
         txtQuantidade.setForeground(new java.awt.Color(106, 78, 28));
+        txtQuantidade.setText("Ex.: 10");
         txtQuantidade.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtQuantidade.setMinimumSize(new java.awt.Dimension(64, 26));
         txtQuantidade.setPreferredSize(new java.awt.Dimension(70, 26));
@@ -250,21 +292,22 @@ public class EditarSemente extends javax.swing.JDialog {
             }
         });
 
-        lblNivelAcesso.setBackground(new java.awt.Color(10, 10, 10));
-        lblNivelAcesso.setForeground(new java.awt.Color(212, 175, 55));
-        lblNivelAcesso.setText("Viabilidade");
+        lblViabilidade.setBackground(new java.awt.Color(10, 10, 10));
+        lblViabilidade.setForeground(new java.awt.Color(212, 175, 55));
+        lblViabilidade.setText("Viabilidade:");
 
         cmbViabilidade.setBackground(new java.awt.Color(10, 10, 10));
         cmbViabilidade.setForeground(new java.awt.Color(106, 78, 28));
         cmbViabilidade.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Alta", "Média", "Baixa" }));
         cmbViabilidade.addItemListener(this::cmbViabilidadeItemStateChanged);
 
-        lblLogin.setBackground(new java.awt.Color(10, 10, 10));
-        lblLogin.setForeground(new java.awt.Color(212, 175, 55));
-        lblLogin.setText("Data de Coleta");
+        lblColeta.setBackground(new java.awt.Color(10, 10, 10));
+        lblColeta.setForeground(new java.awt.Color(212, 175, 55));
+        lblColeta.setText("Data de Coleta:");
 
         txtDataColeta.setBackground(new java.awt.Color(10, 10, 10));
         txtDataColeta.setForeground(new java.awt.Color(106, 78, 28));
+        txtDataColeta.setText("Ex.: 10/02/2026");
         txtDataColeta.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtDataColeta.setMinimumSize(new java.awt.Dimension(64, 26));
         txtDataColeta.setPreferredSize(new java.awt.Dimension(70, 26));
@@ -296,6 +339,7 @@ public class EditarSemente extends javax.swing.JDialog {
 
         txtOrigem.setBackground(new java.awt.Color(10, 10, 10));
         txtOrigem.setForeground(new java.awt.Color(106, 78, 28));
+        txtOrigem.setText("Ex: Estufa 1");
         txtOrigem.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtOrigem.setMinimumSize(new java.awt.Dimension(64, 26));
         txtOrigem.setPreferredSize(new java.awt.Dimension(70, 26));
@@ -308,91 +352,106 @@ public class EditarSemente extends javax.swing.JDialog {
             }
         });
 
-        lblLogin1.setBackground(new java.awt.Color(10, 10, 10));
-        lblLogin1.setForeground(new java.awt.Color(212, 175, 55));
-        lblLogin1.setText("Origem");
+        lblOrigem.setBackground(new java.awt.Color(10, 10, 10));
+        lblOrigem.setForeground(new java.awt.Color(212, 175, 55));
+        lblOrigem.setText("Origem:");
+
+        lblFoto.setBackground(new java.awt.Color(10, 10, 10));
+        lblFoto.setForeground(new java.awt.Color(212, 175, 55));
+        lblFoto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblFoto.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        lblFoto.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lblFoto.setPreferredSize(new java.awt.Dimension(237, 2));
+        lblFoto.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblFotoMouseClicked(evt);
+            }
+        });
+
+        lblAlterarImagem.setBackground(new java.awt.Color(10, 10, 10));
+        lblAlterarImagem.setForeground(new java.awt.Color(212, 175, 55));
+        lblAlterarImagem.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblAlterarImagem.setText("Clique no campo acima para adicionar ou alterar a foto");
 
         javax.swing.GroupLayout pnlBackgroundLayout = new javax.swing.GroupLayout(pnlBackground);
         pnlBackground.setLayout(pnlBackgroundLayout);
         pnlBackgroundLayout.setHorizontalGroup(
             pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                        .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                            .addGap(65, 65, 65)
-                            .addComponent(lblNome)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                            .addGap(25, 25, 25)
-                            .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(lblNovoUsuario)
-                                .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                        .addGap(50, 50, 50)
-                        .addComponent(lblCpf)
-                        .addGap(18, 18, 18)
-                        .addComponent(txtEspecie, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackgroundLayout.createSequentialGroup()
-                        .addGap(10, 10, 10)
-                        .addComponent(lblNivelAcesso)
-                        .addGap(15, 15, 15)
-                        .addComponent(cmbViabilidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(32, 32, 32)
-                        .addComponent(btnNovo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                        .addGap(33, 33, 33)
-                        .addComponent(lblEmail)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(txtQuantidade, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                        .addGap(24, 24, 24)
-                        .addComponent(lblLogin)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtDataColeta, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                        .addGap(49, 49, 49)
-                        .addComponent(lblLogin1)
-                        .addGap(18, 18, 18)
-                        .addComponent(txtOrigem, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(68, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackgroundLayout.createSequentialGroup()
+                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlBackgroundLayout.createSequentialGroup()
+                        .addGap(34, 34, 34)
+                        .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addComponent(lblColeta)
+                                .addComponent(lblQuantidade)
+                                .addComponent(lblEspecie)
+                                .addComponent(lblOrigem)
+                                .addComponent(lblViabilidade))
+                            .addComponent(lblEditarSemente))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlBackgroundLayout.createSequentialGroup()
+                        .addGap(104, 104, 104)
+                        .addComponent(lblNome)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(pnlBackgroundLayout.createSequentialGroup()
+                                .addComponent(cmbViabilidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(btnNovo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(txtOrigem, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtDataColeta, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtQuantidade, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtEspecie, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addGroup(pnlBackgroundLayout.createSequentialGroup()
+                                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblAlterarImagem, javax.swing.GroupLayout.PREFERRED_SIZE, 313, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, 313, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblFoto, javax.swing.GroupLayout.PREFERRED_SIZE, 313, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(0, 0, Short.MAX_VALUE)))))
+                .addGap(133, 133, 133))
         );
         pnlBackgroundLayout.setVerticalGroup(
             pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblNovoUsuario)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(12, 12, 12)
+                .addComponent(lblEditarSemente)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(23, 23, 23)
+                .addGap(26, 26, 26)
+                .addComponent(lblFoto, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblAlterarImagem)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblNome))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtEspecie, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblCpf))
+                    .addComponent(lblEspecie))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtQuantidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblEmail))
+                    .addComponent(lblQuantidade))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtDataColeta, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblLogin))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 9, Short.MAX_VALUE)
+                    .addComponent(lblColeta))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtOrigem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblLogin1))
-                .addGap(18, 18, 18)
-                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(cmbViabilidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblNivelAcesso)
-                    .addComponent(btnNovo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblOrigem))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblViabilidade)
+                    .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(cmbViabilidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnNovo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(49, 49, 49))
         );
 
@@ -401,93 +460,65 @@ public class EditarSemente extends javax.swing.JDialog {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(pnlBackground, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pnlBackground, javax.swing.GroupLayout.PREFERRED_SIZE, 521, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(pnlBackground, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(pnlBackground, javax.swing.GroupLayout.DEFAULT_SIZE, 580, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * Remove o placeholder do campo Nome e ajusta a cor da fonte para edição.
-     * @param evt Evento de foco.
-     */
     private void txtNomeFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNomeFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
-        if (txtNome.getText().equals("Ex.: João da Silva")) {
+        if (txtNome.getText().equals("Ex.: Sementes Cattleya labiata")) {
             txtNome.setText("");
             txtNome.setForeground(new java.awt.Color(212, 175, 55));
         }
     }//GEN-LAST:event_txtNomeFocusGained
 
-    /**
-     * Restaura o placeholder do campo Nome caso o utilizador deixe-o vazio.
-     * @param evt Evento de foco.
-     */
     private void txtNomeFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNomeFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtNome.getText().isEmpty()) {
             txtNome.setForeground(new java.awt.Color(106, 78, 28));
-            txtNome.setText("Ex.: João da Silva");
+            txtNome.setText("Ex.: Sementes Cattleya labiata");
         }
     }//GEN-LAST:event_txtNomeFocusLost
 
-    /**
-     * Remove o placeholder do campo Espécie e ajusta a cor para edição.
-     * @param evt Evento de foco.
-     */
     private void txtEspecieFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEspecieFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
-        if (txtEspecie.getText().equals("Ex.: 12312312312")) {
+        if (txtEspecie.getText().equals("Ex.: Cattleya labiata")) {
             txtEspecie.setText("");
             txtEspecie.setForeground(new java.awt.Color(212, 175, 55));
         }
     }//GEN-LAST:event_txtEspecieFocusGained
 
-    /**
-     * Restaura o placeholder do campo Espécie.
-     * @param evt Evento de foco.
-     */
     private void txtEspecieFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEspecieFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtEspecie.getText().isEmpty()) {
             txtEspecie.setForeground(new java.awt.Color(106, 78, 28));
-            txtEspecie.setText("Ex.: 12312312312");
+            txtEspecie.setText("Ex.: Cattleya labiata");
         }
     }//GEN-LAST:event_txtEspecieFocusLost
 
-    /**
-     * Remove o placeholder do campo Quantidade.
-     * @param evt Evento de foco.
-     */
     private void txtQuantidadeFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtQuantidadeFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
-        if (txtQuantidade.getText().equals("Ex.: joao.silva@dominio.com")) {
+        if (txtQuantidade.getText().equals("Ex.: 10")) {
             txtQuantidade.setText("");
             txtQuantidade.setForeground(new java.awt.Color(212, 175, 55));
         }
     }//GEN-LAST:event_txtQuantidadeFocusGained
 
-    /**
-     * Restaura o placeholder numérico do campo Quantidade.
-     * @param evt Evento de foco.
-     */
     private void txtQuantidadeFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtQuantidadeFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtQuantidade.getText().isEmpty()) {
             txtQuantidade.setForeground(new java.awt.Color(106, 78, 28));
-            txtQuantidade.setText("Ex.: joao.silva@dominio.com");
+            txtQuantidade.setText("Ex.: 10");
         }
     }//GEN-LAST:event_txtQuantidadeFocusLost
 
-    /**
-     * Modifica a cor do texto da caixa de Viabilidade quando uma nova opção válida é selecionada.
-     * @param evt Evento de mudança de estado.
-     */
     private void cmbViabilidadeItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbViabilidadeItemStateChanged
         if(cmbViabilidade.toString().equals("Selecione")){
             cmbViabilidade.setForeground(new java.awt.Color(106, 78, 28));
@@ -497,96 +528,84 @@ public class EditarSemente extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_cmbViabilidadeItemStateChanged
 
-    /**
-     * Remove o placeholder de formatação de data do campo correspondente.
-     * @param evt Evento de foco.
-     */
     private void txtDataColetaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtDataColetaFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
-        if (txtDataColeta.getText().equals("Ex.: joao.silva")) {
+        if (txtDataColeta.getText().equals("Ex.: 10/02/2026")) {
             txtDataColeta.setText("");
             txtDataColeta.setForeground(new java.awt.Color(212, 175, 55));
         }
     }//GEN-LAST:event_txtDataColetaFocusGained
 
-    /**
-     * Restaura a dica visual de formato de data se o campo ficar vazio.
-     * @param evt Evento de foco.
-     */
     private void txtDataColetaFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtDataColetaFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
         if (txtDataColeta.getText().isEmpty()) {
             txtDataColeta.setForeground(new java.awt.Color(106, 78, 28));
-            txtDataColeta.setText("Ex.: joao.silva");
+            txtDataColeta.setText("Ex.: 10/02/2026");
         }
     }//GEN-LAST:event_txtDataColetaFocusLost
 
-    /**
-     * Executa a atualização dos dados da semente no banco de dados.
-     * <p>
-     * Coleta os textos editados pelo usuário na interface, converte as strings para os tipos 
-     * corretos (Integer para quantidade, LocalDate para a data) e aciona o 
-     * {@link Controller.SementeController#atualizarSemente} passando o {@code idSementeEdicao} 
-     * associado a este registro para a instrução UPDATE de SQL. 
-     * Após o sucesso, encerra e descarta a janela.
-     * </p>
-     *
-     * @param evt Evento de clique do botão "Salvar".
-     */
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
-    try {
+        try {
+            // 1. Coleta os dados digitados
             String nome = txtNome.getText();
             String especie = txtEspecie.getText();
-            Integer quantidade = Integer.parseInt(txtQuantidade.getText());
-            
-            java.time.format.DateTimeFormatter formatador = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
-            java.time.LocalDate dataColeta = java.time.LocalDate.parse(txtDataColeta.getText(), formatador);
-            
+            String qtdStr = txtQuantidade.getText();
+            String dataStr = txtDataColeta.getText();
             String origem = txtOrigem.getText();
             String viabilidade = cmbViabilidade.getSelectedItem().toString();
 
-            // Manda o Controller atualizar
-            Controller.SementeController controller = new Controller.SementeController();
-            controller.atualizarSemente(idSementeEdicao, nome, especie, quantidade, dataColeta, origem, viabilidade);
+            // 2. Validação para evitar placeholders ou campos vazios
+            if (nome.startsWith("Ex.:") || qtdStr.isEmpty() || dataStr.startsWith("Ex.:")) {
+                throw new Exception("Por favor, preencha todos os dados corretamente.");
+            }
 
-            javax.swing.JOptionPane.showMessageDialog(this, "Estoque de sementes atualizado com sucesso!");
+            // 3. Converte a String para Número e a String para Data (LocalDate)
+            Integer quantidade = Integer.parseInt(qtdStr);
+            java.time.format.DateTimeFormatter formatador = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            java.time.LocalDate dataColeta = java.time.LocalDate.parse(dataStr, formatador);
+
+            // 4. Salva no Banco de Dados
+            Controller.SementeController controller = new Controller.SementeController();
+            controller.cadastrarSemente(nome, especie, quantidade, dataColeta, origem, viabilidade, imagemSelecionada);
+
+            javax.swing.JOptionPane.showMessageDialog(this, "Semente cadastrada com sucesso no estoque!");
             this.dispose();
 
+        } catch (NumberFormatException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "A quantidade deve ser um número inteiro.", "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+        } catch (java.time.format.DateTimeParseException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Data inválida! Use o formato DD/MM/AAAA", "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
         } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao atualizar: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage(), "Erro ao cadastrar", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnNovoActionPerformed
 
-    /**
-     * Interrompe e descarta a edição atual do registro.
-     * Solicita confirmação ao usuário e fecha o formulário em caso afirmativo.
-     *
-     * @param evt Evento de clique do botão "Cancelar".
-     */
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         // TODO add your handling code here:
         int confirmacao = 0;
-        confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente cancelar a edição?\nObs.: Os dados inseridos nesta tela serão perdidos!");
+        confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente cancelar o cadastro?\nObs.: Os dados inseridos nesta tela serão perdidos!");
         if(confirmacao == JOptionPane.YES_OPTION){
-            this.dispose();            
+            this.dispose();
         }
     }//GEN-LAST:event_btnCancelarActionPerformed
 
-    /**
-     * Remove o placeholder de localização do campo de Origem.
-     * @param evt Evento de foco.
-     */
     private void txtOrigemFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtOrigemFocusGained
-        // TODO add your handling code here:
+        if (txtOrigem.getText().equals("Ex: Estufa 1")) {
+            txtOrigem.setText("");
+            txtOrigem.setForeground(new java.awt.Color(212, 175, 55));
+        }
     }//GEN-LAST:event_txtOrigemFocusGained
 
-    /**
-     * Restaura o placeholder de localização no campo de Origem.
-     * @param evt Evento de foco.
-     */
     private void txtOrigemFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtOrigemFocusLost
-        // TODO add your handling code here:
+        if (txtOrigem.getText().isEmpty()) {
+            txtOrigem.setForeground(new java.awt.Color(106, 78, 28));
+            txtOrigem.setText("Ex: Estufa 1");
+        }
     }//GEN-LAST:event_txtOrigemFocusLost
+
+    private void lblFotoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblFotoMouseClicked
+        getFoto();
+    }//GEN-LAST:event_lblFotoMouseClicked
 
     /**
      * Ponto de entrada local para testar a janela de forma isolada do restante do sistema.
@@ -632,13 +651,15 @@ public class EditarSemente extends javax.swing.JDialog {
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnNovo;
     private javax.swing.JComboBox<String> cmbViabilidade;
-    private javax.swing.JLabel lblCpf;
-    private javax.swing.JLabel lblEmail;
-    private javax.swing.JLabel lblLogin;
-    private javax.swing.JLabel lblLogin1;
-    private javax.swing.JLabel lblNivelAcesso;
+    private javax.swing.JLabel lblAlterarImagem;
+    private javax.swing.JLabel lblColeta;
+    private javax.swing.JLabel lblEditarSemente;
+    private javax.swing.JLabel lblEspecie;
+    private javax.swing.JLabel lblFoto;
     private javax.swing.JLabel lblNome;
-    private javax.swing.JLabel lblNovoUsuario;
+    private javax.swing.JLabel lblOrigem;
+    private javax.swing.JLabel lblQuantidade;
+    private javax.swing.JLabel lblViabilidade;
     private javax.swing.JPanel pnlBackground;
     private javax.swing.JPanel pnlLinhaDecorativa;
     private javax.swing.JTextField txtDataColeta;

@@ -54,7 +54,7 @@ public class NovaSemente extends javax.swing.JDialog {
             Font fonteTextField = fonteMSBase.deriveFont(Font.BOLD, 13f);
             
             // 4. Aplica aos seus JLabels (substitua pelos nomes reais das suas variáveis)
-            lblNovoUsuario.setFont(fonteTitulomain);
+            lblNovaSemente.setFont(fonteTitulomain);
             
             lblNome.setFont(fonteLabel);
             txtNome.setFont(fonteTextField);
@@ -142,7 +142,7 @@ public class NovaSemente extends javax.swing.JDialog {
 
         jLabel1 = new javax.swing.JLabel();
         pnlBackground = new javax.swing.JPanel();
-        lblNovoUsuario = new javax.swing.JLabel();
+        lblNovaSemente = new javax.swing.JLabel();
         pnlLinhaDecorativa = new javax.swing.JPanel();
         lblNome = new javax.swing.JLabel();
         txtNome = new javax.swing.JTextField();
@@ -171,12 +171,12 @@ public class NovaSemente extends javax.swing.JDialog {
         pnlBackground.setMinimumSize(new java.awt.Dimension(460, 316));
         pnlBackground.setPreferredSize(new java.awt.Dimension(520, 589));
 
-        lblNovoUsuario.setBackground(new java.awt.Color(10, 10, 10));
-        lblNovoUsuario.setForeground(new java.awt.Color(212, 175, 55));
-        lblNovoUsuario.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        lblNovoUsuario.setText("Nova Semente");
-        lblNovoUsuario.setToolTipText("");
-        lblNovoUsuario.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
+        lblNovaSemente.setBackground(new java.awt.Color(10, 10, 10));
+        lblNovaSemente.setForeground(new java.awt.Color(212, 175, 55));
+        lblNovaSemente.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblNovaSemente.setText("Nova Semente");
+        lblNovaSemente.setToolTipText("");
+        lblNovaSemente.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
 
         pnlLinhaDecorativa.setBackground(new java.awt.Color(217, 175, 55));
         pnlLinhaDecorativa.setMinimumSize(new java.awt.Dimension(80, 10));
@@ -347,7 +347,7 @@ public class NovaSemente extends javax.swing.JDialog {
                                 .addComponent(lblEspecie)
                                 .addComponent(lblOrigem)
                                 .addComponent(lblViabilidade))
-                            .addComponent(lblNovoUsuario))
+                            .addComponent(lblNovaSemente))
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlBackgroundLayout.createSequentialGroup()
                         .addGap(104, 104, 104)
@@ -376,14 +376,14 @@ public class NovaSemente extends javax.swing.JDialog {
             pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlBackgroundLayout.createSequentialGroup()
                 .addGap(12, 12, 12)
-                .addComponent(lblNovoUsuario)
+                .addComponent(lblNovaSemente)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(26, 26, 26)
                 .addComponent(lblFoto, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblAlterarImagem)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblNome))
@@ -703,7 +703,7 @@ public class NovaSemente extends javax.swing.JDialog {
     private javax.swing.JLabel lblEspecie;
     private javax.swing.JLabel lblFoto;
     private javax.swing.JLabel lblNome;
-    private javax.swing.JLabel lblNovoUsuario;
+    private javax.swing.JLabel lblNovaSemente;
     private javax.swing.JLabel lblOrigem;
     private javax.swing.JLabel lblQuantidade;
     private javax.swing.JLabel lblViabilidade;
