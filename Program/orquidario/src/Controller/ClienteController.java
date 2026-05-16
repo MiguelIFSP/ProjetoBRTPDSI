@@ -140,7 +140,7 @@ public class ClienteController {
      * @param id O identificador único (ID) do cliente que será removido.
      * @throws Exception Se o ID fornecido for nulo ou inválido.
      */
-    public void excluirCliente(Integer id) throws Exception {
+    public void excluirCliente(String id) throws Exception {
         if (id == null) {
             throw new Exception("ID inválido.");
         }

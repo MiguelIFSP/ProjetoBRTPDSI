@@ -636,6 +636,7 @@ public class Clientes extends javax.swing.JFrame {
      * * @param evt Evento de ação do botão "Excluir".
      */
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
+        /**
         javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblClientes.getModel();
         Controller.ClienteController controller = new Controller.ClienteController();
         boolean apagouAlguem = false;
@@ -664,6 +665,7 @@ public class Clientes extends javax.swing.JFrame {
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Erro ao excluir: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
+        * */
     }//GEN-LAST:event_btnExcluirActionPerformed
 
     /**
@@ -675,7 +677,8 @@ public class Clientes extends javax.swing.JFrame {
      * * @param evt Evento de ação do botão "Editar".
      */
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
-    javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblClientes.getModel();
+    /**
+        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblClientes.getModel();
         Controller.ClienteController controller = new Controller.ClienteController();
         String emailSelecionado = null;
 
@@ -707,6 +710,7 @@ public class Clientes extends javax.swing.JFrame {
         } else {
              javax.swing.JOptionPane.showMessageDialog(this, "Selecione um usuário na caixa para editar.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
         }
+        * */
     }//GEN-LAST:event_btnEditarActionPerformed
 
     /**
