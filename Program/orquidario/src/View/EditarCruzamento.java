@@ -132,8 +132,12 @@ public class EditarCruzamento extends javax.swing.JDialog {
         try {
             Controller.SementeController sementeController = new Controller.SementeController();
             java.util.List<model.Semente> sementes = sementeController.listarSementes();
+            
             cmbPlanta1.removeAllItems();
             cmbPlanta2.removeAllItems();
+
+            cmbPlanta1.addItem("Selecione uma planta...");
+            cmbPlanta2.addItem("Selecione uma planta...");
 
             for (model.Semente s : sementes) {
                 cmbPlanta1.addItem(s.getNome());
@@ -609,44 +613,88 @@ public class EditarCruzamento extends javax.swing.JDialog {
 
     private void cmbPlanta2ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbPlanta2ItemStateChanged
         if (evt.getStateChange() == java.awt.event.ItemEvent.SELECTED) {
+            if (cmbPlanta2.getSelectedItem() == null) return; // Segurança extra
+            
             String selecionada = cmbPlanta2.getSelectedItem().toString();
             if (!selecionada.equals("Selecione uma planta...")) {
                 try {
                     Controller.SementeController semController = new Controller.SementeController();
                     model.Semente s = semController.buscarPorNome(selecionada).get(0);
 
-                    // PREENCHIMENTO AUTOMÁTICO
+                    // PREENCHIMENTO AUTOMÁTICO (Textos)
                     txtEspecie2.setText(s.getEspecie());
-                    txtViabilidade2.setText(s.getViabilidade()); // puxa a viabilidade do banco
-
-                    // Ajusta a cor para o dourado do sistema
+                    txtViabilidade2.setText(s.getViabilidade());
                     txtEspecie2.setForeground(new java.awt.Color(212, 175, 55));
                     txtViabilidade2.setForeground(new java.awt.Color(212, 175, 55));
+
+                    // --- CARREGAMENTO DA IMAGEM ---
+                    if (s.getFoto() != null) {
+                        javax.swing.ImageIcon image = new javax.swing.ImageIcon(s.getFoto());
+                        
+                        // Garante que o tamanho não seja 0 durante a inicialização da tela
+                        int w = lblFoto2.getWidth() > 0 ? lblFoto2.getWidth() : 237;
+                        int h = lblFoto2.getHeight() > 0 ? lblFoto2.getHeight() : 237;
+                        
+                        java.awt.Image nova = image.getImage().getScaledInstance(w, h, java.awt.Image.SCALE_SMOOTH);
+                        
+                        lblFoto2.setText(""); 
+                        lblFoto2.setIcon(new javax.swing.ImageIcon(nova)); 
+                    } else {
+                        lblFoto2.setIcon(null);
+                        lblFoto2.setText("Sem foto cadastrada");
+                    }
                 } catch (Exception e) {
-                    System.err.println("Erro ao auto-preencher: " + e.getMessage());
+                    System.err.println("Erro ao auto-preencher planta 2: " + e.getMessage());
                 }
+            } else {
+                txtEspecie2.setText("");
+                txtViabilidade2.setText("");
+                lblFoto2.setIcon(null);
+                lblFoto2.setText("");
             }
         }
     }//GEN-LAST:event_cmbPlanta2ItemStateChanged
 
     private void cmbPlanta1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbPlanta1ItemStateChanged
         if (evt.getStateChange() == java.awt.event.ItemEvent.SELECTED) {
+            if (cmbPlanta1.getSelectedItem() == null) return; // Segurança extra
+            
             String selecionada = cmbPlanta1.getSelectedItem().toString();
             if (!selecionada.equals("Selecione uma planta...")) {
                 try {
                     Controller.SementeController semController = new Controller.SementeController();
                     model.Semente s = semController.buscarPorNome(selecionada).get(0);
 
-                    // PREENCHIMENTO AUTOMÁTICO
+                    // PREENCHIMENTO AUTOMÁTICO (Textos)
                     txtEspecie1.setText(s.getEspecie());
-                    txtViabilidade1.setText(s.getViabilidade()); // Puxa a viabilidade do banco!
-
-                    // Ajusta a cor para o dourado do sistema
+                    txtViabilidade1.setText(s.getViabilidade());
                     txtEspecie1.setForeground(new java.awt.Color(212, 175, 55));
                     txtViabilidade1.setForeground(new java.awt.Color(212, 175, 55));
+
+                    // --- CARREGAMENTO DA IMAGEM ---
+                    if (s.getFoto() != null) {
+                        javax.swing.ImageIcon image = new javax.swing.ImageIcon(s.getFoto());
+                        
+                        // Garante que o tamanho não seja 0 durante a inicialização da tela
+                        int w = lblFoto1.getWidth() > 0 ? lblFoto1.getWidth() : 237;
+                        int h = lblFoto1.getHeight() > 0 ? lblFoto1.getHeight() : 237;
+                        
+                        java.awt.Image nova = image.getImage().getScaledInstance(w, h, java.awt.Image.SCALE_SMOOTH);
+                        
+                        lblFoto1.setText(""); 
+                        lblFoto1.setIcon(new javax.swing.ImageIcon(nova)); 
+                    } else {
+                        lblFoto1.setIcon(null);
+                        lblFoto1.setText("Sem foto cadastrada");
+                    }
                 } catch (Exception e) {
-                    System.err.println("Erro ao auto-preencher: " + e.getMessage());
+                    System.err.println("Erro ao auto-preencher planta 1: " + e.getMessage());
                 }
+            } else {
+                txtEspecie1.setText("");
+                txtViabilidade1.setText("");
+                lblFoto1.setIcon(null);
+                lblFoto1.setText("");
             }
         }
     }//GEN-LAST:event_cmbPlanta1ItemStateChanged
