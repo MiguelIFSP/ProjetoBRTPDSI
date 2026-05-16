@@ -15,7 +15,6 @@ import static org.junit.Assert.*;
  * Realiza operações de CRUD e controle de estoque de sementes no banco de dados.
  * author Miguel
  */
-
 public class SementeControllerTest {
     
     public SementeControllerTest() {
@@ -34,9 +33,11 @@ public class SementeControllerTest {
         LocalDate dataColeta = LocalDate.now();
         String origem = "Laboratório Central";
         String viabilidade = "80%";
+        byte[] foto = null; // Adicionado para cobrir o novo parâmetro de imagem
         
         SementeController instance = new SementeController();
-        instance.cadastrarSemente(nome, especie, quantidade, dataColeta, origem, viabilidade);
+        // Adicionado a variável 'foto' no final
+        instance.cadastrarSemente(nome, especie, quantidade, dataColeta, origem, viabilidade, foto);
     }
 
     /**
@@ -129,7 +130,8 @@ public class SementeControllerTest {
         SementeController instance = new SementeController();
         
         String nomeTemp = "Semente Para Deletar " + System.currentTimeMillis();
-        instance.cadastrarSemente(nomeTemp, "Especie Teste", 10, LocalDate.now(), "Local", "100%");
+        // Adicionado 'null' no final para o parâmetro de foto
+        instance.cadastrarSemente(nomeTemp, "Especie Teste", 10, LocalDate.now(), "Local", "100%", null);
         
         instance.excluirPorNome(nomeTemp);
     }
