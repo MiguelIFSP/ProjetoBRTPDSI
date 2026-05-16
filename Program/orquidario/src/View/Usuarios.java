@@ -123,7 +123,7 @@ public class Usuarios extends javax.swing.JFrame {
         initComponents();
         
         //Desabilitando visualização de componentes ainda não implementados
-        btnClientes.setVisible(false);
+        
         btnCultivos.setVisible(false);
         btnRelatoritos.setVisible(false);
         
@@ -322,6 +322,7 @@ public class Usuarios extends javax.swing.JFrame {
         btnClientes.setMaximumSize(new java.awt.Dimension(150, 40));
         btnClientes.setMinimumSize(new java.awt.Dimension(150, 30));
         btnClientes.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnClientes.addActionListener(this::btnClientesActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.insets = new java.awt.Insets(0, 10, 0, 10);
         pnlBotoes.add(btnClientes, gridBagConstraints);
@@ -760,6 +761,15 @@ public class Usuarios extends javax.swing.JFrame {
             txtBarraPesquisa.setText("Pesquise por nome ou e-mail");
         }
     }//GEN-LAST:event_txtBarraPesquisaFocusLost
+
+    private void btnClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClientesActionPerformed
+        View.Clientes telaClientes = new View.Clientes();
+        telaClientes.setLocationRelativeTo(null); // Centraliza na tela
+        telaClientes.setVisible(true);
+        
+        
+        this.dispose();
+    }//GEN-LAST:event_btnClientesActionPerformed
 
     /**
      * Ponto de entrada da aplicação para o módulo de utilizadores.
