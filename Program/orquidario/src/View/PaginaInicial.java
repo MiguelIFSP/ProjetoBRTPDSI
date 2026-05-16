@@ -81,7 +81,6 @@ public class PaginaInicial extends javax.swing.JFrame {
         aplicarFonteCustomizada();
         getContentPane().setBackground(Color.decode("#0a0a0a"));
         
-        pnlBtnClientes.setVisible(false);
         pnlBtnCultivos.setVisible(false);
         pnlBtnRelatorios.setVisible(false);
     }
