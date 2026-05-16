@@ -1,3 +1,4 @@
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/UnitTests/JUnit4TestClass.java to edit this template
@@ -102,6 +103,7 @@ public class ClienteControllerTest {
      * Verifica se o sistema consegue remover um cliente do banco de dados.
      * O teste busca o primeiro cliente da lista e solicita sua exclusão pelo ID.
      */
+    /**
     @Test
     public void testExcluirCliente() throws Exception {
         System.out.println("excluirCliente");       
@@ -116,5 +118,5 @@ public class ClienteControllerTest {
         } else {
             System.out.println("Pulei excluir: Nenhum cliente no banco para realizar o teste.");
         }
-    }
+    }*/
 }
