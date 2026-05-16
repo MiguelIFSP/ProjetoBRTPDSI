@@ -205,9 +205,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
         txtViabilidade2 = new javax.swing.JTextField();
         txtViabilidade1 = new javax.swing.JTextField();
         lblFoto1 = new javax.swing.JLabel();
-        lblAlterarImagem1 = new javax.swing.JLabel();
         lblFoto2 = new javax.swing.JLabel();
-        lblAlterarImagem2 = new javax.swing.JLabel();
         btnSalvar = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
 
@@ -342,6 +340,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
         lblFoto1.setForeground(new java.awt.Color(212, 175, 55));
         lblFoto1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblFoto1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        lblFoto1.setEnabled(false);
         lblFoto1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         lblFoto1.setPreferredSize(new java.awt.Dimension(237, 2));
         lblFoto1.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -350,15 +349,11 @@ public class NovoCruzamento extends javax.swing.JDialog {
             }
         });
 
-        lblAlterarImagem1.setBackground(new java.awt.Color(10, 10, 10));
-        lblAlterarImagem1.setForeground(new java.awt.Color(212, 175, 55));
-        lblAlterarImagem1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblAlterarImagem1.setText("Clique no campo acima para adicionar ou alterar a foto");
-
         lblFoto2.setBackground(new java.awt.Color(10, 10, 10));
         lblFoto2.setForeground(new java.awt.Color(212, 175, 55));
         lblFoto2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblFoto2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        lblFoto2.setEnabled(false);
         lblFoto2.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         lblFoto2.setPreferredSize(new java.awt.Dimension(237, 2));
         lblFoto2.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -366,11 +361,6 @@ public class NovoCruzamento extends javax.swing.JDialog {
                 lblFoto2MouseClicked(evt);
             }
         });
-
-        lblAlterarImagem2.setBackground(new java.awt.Color(10, 10, 10));
-        lblAlterarImagem2.setForeground(new java.awt.Color(212, 175, 55));
-        lblAlterarImagem2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblAlterarImagem2.setText("Clique no campo acima para adicionar ou alterar a foto");
 
         javax.swing.GroupLayout pnlMainLayout = new javax.swing.GroupLayout(pnlMain);
         pnlMain.setLayout(pnlMainLayout);
@@ -386,7 +376,6 @@ public class NovoCruzamento extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(cmbPlanta1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblAlterarImagem1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lblFoto1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(txtEspecie1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(txtViabilidade1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -403,8 +392,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(cmbPlanta2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblAlterarImagem2, javax.swing.GroupLayout.DEFAULT_SIZE, 313, Short.MAX_VALUE)
-                            .addComponent(lblFoto2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblFoto2, javax.swing.GroupLayout.DEFAULT_SIZE, 313, Short.MAX_VALUE)
                             .addComponent(txtEspecie2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(txtViabilidade2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(pnlMainLayout.createSequentialGroup()
@@ -420,9 +408,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
                     .addGroup(pnlMainLayout.createSequentialGroup()
                         .addGap(24, 24, 24)
                         .addComponent(lblFoto1, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblAlterarImagem1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGap(34, 34, 34)
                         .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(cmbPlanta1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lblNome1))
@@ -444,9 +430,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
                     .addGroup(pnlMainLayout.createSequentialGroup()
                         .addGap(24, 24, 24)
                         .addComponent(lblFoto2, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblAlterarImagem2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGap(34, 34, 34)
                         .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(lblNome2)
                             .addComponent(cmbPlanta2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -714,8 +698,6 @@ public class NovoCruzamento extends javax.swing.JDialog {
     private javax.swing.JButton btnSalvar;
     private javax.swing.JComboBox<String> cmbPlanta1;
     private javax.swing.JComboBox<String> cmbPlanta2;
-    private javax.swing.JLabel lblAlterarImagem1;
-    private javax.swing.JLabel lblAlterarImagem2;
     private javax.swing.JLabel lblEspecie1;
     private javax.swing.JLabel lblEspecie2;
     private javax.swing.JLabel lblFoto1;

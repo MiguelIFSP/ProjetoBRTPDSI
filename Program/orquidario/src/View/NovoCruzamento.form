@@ -162,7 +162,6 @@
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                           <Component id="cmbPlanta1" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblAlterarImagem1" alignment="0" max="32767" attributes="0"/>
                           <Component id="lblFoto1" alignment="0" max="32767" attributes="0"/>
                           <Component id="txtEspecie1" alignment="0" max="32767" attributes="0"/>
                           <Component id="txtViabilidade1" max="32767" attributes="0"/>
@@ -181,8 +180,7 @@
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" max="-2" attributes="0">
                                   <Component id="cmbPlanta2" alignment="0" min="-2" max="-2" attributes="0"/>
-                                  <Component id="lblAlterarImagem2" alignment="0" pref="313" max="32767" attributes="0"/>
-                                  <Component id="lblFoto2" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="lblFoto2" alignment="0" pref="313" max="32767" attributes="0"/>
                                   <Component id="txtEspecie2" alignment="0" max="32767" attributes="0"/>
                                   <Component id="txtViabilidade2" alignment="0" max="32767" attributes="0"/>
                               </Group>
@@ -204,9 +202,7 @@
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
                               <Component id="lblFoto1" min="-2" pref="237" max="-2" attributes="0"/>
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Component id="lblAlterarImagem1" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
                                   <Component id="cmbPlanta1" alignment="3" min="-2" max="-2" attributes="0"/>
                                   <Component id="lblNome1" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -235,9 +231,7 @@
                           <Group type="102" attributes="0">
                               <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
                               <Component id="lblFoto2" min="-2" pref="237" max="-2" attributes="0"/>
-                              <EmptySpace max="-2" attributes="0"/>
-                              <Component id="lblAlterarImagem2" min="-2" max="-2" attributes="0"/>
-                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
                                   <Component id="lblNome2" alignment="3" min="-2" max="-2" attributes="0"/>
                                   <Component id="cmbPlanta2" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -577,6 +571,7 @@
                     </LineBorder>
                   </Border>
                 </Property>
+                <Property name="enabled" type="boolean" value="false"/>
                 <Property name="horizontalTextPosition" type="int" value="0"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[237, 2]"/>
@@ -585,18 +580,6 @@
               <Events>
                 <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="lblFoto1MouseClicked"/>
               </Events>
-            </Component>
-            <Component class="javax.swing.JLabel" name="lblAlterarImagem1">
-              <Properties>
-                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="a" green="a" red="a" type="rgb"/>
-                </Property>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="37" green="af" red="d4" type="rgb"/>
-                </Property>
-                <Property name="horizontalAlignment" type="int" value="0"/>
-                <Property name="text" type="java.lang.String" value="Clique no campo acima para adicionar ou alterar a foto"/>
-              </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="lblFoto2">
               <Properties>
@@ -614,6 +597,7 @@
                     </LineBorder>
                   </Border>
                 </Property>
+                <Property name="enabled" type="boolean" value="false"/>
                 <Property name="horizontalTextPosition" type="int" value="0"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[237, 2]"/>
@@ -622,18 +606,6 @@
               <Events>
                 <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="lblFoto2MouseClicked"/>
               </Events>
-            </Component>
-            <Component class="javax.swing.JLabel" name="lblAlterarImagem2">
-              <Properties>
-                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="a" green="a" red="a" type="rgb"/>
-                </Property>
-                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="37" green="af" red="d4" type="rgb"/>
-                </Property>
-                <Property name="horizontalAlignment" type="int" value="0"/>
-                <Property name="text" type="java.lang.String" value="Clique no campo acima para adicionar ou alterar a foto"/>
-              </Properties>
             </Component>
           </SubComponents>
         </Container>
