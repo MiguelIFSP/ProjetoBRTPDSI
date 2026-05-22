@@ -375,7 +375,6 @@ public class EditarCruzamento extends javax.swing.JDialog {
         lblFoto1.setForeground(new java.awt.Color(212, 175, 55));
         lblFoto1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblFoto1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
-        lblFoto1.setEnabled(false);
         lblFoto1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         lblFoto1.setPreferredSize(new java.awt.Dimension(237, 2));
         lblFoto1.addMouseListener(new java.awt.event.MouseAdapter() {
