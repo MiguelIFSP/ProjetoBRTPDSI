@@ -11,6 +11,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.NivelAcesso;
+import model.SessaoUsuario;
 import model.Usuario;
 
 /**
@@ -113,6 +114,16 @@ public class Sementes extends javax.swing.JFrame {
      */
     public Sementes() {
         initComponents();
+        
+        //Desabilitando visualização de compontentes não permitidos para Operador
+        Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
+        if(usuarioLogado.getNivelAcesso() == NivelAcesso.OPERADOR){
+            btnUsuarios.setEnabled(false);
+            btnUsuarios.setVisible(false);
+            
+            btnExcluir.setEnabled(false);
+            btnExcluir.setVisible(false);
+        }
         
         //Desabilitando visualização de componentes ainda não implementados
         btnClientes.setVisible(false);
@@ -609,38 +620,41 @@ public class Sementes extends javax.swing.JFrame {
      * @param evt Evento de ação disparado pelo botão Excluir.
      */
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
-     javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblSementes.getModel();
-        Controller.SementeController controller = new Controller.SementeController();
-        boolean apagouAlguma = false;
+        Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
+        if(usuarioLogado.getNivelAcesso() == NivelAcesso.ADMINISTRADOR){
+            javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblSementes.getModel();
+            Controller.SementeController controller = new Controller.SementeController();
+            boolean apagouAlguma = false;
 
-        try {
-            // Percorre a tabela de baixo para cima
-            for (int i = modelo.getRowCount() - 1; i >= 0; i--) {
-                Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); 
-                
-                if (selecionado != null && selecionado) {
-                    // Pega o Nome da Semente (Coluna 1)
-                    String nomeSemente = modelo.getValueAt(i, 1).toString();
-                    
-                    // Verifica e Exclui do banco
-                    int confirmacao = 0;
-                    confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente excluir o cadastro com nome "+modelo.getValueAt(i,1)+"?");
-                    if(confirmacao == JOptionPane.YES_OPTION){
-                        controller.excluirPorNome(nomeSemente);
-                        apagouAlguma = true;
+            try {
+                // Percorre a tabela de baixo para cima
+                for (int i = modelo.getRowCount() - 1; i >= 0; i--) {
+                    Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); 
+
+                    if (selecionado != null && selecionado) {
+                        // Pega o Nome da Semente (Coluna 1)
+                        String nomeSemente = modelo.getValueAt(i, 1).toString();
+
+                        // Verifica e Exclui do banco
+                        int confirmacao = 0;
+                        confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente excluir o cadastro com nome "+modelo.getValueAt(i,1)+"?");
+                        if(confirmacao == JOptionPane.YES_OPTION){
+                            controller.excluirPorNome(nomeSemente);
+                            apagouAlguma = true;
+                        }
                     }
                 }
+
+                if (apagouAlguma) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Semente(s) excluída(s) com sucesso do estoque!");
+                    carregarDados(""); // Atualiza a tabela
+                } else {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos uma semente na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+                }
+
+            } catch (Exception e) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Erro ao excluir: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
             }
-            
-            if (apagouAlguma) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Semente(s) excluída(s) com sucesso do estoque!");
-                carregarDados(""); // Atualiza a tabela
-            } else {
-                javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos uma semente na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
-            }
-            
-        } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao excluir: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnExcluirActionPerformed
 
@@ -651,12 +665,14 @@ public class Sementes extends javax.swing.JFrame {
      * @param evt Evento de ação disparado pelo botão.
      */
     private void btnUsuariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUsuariosActionPerformed
-        
-        Usuarios usuarios = new Usuarios();
-        usuarios.setLocationRelativeTo(null); 
-        usuarios.setVisible(true);
-        
-        this.dispose();
+        Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
+        if(usuarioLogado.getNivelAcesso() == NivelAcesso.ADMINISTRADOR){
+            Usuarios usuarios = new Usuarios();
+            usuarios.setLocationRelativeTo(null); 
+            usuarios.setVisible(true);
+
+            this.dispose();
+        }
     }//GEN-LAST:event_btnUsuariosActionPerformed
     
     /**

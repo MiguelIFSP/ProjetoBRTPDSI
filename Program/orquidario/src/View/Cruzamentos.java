@@ -11,6 +11,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.NivelAcesso;
+import model.SessaoUsuario;
 import model.Usuario;
 
 /**
@@ -125,6 +126,16 @@ public class Cruzamentos extends javax.swing.JFrame {
      */
     public Cruzamentos() {
         initComponents();
+        
+        //Desabilitando botões não permitidos para nível de acesso operador
+        Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
+        if(usuarioLogado.getNivelAcesso() == NivelAcesso.OPERADOR){
+            btnUsuarios.setEnabled(false);
+            btnUsuarios.setVisible(false);
+            
+            btnExcluir.setEnabled(false);
+            btnExcluir.setVisible(false);
+        }
         
         //Desabilitando visualização de componentes ainda não implementados
         btnClientes.setVisible(false);
@@ -648,34 +659,37 @@ public class Cruzamentos extends javax.swing.JFrame {
      * @param evt Evento de ação disparado pelo botão "Excluir".
      */
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
-        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblCruzamentos.getModel();
-        Controller.CruzamentoController controller = new Controller.CruzamentoController();
-        boolean apagouAlgum = false;
+        Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
+        if(usuarioLogado.getNivelAcesso() == NivelAcesso.ADMINISTRADOR){
+            javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblCruzamentos.getModel();
+            Controller.CruzamentoController controller = new Controller.CruzamentoController();
+            boolean apagouAlgum = false;
 
-        try {
-            for (int i = modelo.getRowCount() - 1; i >= 0; i--) {
-                Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); 
-                
-                if(selecionado != null && selecionado){
-                    int confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente cancelar e excluir este cruzamento?");
-                    if(confirmacao == JOptionPane.YES_OPTION){
-                        
-                        Integer idCruzamento = (Integer) modelo.getValueAt(i, 1);
-                        // Chama o método para deletar no banco passando o ID
-                        controller.excluirPorId(idCruzamento); 
-                        apagouAlgum = true;
+            try {
+                for (int i = modelo.getRowCount() - 1; i >= 0; i--) {
+                    Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); 
+
+                    if(selecionado != null && selecionado){
+                        int confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente cancelar e excluir este cruzamento?");
+                        if(confirmacao == JOptionPane.YES_OPTION){
+
+                            Integer idCruzamento = (Integer) modelo.getValueAt(i, 1);
+                            // Chama o método para deletar no banco passando o ID
+                            controller.excluirPorId(idCruzamento); 
+                            apagouAlgum = true;
+                        }
                     }
                 }
+                if (apagouAlgum) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Cruzamento(s) excluído(s) com sucesso!");
+                    carregarDados(""); 
+                } else {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos um cruzamento na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+                }
+
+            } catch (Exception e) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Erro ao excluir: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
             }
-            if (apagouAlgum) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Cruzamento(s) excluído(s) com sucesso!");
-                carregarDados(""); 
-            } else {
-                javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos um cruzamento na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
-            }
-            
-        } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao excluir: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnExcluirActionPerformed
 
@@ -774,11 +788,14 @@ public class Cruzamentos extends javax.swing.JFrame {
      * @param evt Evento de clique do botão "Usuarios".
      */
     private void btnUsuariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUsuariosActionPerformed
-        Usuarios usuarios = new Usuarios();
-        usuarios.setLocationRelativeTo(null); // Centraliza na tela
-        usuarios.setVisible(true);
-        
-        this.dispose();
+        Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
+        if(usuarioLogado.getNivelAcesso() == NivelAcesso.ADMINISTRADOR){
+            Usuarios usuarios = new Usuarios();
+            usuarios.setLocationRelativeTo(null); // Centraliza na tela
+            usuarios.setVisible(true);
+
+            this.dispose();
+        }
     }//GEN-LAST:event_btnUsuariosActionPerformed
 
     /**

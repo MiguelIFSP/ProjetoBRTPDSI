@@ -6,6 +6,9 @@ package View;
 import java.awt.Color;
 import java.awt.Font;
 import java.io.InputStream;
+import model.NivelAcesso;
+import model.Usuario;
+import model.SessaoUsuario;
 
 /**
  * Classe responsável por renderizar o painel principal (Dashboard) do sistema.
@@ -83,6 +86,17 @@ public class PaginaInicial extends javax.swing.JFrame {
         
         pnlBtnCultivos.setVisible(false);
         pnlBtnRelatorios.setVisible(false);
+        
+        //Desativação de botões por nível de acesso
+        //Pega usuário logado da seção
+        Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
+        if(usuarioLogado.getNivelAcesso() == NivelAcesso.OPERADOR){
+            pnlBtnUsuarios.setEnabled(false);
+            pnlBtnUsuarios.setVisible(false);
+            
+            pnlBtnRelatorios.setEnabled(false);
+            pnlBtnRelatorios.setVisible(false);
+        }
     }
 
     /**
@@ -346,6 +360,11 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnClientes.setMaximumSize(new java.awt.Dimension(300, 300));
         pnlBtnClientes.setMinimumSize(new java.awt.Dimension(200, 200));
         pnlBtnClientes.setPreferredSize(new java.awt.Dimension(250, 250));
+        pnlBtnClientes.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                pnlBtnClientesMouseClicked(evt);
+            }
+        });
         pnlBtnClientes.setLayout(new java.awt.GridBagLayout());
 
         lblImagem3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Ciente.png"))); // NOI18N
@@ -559,6 +578,11 @@ public class PaginaInicial extends javax.swing.JFrame {
         Cruzamentos cruzamentos = new Cruzamentos();
         cruzamentos.setVisible(true);
     }//GEN-LAST:event_pnlBtnCruzamentosMouseClicked
+
+    private void pnlBtnClientesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlBtnClientesMouseClicked
+        Clientes clientes = new Clientes();
+        clientes.setVisible(true);
+    }//GEN-LAST:event_pnlBtnClientesMouseClicked
 
     /**
      * @param args the command line arguments

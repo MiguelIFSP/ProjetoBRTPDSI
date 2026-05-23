@@ -12,6 +12,8 @@ import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.NivelAcesso;
 import model.Cliente;
+import model.SessaoUsuario;
+import model.Usuario;
 
 /**
  * Interface gráfica principal para a gestão e administração de utilizadores do sistema.
@@ -58,7 +60,7 @@ public class Clientes extends javax.swing.JFrame {
             btnSementes.setFont(fonteSubtitulo);
             btnCultivos.setFont(fonteSubtitulo);
             btnCruzamentos.setFont(fonteSubtitulo);
-            btnClientes.setFont(fonteSubtitulo);
+            btnUsuarios.setFont(fonteSubtitulo);
             btnRelatoritos.setFont(fonteSubtitulo);
             btnPaginaIncial.setFont(fonteSubtitulo);
             
@@ -121,8 +123,18 @@ public class Clientes extends javax.swing.JFrame {
     public Clientes() {
         initComponents();
         
+        
+        //Desaabilitando botões por nível de acesso
+        Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
+        if(usuarioLogado.getNivelAcesso() == NivelAcesso.OPERADOR){
+            btnUsuarios.setEnabled(false);
+            btnUsuarios.setVisible(false);
+            
+            btnExcluir.setEnabled(false);
+            btnExcluir.setVisible(false);
+        }
         //Desabilitando visualização de componentes ainda não implementados
-        btnClientes.setVisible(false);
+        btnUsuarios.setVisible(false);
         btnCultivos.setVisible(false);
         btnRelatoritos.setVisible(false);
         
@@ -224,7 +236,7 @@ public class Clientes extends javax.swing.JFrame {
         btnSementes = new javax.swing.JButton();
         btnCultivos = new javax.swing.JButton();
         btnCruzamentos = new javax.swing.JButton();
-        btnClientes = new javax.swing.JButton();
+        btnUsuarios = new javax.swing.JButton();
         btnRelatoritos = new javax.swing.JButton();
         btnPaginaIncial = new javax.swing.JButton();
         btnUsuario = new javax.swing.JPanel();
@@ -313,16 +325,17 @@ public class Clientes extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(0, 10, 0, 10);
         pnlBotoes.add(btnCruzamentos, gridBagConstraints);
 
-        btnClientes.setBackground(new java.awt.Color(10, 10, 10));
-        btnClientes.setForeground(new java.awt.Color(212, 175, 55));
-        btnClientes.setText("Usuario");
-        btnClientes.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btnClientes.setMaximumSize(new java.awt.Dimension(150, 40));
-        btnClientes.setMinimumSize(new java.awt.Dimension(150, 30));
-        btnClientes.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnUsuarios.setBackground(new java.awt.Color(10, 10, 10));
+        btnUsuarios.setForeground(new java.awt.Color(212, 175, 55));
+        btnUsuarios.setText("Usuarios");
+        btnUsuarios.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnUsuarios.setMaximumSize(new java.awt.Dimension(150, 40));
+        btnUsuarios.setMinimumSize(new java.awt.Dimension(150, 30));
+        btnUsuarios.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnUsuarios.addActionListener(this::btnUsuariosActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.insets = new java.awt.Insets(0, 10, 0, 10);
-        pnlBotoes.add(btnClientes, gridBagConstraints);
+        pnlBotoes.add(btnUsuarios, gridBagConstraints);
 
         btnRelatoritos.setBackground(new java.awt.Color(10, 10, 10));
         btnRelatoritos.setForeground(new java.awt.Color(212, 175, 55));
@@ -636,36 +649,39 @@ public class Clientes extends javax.swing.JFrame {
      * * @param evt Evento de ação do botão "Excluir".
      */
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
-        /**
-        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblClientes.getModel();
-        Controller.ClienteController controller = new Controller.ClienteController();
-        boolean apagouAlguem = false;
+        Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
+        if(usuarioLogado.getNivelAcesso() == NivelAcesso.ADMINISTRADOR){
+            /**
+            javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblClientes.getModel();
+            Controller.ClienteController controller = new Controller.ClienteController();
+            boolean apagouAlguem = false;
 
-        try {
-            // percorre todas as linhas da tabela (de baixo para cima para evitar erros ao remover linhas)
-            for (int i = modelo.getRowCount() - 1; i >= 0; i--) {
-                Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); // Pega a checkbox
-                
-                if(selecionado != null && selecionado){
-                    int confirmacao = 0;
-                    confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente excluir o cadastro com nome"+modelo.getValueAt(i,1)+"\ne-mail "+modelo.getValueAt(i,2)+"?\n");
-                    if(confirmacao == JOptionPane.YES_OPTION){ // Pega o E-mail (que está na coluna 2)
-                        String emailCliente = modelo.getValueAt(i, 2).toString();
-                        controller.excluirPorEmail(emailCliente);
-                        apagouAlguem = true;
+            try {
+                // percorre todas as linhas da tabela (de baixo para cima para evitar erros ao remover linhas)
+                for (int i = modelo.getRowCount() - 1; i >= 0; i--) {
+                    Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); // Pega a checkbox
+
+                    if(selecionado != null && selecionado){
+                        int confirmacao = 0;
+                        confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente excluir o cadastro com nome"+modelo.getValueAt(i,1)+"\ne-mail "+modelo.getValueAt(i,2)+"?\n");
+                        if(confirmacao == JOptionPane.YES_OPTION){ // Pega o E-mail (que está na coluna 2)
+                            String emailCliente = modelo.getValueAt(i, 2).toString();
+                            controller.excluirPorEmail(emailCliente);
+                            apagouAlguem = true;
+                        }
                     }
                 }
+                if (apagouAlguem) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Usuário(s) excluído(s) com sucesso!");
+                    carregarDados(""); // aq atualiza a tabela para sumir com a linha
+                } else {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos um usuário na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+                }
+            } catch (Exception e) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Erro ao excluir: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
             }
-            if (apagouAlguem) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Usuário(s) excluído(s) com sucesso!");
-                carregarDados(""); // aq atualiza a tabela para sumir com a linha
-            } else {
-                javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos um usuário na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
-            }
-        } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao excluir: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
+            * */
         }
-        * */
     }//GEN-LAST:event_btnExcluirActionPerformed
 
     /**
@@ -710,7 +726,7 @@ public class Clientes extends javax.swing.JFrame {
         } else {
              javax.swing.JOptionPane.showMessageDialog(this, "Selecione um usuário na caixa para editar.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
         }
-        * */
+    * */
     }//GEN-LAST:event_btnEditarActionPerformed
 
     /**
@@ -762,6 +778,19 @@ public class Clientes extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_txtBarraPesquisaFocusLost
 
+    private void btnUsuariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUsuariosActionPerformed
+        Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
+        if(usuarioLogado.getNivelAcesso() == NivelAcesso.ADMINISTRADOR){
+            View.Usuarios telaUsuarios = new View.Usuarios();
+            telaUsuarios.setLocationRelativeTo(null); // Centraliza na tela
+            telaUsuarios.setVisible(true);
+
+
+
+            this.dispose();
+        }
+    }//GEN-LAST:event_btnUsuariosActionPerformed
+
     /**
      * Ponto de entrada da aplicação para o módulo de utilizadores.
      * <p>
@@ -793,7 +822,6 @@ public class Clientes extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnClientes;
     private javax.swing.JButton btnCruzamentos;
     private javax.swing.JButton btnCultivos;
     private javax.swing.JButton btnEditar;
@@ -803,6 +831,7 @@ public class Clientes extends javax.swing.JFrame {
     private javax.swing.JButton btnRelatoritos;
     private javax.swing.JButton btnSementes;
     private javax.swing.JPanel btnUsuario;
+    private javax.swing.JButton btnUsuarios;
     private javax.swing.JLabel lblControleClientes;
     private javax.swing.JLabel lblLocalizacao;
     private javax.swing.JLabel lblLogo;

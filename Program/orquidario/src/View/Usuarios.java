@@ -11,6 +11,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.NivelAcesso;
+import model.SessaoUsuario;
 import model.Usuario;
 
 /**
@@ -120,7 +121,10 @@ public class Usuarios extends javax.swing.JFrame {
      * </p>
      */
     public Usuarios() {
-        initComponents();
+        Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
+        if(usuarioLogado.getNivelAcesso() == NivelAcesso.ADMINISTRADOR){
+            initComponents();
+        }
         
         //Desabilitando visualização de componentes ainda não implementados
         
@@ -797,7 +801,7 @@ public class Usuarios extends javax.swing.JFrame {
         }
         //</editor-fold>
         
-        /* Create and display the form */
+        /* Create and display the form if the loged user access level is ADMINISTRATOR*/
         java.awt.EventQueue.invokeLater(() -> new Usuarios().setVisible(true));
     }
 
