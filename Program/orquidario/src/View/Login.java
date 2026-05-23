@@ -9,6 +9,7 @@ import java.io.InputStream;
 import Controller.LoginController;
 import javax.swing.JOptionPane;
 import model.Usuario;
+import model.SessaoUsuario;
 
 /**
  * Classe responsável por renderizar e gerenciar a interface gráfica de autenticação.
@@ -336,9 +337,9 @@ public class Login extends javax.swing.JFrame {
 
             // aqui ele vai tentar autenticar
             Usuario usuarioLogado = controller.autenticar(email, senha);
-
             // se passar da linha acima sem dar erro, ta tudo certo >:)
-
+            
+            SessaoUsuario.getInstancia().setUsuarioLogado(usuarioLogado);
             JOptionPane.showMessageDialog(this, "Bem-vindo(a), " + usuarioLogado.getNome());
 
             PaginaInicial home = new PaginaInicial();

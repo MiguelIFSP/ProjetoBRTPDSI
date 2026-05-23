@@ -89,14 +89,14 @@ public class LoginController {
         Optional<Usuario> usuarioEncontrado = usuarios.stream()
                 .filter(u -> u.getLogin().equalsIgnoreCase(login))
                 .findFirst();
-
+        
         // Verificação para ver se achou alguém com esse e-mail
         if (usuarioEncontrado.isPresent()) {
             Usuario usuario = usuarioEncontrado.get();
-            
             // A função checkpw do jBCrypt pega a senha plana digitada e extrai o Salt automaticamente 
             // do hash que veio do banco para ver se está tudo batendo certinho.
             if (BCrypt.checkpw(senhaPlana, usuario.getSenhaHash())) {
+                usuario.setSenhaHash(null);
                 return usuario; // Senha bateu, login com sucesso
             } else {
                 throw new Exception("Senha incorreta.");
