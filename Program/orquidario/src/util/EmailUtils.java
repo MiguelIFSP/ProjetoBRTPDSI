@@ -5,26 +5,23 @@
 package util;
 
 import java.util.Properties;
-
-/*
+import javax.mail.Message;
 import javax.mail.MessagingException;
 import javax.mail.PasswordAuthentication;
 import javax.mail.Session;
 import javax.mail.Transport;
 import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeMessage;*/
+import javax.mail.internet.MimeMessage;
 
 /**
  *
  * @author bruno.machado
  */
 public class EmailUtils { 
-    
-    
-  /*
+  
     // Substitua pelo seu e-mail e pela Senha de App gerada no Passo 1 (sem os espaços)
-    private static final String REMETENTE = "seuemail@gmail.com";
-    private static final String SENHA_APP = "abcdefghijklmnop"; 
+    private static final String REMETENTE = "novasoft.contato@gmail.com";
+    private static final String SENHA_APP = "roit ardm cmdl uzqy"; 
 
     public static boolean enviarEmailRecuperacao(String destinatario, String codigoPin) {
         
@@ -75,5 +72,5 @@ public class EmailUtils {
     public static String gerarPin() {
         int pin = (int) (Math.random() * 900000) + 100000;
         return String.valueOf(pin);
-    }*/
+    }
 }
