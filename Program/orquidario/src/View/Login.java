@@ -78,8 +78,6 @@ public class Login extends javax.swing.JFrame {
     public Login() {
         initComponents();
         aplicarFonteCustomizada();
-        
-        btnAlterarSenha.setVisible(false);
     }
 
     /**
@@ -313,7 +311,15 @@ public class Login extends javax.swing.JFrame {
      * * @param evt Evento de ação disparado pelo botão, ainda não implementado.
      */
     private void btnAlterarSenhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlterarSenhaActionPerformed
-        // TODO add your handling code here:
+        //verifica se foi informado um e-mail na tela de login
+        if(!txtUsuario.getText().equals("oliveira.lucas@dominio.com") && !txtUsuario.getText().isBlank() && !txtUsuario.getText().isEmpty() && txtUsuario.getText().contains("@")){
+            LoginController.alterarSenha(txtUsuario.getText().trim());
+            AlterarSenha alterar = new AlterarSenha(this, true);
+            alterar.setVisible(true);
+        }
+        else{
+            JOptionPane.showMessageDialog(rootPane, "Digite um e-mail na tela de login para poder alterar a senha!");
+        }
     }//GEN-LAST:event_btnAlterarSenhaActionPerformed
     
     /**

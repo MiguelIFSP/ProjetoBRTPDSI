@@ -10,6 +10,7 @@ import model.Usuario;
 import java.util.List;
 import java.util.Optional;
 import org.mindrot.jbcrypt.BCrypt; 
+import util.EmailUtils;
 
 /**
  * Classe responsável por gerenciar as operações de segurança e acesso do sistema.
@@ -104,6 +105,12 @@ public class LoginController {
         } else {
             throw new Exception("Usuário não encontrado no sistema.");
         }
+    }
+    
+    public static void alterarSenha(String email){
+        //gerar pin
+        String pin = "";
+        EmailUtils.enviarEmailRecuperacao(email, pin);
     }
 
     /**

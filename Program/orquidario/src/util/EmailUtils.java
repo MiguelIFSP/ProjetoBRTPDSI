@@ -21,7 +21,7 @@ public class EmailUtils {
   
     // Substitua pelo seu e-mail e pela Senha de App gerada no Passo 1 (sem os espaços)
     private static final String REMETENTE = "novasoft.contato@gmail.com";
-    private static final String SENHA_APP = "verificar com o Bruno"; 
+    private static final String SENHA_APP = "roit ardm cmdl uzqy"; 
 
     public static boolean enviarEmailRecuperacao(String destinatario, String codigoPin) {
         
