@@ -615,9 +615,10 @@ public class Clientes extends javax.swing.JFrame {
      */
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
        
-        /*NovoCliente novoCliente = new NovoCliente(this, true);
-        novoCliente.setLocationRelativeTo(this);
-        novoCliente.setVisible(true);*/ // O sistema pausa aqui e espera a janelinha fechar
+       // Instancia a tela modal de Novo Cliente
+        NovoCliente novoCliente = new NovoCliente(this, true);
+        novoCliente.setLocationRelativeTo(this); // Centraliza na tela
+        novoCliente.setVisible(true); // O sistema pausa aqui e espera a janelinha fechar
         
         // ASSIM QUE A JANELINHA FECHAR, O CÓDIGO CONTINUA AQUI:
         carregarDados(""); // Manda a tabela ir no banco e puxar os dados atualizados!
@@ -627,6 +628,8 @@ public class Clientes extends javax.swing.JFrame {
      * Executa a filtragem em tempo real enquanto o utilizador digita na barra de pesquisa.
      * * @param evt Evento de teclado (tecla libertada) no campo de texto de pesquisa.
      */
+    
+    
     private void txtBarraPesquisaKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBarraPesquisaKeyReleased
     // Toda vez que o usuário soltar uma tecla, a tabela recarrega filtrada
         String pesquisa = txtBarraPesquisa.getText();
@@ -650,37 +653,52 @@ public class Clientes extends javax.swing.JFrame {
      */
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
         Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
+        
         if(usuarioLogado.getNivelAcesso() == NivelAcesso.ADMINISTRADOR){
-            /**
+            
             javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblClientes.getModel();
             Controller.ClienteController controller = new Controller.ClienteController();
             boolean apagouAlguem = false;
 
             try {
-                // percorre todas as linhas da tabela (de baixo para cima para evitar erros ao remover linhas)
+                // Percorre todas as linhas da tabela (de baixo para cima para evitar erros ao remover linhas visuais)
                 for (int i = modelo.getRowCount() - 1; i >= 0; i--) {
                     Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); // Pega a checkbox
 
                     if(selecionado != null && selecionado){
-                        int confirmacao = 0;
-                        confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente excluir o cadastro com nome"+modelo.getValueAt(i,1)+"\ne-mail "+modelo.getValueAt(i,2)+"?\n");
-                        if(confirmacao == JOptionPane.YES_OPTION){ // Pega o E-mail (que está na coluna 2)
-                            String emailCliente = modelo.getValueAt(i, 2).toString();
-                            controller.excluirPorEmail(emailCliente);
-                            apagouAlguem = true;
+                        String nomeCliente = modelo.getValueAt(i, 1).toString();
+                        String cpfCliente = modelo.getValueAt(i, 3).toString(); // Coluna 3 é o CPF
+                        
+                        int confirmacao = JOptionPane.showConfirmDialog(rootPane, 
+                            "Deseja realmente excluir o cliente " + nomeCliente + "\nCPF: " + cpfCliente + "?\n",
+                            "Confirmação de Exclusão", JOptionPane.YES_NO_OPTION);
+                            
+                        if(confirmacao == JOptionPane.YES_OPTION){
+                            // Busca o cliente pelo CPF para pegar o ID e deletar
+                            List<model.Cliente> busca = controller.buscarClientes(cpfCliente);
+                            if (!busca.isEmpty()) {
+                                controller.excluirCliente(busca.get(0).getId());
+                                apagouAlguem = true;
+                            }
                         }
                     }
                 }
+                
                 if (apagouAlguem) {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Usuário(s) excluído(s) com sucesso!");
-                    carregarDados(""); // aq atualiza a tabela para sumir com a linha
-                } else {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos um usuário na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+                    javax.swing.JOptionPane.showMessageDialog(this, "Cliente(s) excluído(s) com sucesso!");
+                    carregarDados(""); // Atualiza a tabela para sumir com as linhas excluídas
+                } else if (modelo.getRowCount() > 0) {
+                    // Só avisa se a tabela não estiver vazia e a pessoa não selecionou nada nem apagou
+                    javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos um cliente na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
                 }
+                
             } catch (Exception e) {
                 javax.swing.JOptionPane.showMessageDialog(this, "Erro ao excluir: " + e.getMessage(), "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
             }
-            * */
+            
+        } else {
+             // Caso o botão não tenha sido escondido a tempo e o operador clique
+             javax.swing.JOptionPane.showMessageDialog(this, "Acesso negado: Apenas Administradores podem excluir clientes.", "Permissão Negada", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnExcluirActionPerformed
 
@@ -693,40 +711,41 @@ public class Clientes extends javax.swing.JFrame {
      * * @param evt Evento de ação do botão "Editar".
      */
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
-    /**
-        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblClientes.getModel();
+    javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblClientes.getModel();
         Controller.ClienteController controller = new Controller.ClienteController();
-        String emailSelecionado = null;
+        String cpfSelecionado = null;
 
         // Procura qual linha está com a Checkbox marcada
         for (int i = 0; i < modelo.getRowCount(); i++) {
             Boolean selecionado = (Boolean) modelo.getValueAt(i, 0);
             if (selecionado != null && selecionado) {
-                emailSelecionado = modelo.getValueAt(i, 2).toString(); // A coluna 2 é onde fica o Login/Email
+                cpfSelecionado = modelo.getValueAt(i, 3).toString(); // A coluna 3 é o CPF
                 break; // Achou um marcado, já pode parar o loop
             }
         }
 
-        if (emailSelecionado != null) {
+        if (cpfSelecionado != null) {
             try {
-                // Busca o objeto completo no banco
-                model.Cliente clienteParaEditar = controller.buscarPorEmail(emailSelecionado);
+                // Busca o cliente completo no banco utilizando o filtro por CPF
+                List<model.Cliente> busca = controller.buscarClientes(cpfSelecionado);
                 
-                // Abre a tela de Edição passando o usuário
-                EditarCliente dialog = new EditarCliente(this, true, clienteParaEditar);
-                dialog.setLocationRelativeTo(this); // Centraliza na tela
-                dialog.setVisible(true); // O código pausa aqui até a tela de edição ser fechada
-                
-                // Assim que a tela de edição fechar, recarrega a tabela para mostrar os novos dados!
-                carregarDados(""); 
-                
+                if (!busca.isEmpty()) {
+                    model.Cliente clienteParaEditar = busca.get(0);
+                    
+                    // Abre a tela de Edição passando o cliente
+                    EditarClientes dialog = new EditarClientes(this, true, clienteParaEditar);
+                    dialog.setLocationRelativeTo(this); // Centraliza na tela
+                    dialog.setVisible(true); // O código pausa aqui até a tela de edição ser fechada
+                    
+                    // Assim que a tela de edição fechar, recarrega a tabela para mostrar os novos dados!
+                    carregarDados(""); 
+                }
             } catch (Exception e) {
                 javax.swing.JOptionPane.showMessageDialog(this, "Erro ao abrir edição: " + e.getMessage());
             }
         } else {
-             javax.swing.JOptionPane.showMessageDialog(this, "Selecione um usuário na caixa para editar.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+             javax.swing.JOptionPane.showMessageDialog(this, "Selecione um cliente na caixa para editar.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
         }
-    * */
     }//GEN-LAST:event_btnEditarActionPerformed
 
     /**

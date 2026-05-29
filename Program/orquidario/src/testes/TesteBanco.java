@@ -21,7 +21,7 @@ public class TesteBanco {
         try {
             // Tenta cadastrar um usuario ADM
 // Substitua a linha a\ ntiga por esta aqui:
-controller.cadastrarUsuario("gustavo", "gustavo@orquidario.com", "senhaSegura123", NivelAcesso.ADMINISTRADOR, "111.222.333-44");            System.out.println("SUCESSO: Usuário cadastrado no banco de dados!");
+controller.cadastrarUsuario("gustavo", "gustavo@orquidario.com", "1", NivelAcesso.ADMINISTRADOR, "111.222.333-44");            System.out.println("SUCESSO: Usuário cadastrado no banco de dados!");
         } catch (Exception e) {
             System.out.println("ERRO AO CADASTRAR: " + e.getMessage());
         }

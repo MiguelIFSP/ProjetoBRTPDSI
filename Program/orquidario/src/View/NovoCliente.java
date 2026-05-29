@@ -58,16 +58,7 @@ public class NovoCliente extends javax.swing.JDialog {
             
             lblEmail.setFont(fonteLabel);
             txtEmail.setFont(fonteTextField);
-            
-            lblNivelAcesso.setFont(fonteLabel);
-            cmbNivelAcesso.setFont(fonteTextField);
-            
-            lblLogin.setFont(fonteLabel);
-            txtLogin.setFont(fonteTextField);
-            
-            lblSenha.setFont(fonteLabel);
-            pwdSenha.setFont(fonteTextField);
-            
+          
             btnNovo.setFont(fonteTextField);
             btnCancelar.setFont(fonteTextField);
         } catch (Exception e) {
@@ -113,14 +104,12 @@ public class NovoCliente extends javax.swing.JDialog {
         txtCpf = new javax.swing.JTextField();
         lblEmail = new javax.swing.JLabel();
         txtEmail = new javax.swing.JTextField();
-        lblNivelAcesso = new javax.swing.JLabel();
-        cmbNivelAcesso = new javax.swing.JComboBox<>();
-        lblLogin = new javax.swing.JLabel();
-        txtLogin = new javax.swing.JTextField();
-        lblSenha = new javax.swing.JLabel();
-        pwdSenha = new javax.swing.JPasswordField();
         btnNovo = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
+        lblEmail1 = new javax.swing.JLabel();
+        lblEmail2 = new javax.swing.JLabel();
+        txtTelefone = new javax.swing.JTextField();
+        txtEndereco = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(460, 316));
@@ -208,44 +197,6 @@ public class NovoCliente extends javax.swing.JDialog {
             }
         });
 
-        lblNivelAcesso.setBackground(new java.awt.Color(10, 10, 10));
-        lblNivelAcesso.setForeground(new java.awt.Color(212, 175, 55));
-        lblNivelAcesso.setText("Nível de acesso:");
-
-        cmbNivelAcesso.setBackground(new java.awt.Color(10, 10, 10));
-        cmbNivelAcesso.setForeground(new java.awt.Color(106, 78, 28));
-        cmbNivelAcesso.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione", "Administrador", "Operador" }));
-        cmbNivelAcesso.addItemListener(this::cmbNivelAcessoItemStateChanged);
-
-        lblLogin.setBackground(new java.awt.Color(10, 10, 10));
-        lblLogin.setForeground(new java.awt.Color(212, 175, 55));
-        lblLogin.setText("Nome de Login:");
-
-        txtLogin.setBackground(new java.awt.Color(10, 10, 10));
-        txtLogin.setForeground(new java.awt.Color(106, 78, 28));
-        txtLogin.setText("Ex.: joao.silva");
-        txtLogin.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
-        txtLogin.setMinimumSize(new java.awt.Dimension(64, 26));
-        txtLogin.setPreferredSize(new java.awt.Dimension(70, 26));
-        txtLogin.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                txtLoginFocusGained(evt);
-            }
-            public void focusLost(java.awt.event.FocusEvent evt) {
-                txtLoginFocusLost(evt);
-            }
-        });
-
-        lblSenha.setBackground(new java.awt.Color(10, 10, 10));
-        lblSenha.setForeground(new java.awt.Color(212, 175, 55));
-        lblSenha.setText("Senha:");
-
-        pwdSenha.setBackground(new java.awt.Color(10, 10, 10));
-        pwdSenha.setForeground(new java.awt.Color(212, 175, 55));
-        pwdSenha.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
-        pwdSenha.setMinimumSize(new java.awt.Dimension(64, 26));
-        pwdSenha.setPreferredSize(new java.awt.Dimension(90, 26));
-
         btnNovo.setBackground(new java.awt.Color(212, 175, 55));
         btnNovo.setForeground(new java.awt.Color(10, 10, 10));
         btnNovo.setText("Salvar");
@@ -263,49 +214,87 @@ public class NovoCliente extends javax.swing.JDialog {
         btnCancelar.setPreferredSize(new java.awt.Dimension(100, 25));
         btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
+        lblEmail1.setBackground(new java.awt.Color(10, 10, 10));
+        lblEmail1.setForeground(new java.awt.Color(212, 175, 55));
+        lblEmail1.setText("Telefone:");
+
+        lblEmail2.setBackground(new java.awt.Color(10, 10, 10));
+        lblEmail2.setForeground(new java.awt.Color(212, 175, 55));
+        lblEmail2.setText("Endereço:");
+
+        txtTelefone.setBackground(new java.awt.Color(10, 10, 10));
+        txtTelefone.setForeground(new java.awt.Color(106, 78, 28));
+        txtTelefone.setText("(17) 992103768");
+        txtTelefone.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        txtTelefone.setMinimumSize(new java.awt.Dimension(64, 26));
+        txtTelefone.setPreferredSize(new java.awt.Dimension(70, 26));
+        txtTelefone.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtTelefoneFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtTelefoneFocusLost(evt);
+            }
+        });
+        txtTelefone.addActionListener(this::txtTelefoneActionPerformed);
+
+        txtEndereco.setBackground(new java.awt.Color(10, 10, 10));
+        txtEndereco.setForeground(new java.awt.Color(106, 78, 28));
+        txtEndereco.setText("Ex.: Avenida C1");
+        txtEndereco.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        txtEndereco.setMinimumSize(new java.awt.Dimension(64, 26));
+        txtEndereco.setPreferredSize(new java.awt.Dimension(70, 26));
+        txtEndereco.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtEnderecoFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtEnderecoFocusLost(evt);
+            }
+        });
+        txtEndereco.addActionListener(this::txtEnderecoActionPerformed);
+
         javax.swing.GroupLayout pnlBackgroundLayout = new javax.swing.GroupLayout(pnlBackground);
         pnlBackground.setLayout(pnlBackgroundLayout);
         pnlBackgroundLayout.setHorizontalGroup(
             pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                            .addGap(49, 49, 49)
+                            .addGap(65, 65, 65)
                             .addComponent(lblNome)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                             .addComponent(txtNome, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                            .addGap(9, 9, 9)
+                            .addGap(25, 25, 25)
                             .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                 .addComponent(lblNovoUsuario)
                                 .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                        .addComponent(btnNovo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                        .addComponent(lblSenha)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(pwdSenha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(195, 195, 195))
-                    .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                        .addComponent(lblLogin)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                        .addComponent(lblCpf)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtCpf, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(pnlBackgroundLayout.createSequentialGroup()
+                        .addGap(64, 64, 64)
                         .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(lblEmail)
-                            .addComponent(lblNivelAcesso))
+                            .addGroup(pnlBackgroundLayout.createSequentialGroup()
+                                .addComponent(btnNovo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(pnlBackgroundLayout.createSequentialGroup()
+                                .addComponent(lblCpf)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtCpf, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(pnlBackgroundLayout.createSequentialGroup()
+                                .addComponent(lblEmail)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackgroundLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(lblEmail2)
+                            .addComponent(lblEmail1))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(cmbNivelAcesso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(txtTelefone, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtEndereco, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addContainerGap(68, Short.MAX_VALUE))
         );
         pnlBackgroundLayout.setVerticalGroup(
@@ -329,21 +318,17 @@ public class NovoCliente extends javax.swing.JDialog {
                     .addComponent(lblEmail))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblNivelAcesso)
-                    .addComponent(cmbNivelAcesso, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtTelefone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblEmail1, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtLogin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblLogin))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblSenha)
-                    .addComponent(pwdSenha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                    .addComponent(txtEndereco, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblEmail2))
+                .addGap(36, 36, 36)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnNovo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(24, Short.MAX_VALUE))
+                .addContainerGap(34, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -363,65 +348,77 @@ public class NovoCliente extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     /**
-     * Manipula o evento de ganho de foco do campo Nome.
+     * Interrompe o processo de cadastro do usuário.
      * <p>
-     * Remove o placeholder "Ex.: João da Silva" e restaura a cor da fonte 
-     * principal (dourado) para a entrada de dados.
+     * Exibe um modal de confirmação. Caso aceito, descarta a janela e os dados não salvos.
      * </p>
-     * @param evt Evento de foco disparado pelo componente.
+     * @param evt Evento de clique do botão "Cancelar".
      */
-    private void txtNomeFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNomeFocusGained
-        // Tira o place Holder e volta a cor da fonte ao normal
-        if (txtNome.getText().equals("Ex.: João da Silva")) {
-            txtNome.setText("");
-            txtNome.setForeground(new java.awt.Color(212, 175, 55));
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+        // TODO add your handling code here:
+        int confirmacao = 0;
+        confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente cancelar o cadastro?\nObs.: Os dados inseridos nesta tela serão perdidos!");
+        if(confirmacao == JOptionPane.YES_OPTION){
+            this.dispose();
         }
-    }//GEN-LAST:event_txtNomeFocusGained
+    }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**
-     * Manipula o evento de perda de foco do campo Nome.
+     * Processa a rotina de validação e salvamento do novo usuário.
      * <p>
-     * Retorna o texto de dica e a cor de fonte escura caso o campo fique vazio.
+     * Extrai os dados do formulário e realiza validações de segurança para garantir 
+     * que os placeholders não sejam salvos no banco. Mapeia o item selecionado na combobox 
+     * para o enum {@link model.NivelAcesso} e invoca a regra de negócio centralizada 
+     * no {@link Controller.LoginController#cadastrarUsuario(String, String, String, model.NivelAcesso, String)} 
+     * para persistência e criptografia de senha.
      * </p>
-     * @param evt Evento de foco disparado pelo componente.
+     * @param evt Evento de clique do botão "Salvar".
      */
-    private void txtNomeFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNomeFocusLost
-        // Adiciona novamente o Place Holder com a cor mais escura
-        if (txtNome.getText().isEmpty()) {
-            txtNome.setForeground(new java.awt.Color(106, 78, 28));
-            txtNome.setText("Ex.: João da Silva");
+    private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
+        try {
+            // 1. Coleta os dados que o usuário digitou na tela
+            String nome = txtNome.getText();
+            String cpf = txtCpf.getText();
+            String email = txtEmail.getText();
+            
+            // ATENÇÃO: Crie esses dois campos no NetBeans para o código funcionar!
+            String telefone = txtTelefone.getText(); 
+            String endereco = txtEndereco.getText(); 
+
+            // 2. Validações de segurança: Impede de salvar se os campos obrigatórios estiverem vazios ou com placeholder
+            if (nome.startsWith("Ex.:") || cpf.startsWith("Ex.:") || nome.trim().isEmpty() || cpf.trim().isEmpty()) {
+                throw new Exception("Por favor, preencha os campos obrigatórios (Nome e CPF) com dados reais.");
+            }
+
+            // 3. Limpa os placeholders dos campos opcionais para não salvar "Ex.:" no banco
+            if (email.startsWith("Ex.:")) email = "";
+            if (telefone.startsWith("Ex.:")) telefone = "";
+            if (endereco.startsWith("Ex.:")) endereco = "";
+
+            // 4. Chama o Controller para salvar no banco
+            Controller.ClienteController controller = new Controller.ClienteController();
+            controller.cadastrarCliente(nome, cpf, telefone, email, endereco);
+
+            // 5. Sucesso!
+            javax.swing.JOptionPane.showMessageDialog(this, "Cliente cadastrado com sucesso no sistema!");
+            this.dispose(); // Fecha a janelinha
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage(), "Erro ao cadastrar", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
-    }//GEN-LAST:event_txtNomeFocusLost
+    }//GEN-LAST:event_btnNovoActionPerformed
 
     /**
-     * Manipula o evento de ganho de foco do campo CPF.
-     * <p>
-     * Remove o placeholder "Ex.: 12312312312" para permitir a digitação.
-     * </p>
+     * Manipula o evento de perda de foco do campo E-mail.
      * @param evt Evento de foco.
      */
-    private void txtCpfFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCpfFocusGained
-        // Tira o place Holder e volta a cor da fonte ao normal
-        if (txtCpf.getText().equals("Ex.: 12312312312")) {
-            txtCpf.setText("");
-            txtCpf.setForeground(new java.awt.Color(212, 175, 55));
-        }
-    }//GEN-LAST:event_txtCpfFocusGained
-
-    /**
-     * Manipula o evento de perda de foco do campo CPF.
-     * <p>
-     * Restaura o placeholder numérico se nenhum dado for inserido.
-     * </p>
-     * @param evt Evento de foco.
-     */
-    private void txtCpfFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCpfFocusLost
+    private void txtEmailFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
-        if (txtCpf.getText().isEmpty()) {
-            txtCpf.setForeground(new java.awt.Color(106, 78, 28));
-            txtCpf.setText("Ex.: 12312312312");
+        if (txtEmail.getText().isEmpty()) {
+            txtEmail.setForeground(new java.awt.Color(106, 78, 28));
+            txtEmail.setText("Ex.: joao.silva@dominio.com");
         }
-    }//GEN-LAST:event_txtCpfFocusLost
+    }//GEN-LAST:event_txtEmailFocusLost
 
     /**
      * Manipula o evento de ganho de foco do campo E-mail.
@@ -439,118 +436,89 @@ public class NovoCliente extends javax.swing.JDialog {
     }//GEN-LAST:event_txtEmailFocusGained
 
     /**
-     * Manipula o evento de perda de foco do campo E-mail.
-     * @param evt Evento de foco.
-     */
-    private void txtEmailFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEmailFocusLost
-        // Adiciona novamente o Place Holder com a cor mais escura
-        if (txtEmail.getText().isEmpty()) {
-            txtEmail.setForeground(new java.awt.Color(106, 78, 28));
-            txtEmail.setText("Ex.: joao.silva@dominio.com");
-        }
-    }//GEN-LAST:event_txtEmailFocusLost
-
-    /**
-     * Altera a cor do texto da caixa de seleção de Nível de Acesso (ComboBox).
+     * Manipula o evento de perda de foco do campo CPF.
      * <p>
-     * Aplica uma cor escura caso a opção neutra ("Selecione") esteja ativa, e muda 
-     * para o dourado de destaque quando um nível válido (Administrador/Operador) é selecionado.
+     * Restaura o placeholder numérico se nenhum dado for inserido.
      * </p>
-     * @param evt Evento de mudança de estado do item.
-     */
-    private void cmbNivelAcessoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbNivelAcessoItemStateChanged
-        if(cmbNivelAcesso.toString().equals("Selecione")){
-            cmbNivelAcesso.setForeground(new java.awt.Color(106, 78, 28));
-        }
-        else{
-            cmbNivelAcesso.setForeground(new java.awt.Color(212, 175, 55));
-        }
-    }//GEN-LAST:event_cmbNivelAcessoItemStateChanged
-
-    /**
-     * Manipula o evento de ganho de foco do campo Login.
      * @param evt Evento de foco.
      */
-    private void txtLoginFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtLoginFocusGained
+    private void txtCpfFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCpfFocusLost
+        // Adiciona novamente o Place Holder com a cor mais escura
+        if (txtCpf.getText().isEmpty()) {
+            txtCpf.setForeground(new java.awt.Color(106, 78, 28));
+            txtCpf.setText("Ex.: 12312312312");
+        }
+    }//GEN-LAST:event_txtCpfFocusLost
+
+    /**
+     * Manipula o evento de ganho de foco do campo CPF.
+     * <p>
+     * Remove o placeholder "Ex.: 12312312312" para permitir a digitação.
+     * </p>
+     * @param evt Evento de foco.
+     */
+    private void txtCpfFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCpfFocusGained
         // Tira o place Holder e volta a cor da fonte ao normal
-        if (txtLogin.getText().equals("Ex.: joao.silva")) {
-            txtLogin.setText("");
-            txtLogin.setForeground(new java.awt.Color(212, 175, 55));
+        if (txtCpf.getText().equals("Ex.: 12312312312")) {
+            txtCpf.setText("");
+            txtCpf.setForeground(new java.awt.Color(212, 175, 55));
         }
-    }//GEN-LAST:event_txtLoginFocusGained
+    }//GEN-LAST:event_txtCpfFocusGained
 
     /**
-     * Manipula o evento de perda de foco do campo Login.
-     * @param evt Evento de foco.
+     * Manipula o evento de perda de foco do campo Nome.
+     * <p>
+     * Retorna o texto de dica e a cor de fonte escura caso o campo fique vazio.
+     * </p>
+     * @param evt Evento de foco disparado pelo componente.
      */
-    private void txtLoginFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtLoginFocusLost
+    private void txtNomeFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNomeFocusLost
         // Adiciona novamente o Place Holder com a cor mais escura
-        if (txtLogin.getText().isEmpty()) {
-            txtLogin.setForeground(new java.awt.Color(106, 78, 28));
-            txtLogin.setText("Ex.: joao.silva");
+        if (txtNome.getText().isEmpty()) {
+            txtNome.setForeground(new java.awt.Color(106, 78, 28));
+            txtNome.setText("Ex.: João da Silva");
         }
-    }//GEN-LAST:event_txtLoginFocusLost
+    }//GEN-LAST:event_txtNomeFocusLost
 
     /**
-     * Processa a rotina de validação e salvamento do novo usuário.
+     * Manipula o evento de ganho de foco do campo Nome.
      * <p>
-     * Extrai os dados do formulário e realiza validações de segurança para garantir 
-     * que os placeholders não sejam salvos no banco. Mapeia o item selecionado na combobox 
-     * para o enum {@link model.NivelAcesso} e invoca a regra de negócio centralizada 
-     * no {@link Controller.LoginController#cadastrarUsuario(String, String, String, model.NivelAcesso, String)} 
-     * para persistência e criptografia de senha.
+     * Remove o placeholder "Ex.: João da Silva" e restaura a cor da fonte 
+     * principal (dourado) para a entrada de dados.
      * </p>
-     * @param evt Evento de clique do botão "Salvar".
+     * @param evt Evento de foco disparado pelo componente.
      */
-    private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
-     try {
-            // 1. Coleta os dados que o usuário digitou na tela
-            String nome = txtNome.getText();
-            String cpf = txtCpf.getText();
-            String login = txtLogin.getText();
-            String senha = new String(pwdSenha.getPassword());
-            int nivelIndex = cmbNivelAcesso.getSelectedIndex();
-
-            // 2. Validações de segurança: Impede de salvar se o usuário não preencheu ou deixou o "Ex.:"
-            if (nivelIndex == 0) {
-                throw new Exception("Por favor, selecione o Nível de Acesso.");
-            }
-            if (nome.startsWith("Ex.:") || cpf.startsWith("Ex.:") || login.startsWith("Ex.:") || senha.equals("0123456789012345")) {
-                throw new Exception("Por favor, preencha todos os campos com os dados reais do novo usuário.");
-            }
-
-            // Define se é Admin ou Operador com base na combobox
-            model.NivelAcesso nivel = (nivelIndex == 1) ? model.NivelAcesso.ADMINISTRADOR : model.NivelAcesso.OPERADOR;
-
-            // 3. Chama o Controller para salvar no banco (Usamos o LoginController porque a regra de criptografia já está lá!)
-            Controller.LoginController controller = new Controller.LoginController();
-            controller.cadastrarUsuario(nome, login, senha, nivel, cpf);
-
-            // 4. Sucesso!
-            javax.swing.JOptionPane.showMessageDialog(this, "Usuário cadastrado com sucesso no sistema!");
-            this.dispose(); // Fecha a janelinha
-
-        } catch (Exception e) {
-            // Se o CPF já existir ou der outro erro, avisa na tela
-            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage(), "Erro ao cadastrar", javax.swing.JOptionPane.ERROR_MESSAGE);
+    private void txtNomeFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtNomeFocusGained
+        // Tira o place Holder e volta a cor da fonte ao normal
+        if (txtNome.getText().equals("Ex.: João da Silva")) {
+            txtNome.setText("");
+            txtNome.setForeground(new java.awt.Color(212, 175, 55));
         }
-    }//GEN-LAST:event_btnNovoActionPerformed
+    }//GEN-LAST:event_txtNomeFocusGained
 
-    /**
-     * Interrompe o processo de cadastro do usuário.
-     * <p>
-     * Exibe um modal de confirmação. Caso aceito, descarta a janela e os dados não salvos.
-     * </p>
-     * @param evt Evento de clique do botão "Cancelar".
-     */
-    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+    private void txtTelefoneFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtTelefoneFocusGained
         // TODO add your handling code here:
-        int confirmacao = 0;
-        confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente cancelar o cadastro?\nObs.: Os dados inseridos nesta tela serão perdidos!");
-        if(confirmacao == JOptionPane.YES_OPTION){
-            this.dispose();            
-        }
-    }//GEN-LAST:event_btnCancelarActionPerformed
+    }//GEN-LAST:event_txtTelefoneFocusGained
+
+    private void txtTelefoneFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtTelefoneFocusLost
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtTelefoneFocusLost
+
+    private void txtTelefoneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTelefoneActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtTelefoneActionPerformed
+
+    private void txtEnderecoFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEnderecoFocusGained
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtEnderecoFocusGained
+
+    private void txtEnderecoFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEnderecoFocusLost
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtEnderecoFocusLost
+
+    private void txtEnderecoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEnderecoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtEnderecoActionPerformed
 
     /**
      * Ponto de entrada independente para instanciar a janela.
@@ -594,20 +562,18 @@ public class NovoCliente extends javax.swing.JDialog {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnNovo;
-    private javax.swing.JComboBox<String> cmbNivelAcesso;
     private javax.swing.JLabel lblCpf;
     private javax.swing.JLabel lblEmail;
-    private javax.swing.JLabel lblLogin;
-    private javax.swing.JLabel lblNivelAcesso;
+    private javax.swing.JLabel lblEmail1;
+    private javax.swing.JLabel lblEmail2;
     private javax.swing.JLabel lblNome;
     private javax.swing.JLabel lblNovoUsuario;
-    private javax.swing.JLabel lblSenha;
     private javax.swing.JPanel pnlBackground;
     private javax.swing.JPanel pnlLinhaDecorativa;
-    private javax.swing.JPasswordField pwdSenha;
     private javax.swing.JTextField txtCpf;
     private javax.swing.JTextField txtEmail;
-    private javax.swing.JTextField txtLogin;
+    private javax.swing.JTextField txtEndereco;
     private javax.swing.JTextField txtNome;
+    private javax.swing.JTextField txtTelefone;
     // End of variables declaration//GEN-END:variables
 }
