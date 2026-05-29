@@ -254,6 +254,7 @@ public class AlterarSenha extends javax.swing.JDialog {
         if(pin >= 0){
             if(txtCodigo.getText().equals(String.valueOf(pin))){
                 
+                txtCodigo.setVisible(false);
             }
         }
         else{
