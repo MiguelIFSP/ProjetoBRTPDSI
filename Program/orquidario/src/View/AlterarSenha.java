@@ -64,6 +64,8 @@ public class AlterarSenha extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AlterarSenha.class.getName());
 
+    private int pin;
+    
     /**
      * Construtor da janela modal de Novo Usuário.
      * <p>
@@ -74,10 +76,12 @@ public class AlterarSenha extends javax.swing.JDialog {
      * @param parent O formulário pai (Frame) que invocou este diálogo.
      * @param modal  Se {@code true}, bloqueia a interação com outras janelas da aplicação.
      */
-    public AlterarSenha(java.awt.Frame parent, boolean modal) {
+    public AlterarSenha(java.awt.Frame parent, boolean modal, int pin) {
         super(parent, modal);
         initComponents();
         aplicarFonteCustomizada();
+        
+        this.pin = pin;
     }
 
     /**
@@ -247,36 +251,15 @@ public class AlterarSenha extends javax.swing.JDialog {
      * @param evt Evento de clique do botão "Salvar".
      */
     private void btnAvançarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAvançarActionPerformed
-        
-        /*try {
-        
-            // 1. Coleta os dados que o usuário digitou na tela
-            String nome = txtCodigo.getText();
-            
-            // 2. Validações de segurança: Impede de salvar se o usuário não preencheu ou deixou o "Ex.:"
-            if (nivelIndex == 0) {
-                throw new Exception("Por favor, selecione o Nível de Acesso.");
+        if(pin >= 0){
+            if(txtCodigo.getText().equals(String.valueOf(pin))){
+                
             }
-            if (nome.startsWith("Ex.:") || cpf.startsWith("Ex.:") || login.startsWith("Ex.:") || senha.equals("0123456789012345")) {
-                throw new Exception("Por favor, preencha todos os campos com os dados reais do novo usuário.");
-            }
-
-            // Define se é Admin ou Operador com base na combobox
-            model.NivelAcesso nivel = (nivelIndex == 1) ? model.NivelAcesso.ADMINISTRADOR : model.NivelAcesso.OPERADOR;
-
-            // 3. Chama o Controller para salvar no banco (Usamos o LoginController porque a regra de criptografia já está lá!)
-            Controller.LoginController controller = new Controller.LoginController();
-            controller.cadastrarUsuario(nome, login, senha, nivel, cpf);
-
-            // 4. Sucesso!
-            javax.swing.JOptionPane.showMessageDialog(this, "Usuário cadastrado com sucesso no sistema!");
-            this.dispose(); // Fecha a janelinha
-
-        } catch (Exception e) {
-            // Se o CPF já existir ou der outro erro, avisa na tela
-            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage(), "Erro ao cadastrar", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
-        */
+        else{
+            System.out.println("PIN enviado inválido. Por favor, inicie novamente o processo de troca de senha,");
+            this.dispose();
+        }
     }//GEN-LAST:event_btnAvançarActionPerformed
 
     /**
@@ -337,7 +320,7 @@ public class AlterarSenha extends javax.swing.JDialog {
         java.awt.EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {
-                AlterarSenha dialog = new AlterarSenha(new javax.swing.JFrame(), true);
+                AlterarSenha dialog = new AlterarSenha(new javax.swing.JFrame(), true, -1);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {

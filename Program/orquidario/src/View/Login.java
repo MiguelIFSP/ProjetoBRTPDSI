@@ -313,9 +313,15 @@ public class Login extends javax.swing.JFrame {
     private void btnAlterarSenhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlterarSenhaActionPerformed
         //verifica se foi informado um e-mail na tela de login
         if(!txtUsuario.getText().equals("oliveira.lucas@dominio.com") && !txtUsuario.getText().isBlank() && !txtUsuario.getText().isEmpty() && txtUsuario.getText().contains("@")){
-            LoginController.alterarSenha(txtUsuario.getText().trim());
-            AlterarSenha alterar = new AlterarSenha(this, true);
-            alterar.setVisible(true);
+            int enviado = LoginController.enviarEmail(txtUsuario.getText().trim());
+            if(enviado >= 0){
+                AlterarSenha alterar = new AlterarSenha(this, true, enviado);
+                alterar.setVisible(true);
+            }
+            else{
+                JOptionPane.showMessageDialog(rootPane, "No momento não foi possível enviar o código de validação para troca de senha.\n"
+                        + "Por favor, corrija sua conexão com a internet ou tente novamente mais tarde.");
+            }
         }
         else{
             JOptionPane.showMessageDialog(rootPane, "Digite um e-mail na tela de login para poder alterar a senha!");
