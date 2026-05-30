@@ -27,6 +27,9 @@ import javax.swing.filechooser.FileNameExtensionFilter;
  */
 public class EditarSemente extends javax.swing.JDialog {
 
+    
+     private Integer idEdicao;
+     private byte[] imagemSelecionada = null;
     /**
      * Carrega e aplica as fontes tipográficas customizadas da identidade visual do orquidário.
      * <p>
@@ -77,7 +80,6 @@ public class EditarSemente extends javax.swing.JDialog {
         }
     }
    
-    private byte[] imagemSelecionada;
 
     private void getFoto() {
         JFileChooser fc = new JFileChooser();
@@ -136,31 +138,59 @@ public class EditarSemente extends javax.swing.JDialog {
      * @param modal   Define se a janela suspende a execução da tela de fundo.
      * @param semente Objeto com os dados completos obtidos do banco de dados.
      */
+    /**
+     * Construtor da janela modal de Editar Semente.
+     * Recebe a semente selecionada na tabela e preenche os campos automaticamente.
+     */
     public EditarSemente(java.awt.Frame parent, boolean modal, model.Semente semente) {
         super(parent, modal);
         initComponents();
-        
+        aplicarFonteCustomizada();
+
         if (semente != null) {
-            this.idSementeEdicao = semente.getId();
+            // 1. Guarda o ID para usarmos na hora de salvar!
+            this.idEdicao = semente.getId();
             
-            // Formatador para transformar a data do banco em texto para a tela
-            java.time.format.DateTimeFormatter formatador = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
-            
-            // Preenche os campos
+            // 2. Preenche os campos de texto e aplica a cor dourada
             txtNome.setText(semente.getNome());
+            txtNome.setForeground(new java.awt.Color(212, 175, 55));
+            
             txtEspecie.setText(semente.getEspecie());
+            txtEspecie.setForeground(new java.awt.Color(212, 175, 55));
+            
             txtQuantidade.setText(String.valueOf(semente.getQuantidade()));
-            txtDataColeta.setText(semente.getDataColeta().format(formatador));
+            txtQuantidade.setForeground(new java.awt.Color(212, 175, 55));
+            
+            // Formata a data de volta para String (DD/MM/AAAA)
+            if (semente.getDataColeta() != null) {
+                java.time.format.DateTimeFormatter fmt = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
+                txtDataColeta.setText(semente.getDataColeta().format(fmt));
+                txtDataColeta.setForeground(new java.awt.Color(212, 175, 55));
+            }
+            
             txtOrigem.setText(semente.getOrigem());
+            txtOrigem.setForeground(new java.awt.Color(212, 175, 55));
+            
             cmbViabilidade.setSelectedItem(semente.getViabilidade());
             
-            // Deixa tudo dourado tirando a cor do placeholder
-            java.awt.Color dourado = new java.awt.Color(212, 175, 55);
-            txtNome.setForeground(dourado);
-            txtEspecie.setForeground(dourado);
-            txtQuantidade.setForeground(dourado);
-            txtDataColeta.setForeground(dourado);
-            txtOrigem.setForeground(dourado);
+            // 3. Carrega a foto se a semente tiver uma!
+            if (semente.getFoto() != null) {
+                this.imagemSelecionada = semente.getFoto(); // Guarda em memória caso ele salve sem alterar
+                
+                javax.swing.ImageIcon image = new javax.swing.ImageIcon(semente.getFoto());
+                
+                // Evita erro de tamanho 0 caso a tela ainda esteja sendo desenhada
+                int w = lblFoto.getWidth() > 0 ? lblFoto.getWidth() : 237;
+                int h = lblFoto.getHeight() > 0 ? lblFoto.getHeight() : 237;
+                
+                java.awt.Image nova = image.getImage().getScaledInstance(w, h, java.awt.Image.SCALE_SMOOTH);
+                
+                lblFoto.setText("");
+                lblFoto.setIcon(new javax.swing.ImageIcon(nova));
+            } else {
+                lblFoto.setIcon(null);
+                lblFoto.setText("Sem foto cadastrada");
+            }
         }
     }
     
@@ -564,11 +594,13 @@ public class EditarSemente extends javax.swing.JDialog {
             java.time.format.DateTimeFormatter formatador = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
             java.time.LocalDate dataColeta = java.time.LocalDate.parse(dataStr, formatador);
 
-            // 4. Salva no Banco de Dados
+            // 4. Salva no Banco de Dados (Chamando o ATUALIZAR)
             Controller.SementeController controller = new Controller.SementeController();
-            controller.cadastrarSemente(nome, especie, quantidade, dataColeta, origem, viabilidade, imagemSelecionada);
+            
+            // Passamos a variável idEdicao (que você guarda quando a tela abre) como primeiro parâmetro!
+            controller.atualizarSemente(idEdicao, nome, especie, quantidade, dataColeta, origem, viabilidade, imagemSelecionada);
 
-            javax.swing.JOptionPane.showMessageDialog(this, "Semente cadastrada com sucesso no estoque!");
+            javax.swing.JOptionPane.showMessageDialog(this, "Semente atualizada com sucesso no estoque!");
             this.dispose();
 
         } catch (NumberFormatException e) {
@@ -576,7 +608,7 @@ public class EditarSemente extends javax.swing.JDialog {
         } catch (java.time.format.DateTimeParseException e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Data inválida! Use o formato DD/MM/AAAA", "Erro", javax.swing.JOptionPane.ERROR_MESSAGE);
         } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage(), "Erro ao cadastrar", javax.swing.JOptionPane.ERROR_MESSAGE);
+            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage(), "Erro ao atualizar", javax.swing.JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnNovoActionPerformed
 

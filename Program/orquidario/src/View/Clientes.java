@@ -182,9 +182,9 @@ public class Clientes extends javax.swing.JFrame {
         javax.swing.table.TableColumnModel colunas = tblClientes.getColumnModel();
 
         // Verifica se as colunas já foram criadas para evitar erros
-        if (colunas.getColumnCount() > 0) {
+       if (colunas.getColumnCount() > 0) {
 
-            // Coluna 0: Checkbox (Trava exatamente em 40 pixels)
+            // Coluna 0: Checkbox (Trava exatamente em 80 pixels)
             colunas.getColumn(0).setMinWidth(80);
             colunas.getColumn(0).setMaxWidth(80);
             colunas.getColumn(0).setPreferredWidth(80);
@@ -192,22 +192,17 @@ public class Clientes extends javax.swing.JFrame {
             // Coluna 1: Nome (Deixa livre para esticar, mas define um tamanho inicial bom)
             colunas.getColumn(1).setMinWidth(670);
             colunas.getColumn(1).setMaxWidth(670);
-            colunas.getColumn(1).setPreferredWidth(670);
+            colunas.getColumn(1).setPreferredWidth (670);
 
-            // Coluna 2: Login
+            // Coluna 2: Email
             colunas.getColumn(2).setMinWidth(150);
             colunas.getColumn(2).setMaxWidth(150);
             colunas.getColumn(2).setPreferredWidth(150);
 
-            // Coluna 3: Nível de Acesso (Trava em 120 pixels)
+            // Coluna 3: CPF (Trava em 150 pixels, ideal para o formato de CPF)
             colunas.getColumn(3).setMinWidth(150);
             colunas.getColumn(3).setMaxWidth(150);
             colunas.getColumn(3).setPreferredWidth(150);
-
-            // Coluna 4: CPF (Trava em 120 pixels, ideal para o formato de CPF)
-            colunas.getColumn(4).setMinWidth(150);
-            colunas.getColumn(4).setMaxWidth(150);
-            colunas.getColumn(4).setPreferredWidth(150);
         }
 
         //Impede que o usuário tente arrastar e redimensionar 
