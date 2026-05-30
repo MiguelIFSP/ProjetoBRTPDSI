@@ -78,8 +78,8 @@ public class SementeController {
      * @param viabilidade O novo status de viabilidade.
      * @throws Exception Se o ID informado não for encontrado no banco de dados.
      */
-    public void atualizarSemente(Integer id, String nome, String especie, Integer quantidade, LocalDate dataColeta, String origem, String viabilidade) throws Exception {
-        Semente semente = dao.buscarPorId(id);
+    public void atualizarSemente(Integer id, String nome, String especie, Integer quantidade, java.time.LocalDate dataColeta, String origem, String viabilidade, byte[] foto) throws Exception {
+        model.Semente semente = dao.buscarPorId(id);
         if (semente == null) {
             throw new Exception("Semente não encontrada no sistema.");
         }
@@ -90,6 +90,12 @@ public class SementeController {
         semente.setDataColeta(dataColeta);
         semente.setOrigem(origem);
         semente.setViabilidade(viabilidade);
+        
+        // Se o usuário selecionou uma imagem nova na tela de edição, nós atualizamos.
+        // Se a "imagemSelecionada" vier nula, significa que ele não mexeu na foto, então mantemos a que já estava no banco!
+        if (foto != null) {
+            semente.setFoto(foto);
+        }
 
         dao.atualizar(semente);
     }
