@@ -2,6 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/UnitTests/JUnit4TestClass.java to edit this template
  */
+
 package Controller;
 
 import java.time.LocalDate;
@@ -64,7 +65,8 @@ public class SementeControllerTest {
         
         if (!lista.isEmpty()) {
             Semente s = lista.get(0);
-            instance.atualizarSemente(s.getId(), "Nome Editado", s.getEspecie(), 100, s.getDataColeta(), s.getOrigem(), "95%");
+            // CORREÇÃO: Adicionado o 'null' no final para o parâmetro de foto!
+            instance.atualizarSemente(s.getId(), "Nome Editado", s.getEspecie(), 100, s.getDataColeta(), s.getOrigem(), "95%", null);
         } else {
             System.out.println("Pulei atualizar: Nenhuma semente no banco.");
         }

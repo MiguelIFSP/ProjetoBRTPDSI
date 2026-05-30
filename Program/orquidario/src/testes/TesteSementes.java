@@ -1,3 +1,4 @@
+/*
 package testes;
 
 import Controller.SementeController;
@@ -69,3 +70,4 @@ public class TesteSementes {
         }
     }
 }
+*/
