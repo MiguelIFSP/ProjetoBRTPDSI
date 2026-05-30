@@ -32,7 +32,7 @@ public class EmailUtils {
         props.put("mail.smtp.host", "smtp.gmail.com");
         props.put("mail.smtp.port", "587");
         props.put("mail.smtp.ssl.protocols", "TLSv1.2");
-
+        
         // Autenticação da conta
         Session session = Session.getInstance(props, new javax.mail.Authenticator() {
             @Override
@@ -40,7 +40,6 @@ public class EmailUtils {
                 return new PasswordAuthentication(REMETENTE, SENHA_APP);
             }
         });
-
         try {
             // Montagem do E-mail
             Message message = new MimeMessage(session);
