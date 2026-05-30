@@ -306,6 +306,7 @@ public class AlterarSenha extends javax.swing.JDialog {
                 else{
                     validado = false;
                 }
+                this.dispose();
             }
             else{
                 System.out.println("PIN enviado inválido. Por favor, inicie novamente o processo de troca de senha,");
@@ -395,9 +396,20 @@ public class AlterarSenha extends javax.swing.JDialog {
     
     public void showEnviando(){
         lblInformacao.setText("Aguarde enquanto enviamos o código de verificação no seu e-mail...");
+        txtCodigo.setEnabled(false);
         txtCodigo.setVisible(false);
+        lblSenha.setVisible(false);
+        lblSenha.setEnabled(false);
+        pwdSenha.setEnabled(false);
+        pwdSenha.setVisible(false);
+        lblConfirmaSenha.setVisible(false);
+        lblConfirmaSenha.setEnabled(false);
+        pwdSenha1.setEnabled(false);
+        pwdSenha1.setVisible(false);
         btnAvançar.setEnabled(false);
         btnAvançar.setVisible(false);
+        
+        modo = "";
     }
     private String modo = "";
     public void showInformarPin(){
@@ -406,12 +418,12 @@ public class AlterarSenha extends javax.swing.JDialog {
         txtCodigo.setVisible(true);
         lblSenha.setVisible(false);
         lblSenha.setEnabled(false);
-        pwdSenha.setEnabled(true);
-        pwdSenha.setVisible(true);
+        pwdSenha.setEnabled(false);
+        pwdSenha.setVisible(false);
         lblConfirmaSenha.setVisible(false);
         lblConfirmaSenha.setEnabled(false);
-        pwdSenha1.setEnabled(true);
-        pwdSenha1.setVisible(true);
+        pwdSenha1.setEnabled(false);
+        pwdSenha1.setVisible(false);
         
         modo = "PIN";
     }
@@ -420,14 +432,18 @@ public class AlterarSenha extends javax.swing.JDialog {
         txtCodigo.setEnabled(false);
         txtCodigo.setVisible(false);
         
+        lblSenha.setEnabled(true);
         lblSenha.setVisible(true);
         pwdSenha.setEnabled(true);
         pwdSenha.setVisible(true);
+        lblConfirmaSenha.setEnabled(true);
         lblConfirmaSenha.setVisible(true);
         pwdSenha1.setEnabled(true);
         pwdSenha1.setVisible(true);
         modo = "SENHA";
-                
+        
+        btnAvançar.setEnabled(true);
+        btnAvançar.setVisible(true);
         btnAvançar.setText("Alterar");
     }
 

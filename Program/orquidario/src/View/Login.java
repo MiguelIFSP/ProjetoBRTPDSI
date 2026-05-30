@@ -318,6 +318,7 @@ public class Login extends javax.swing.JFrame {
             int enviado = LoginController.enviarEmail(txtUsuario.getText().trim());
             if(enviado >= 0){
                 enviar.dispose();
+                
                 AlterarSenha validarPin = new AlterarSenha(this, true);
                 validarPin.showInformarPin();
                 validarPin.setVisible(true);
