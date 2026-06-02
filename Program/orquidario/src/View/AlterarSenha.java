@@ -306,7 +306,9 @@ public class AlterarSenha extends javax.swing.JDialog {
                 else{
                     validado = false;
                 }
-                this.dispose();
+                this.setVisible(false);
+                this.showInputSenha();
+                this.setVisible(true);
             }
             else{
                 System.out.println("PIN enviado inválido. Por favor, inicie novamente o processo de troca de senha,");
@@ -447,6 +449,7 @@ public class AlterarSenha extends javax.swing.JDialog {
         btnAvançar.setText("Alterar");
     }
 
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAvançar;
     private javax.swing.JButton btnCancelar;

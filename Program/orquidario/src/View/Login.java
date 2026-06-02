@@ -319,10 +319,9 @@ public class Login extends javax.swing.JFrame {
             if(enviado >= 0){
                 enviar.dispose();
                 
-                AlterarSenha validarPin = new AlterarSenha(this, true);
-                validarPin.showInformarPin();
-                validarPin.setVisible(true);
-                if(validarPin.getValidado()){
+                /*AlterarSenha validarPin = new AlterarSenha(this, true);
+                boolean validado = validarPin.validar();
+                if(validado){
                     validarPin.dispose();
                     
                     AlterarSenha alterar = new AlterarSenha(this, true);
@@ -332,7 +331,7 @@ public class Login extends javax.swing.JFrame {
                 else{
                     JOptionPane.showMessageDialog(rootPane, "Código incorredo digitado!\n"
                             + "Digite novamente e clique em avançar");
-                }
+                }*/
             }
             else{
                 JOptionPane.showMessageDialog(rootPane, "No momento não foi possível enviar o código de validação para troca de senha.\n"
