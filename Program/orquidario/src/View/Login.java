@@ -4,6 +4,7 @@
  */
 package View;
 
+import Controller.AlterarSenhaController;
 import java.awt.Font;
 import java.io.InputStream;
 import Controller.LoginController;
@@ -312,30 +313,18 @@ public class Login extends javax.swing.JFrame {
      */
     private void btnAlterarSenhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAlterarSenhaActionPerformed
         //verifica se foi informado um e-mail na tela de login
-        if(!txtUsuario.getText().equals("oliveira.lucas@dominio.com") && !txtUsuario.getText().isBlank() && !txtUsuario.getText().isEmpty() && txtUsuario.getText().contains("@")){
-            AlterarSenha enviar = new AlterarSenha(this, true);
-            enviar.showEnviando();
-            int enviado = LoginController.enviarEmail(txtUsuario.getText().trim());
-            if(enviado >= 0){
-                enviar.dispose();
-                
-                /*AlterarSenha validarPin = new AlterarSenha(this, true);
-                boolean validado = validarPin.validar();
-                if(validado){
-                    validarPin.dispose();
-                    
-                    AlterarSenha alterar = new AlterarSenha(this, true);
-                    alterar.showInputSenha();
-                    alterar.setVisible(true);
-                }
-                else{
-                    JOptionPane.showMessageDialog(rootPane, "Código incorredo digitado!\n"
-                            + "Digite novamente e clique em avançar");
-                }*/
-            }
-            else{
-                JOptionPane.showMessageDialog(rootPane, "No momento não foi possível enviar o código de validação para troca de senha.\n"
-                        + "Por favor, corrija sua conexão com a internet ou tente novamente mais tarde.");
+        if(    !txtUsuario.getText().trim().equals("oliveira.lucas@dominio.com")
+            && !txtUsuario.getText().trim().isBlank()
+            && !txtUsuario.getText().trim().isEmpty()
+            && txtUsuario.getText().trim().contains("@")
+            ){
+            boolean alterado = AlterarSenhaController.AlterarSenha(txtUsuario.getText(), this);
+            if(alterado){
+                JOptionPane.showMessageDialog(rootPane,
+                        "Senha alterada com sucesso!\n"
+                        + "\nVolte à tela de login e insira\n"
+                        + " o e-mail e a nova senha para\n"
+                        + "entrar no sistema.");
             }
         }
         else{
