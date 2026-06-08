@@ -5,50 +5,48 @@
 package Controller;
 
 import View.AlterarSenha;
+import java.security.SecureRandom;
 import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JRootPane;
 import javax.swing.table.DefaultTableModel;
+import util.EmailUtils;
 
 /**
  *
  * @author bruno
  */
 public class AlterarSenhaController {
-    public static boolean AlterarSenha(String email, JFrame parentComponent){
+    public boolean AlterarSenha(String email, JFrame parentComponent){
         boolean retorno = false;
         int idUsuario = buscarUsuario(email, parentComponent);
         if(idUsuario > 0){
-            /*
             AlterarSenha enviar = new AlterarSenha(parentComponent, true);
             enviar.showEnviando();
-            int enviado = LoginController.enviarEmail(email);
+            int enviado = enviarEmail(email);
             if(enviado >= 0){
                 enviar.dispose();
-                
-                /*AlterarSenha validarPin = new AlterarSenha(this, true);
-                boolean validado = validarPin.validar();
-                if(validado){
-                    validarPin.dispose();
-                    
-                    AlterarSenha alterar = new AlterarSenha(this, true);
-                    alterar.showInputSenha();
-                    alterar.setVisible(true);
-                }
-                else{
-                    JOptionPane.showMessageDialog(rootPane, "Código incorredo digitado!\n"
-                            + "Digite novamente e clique em avançar");
-                }
+                AlterarSenha validarPin = new AlterarSenha(parentComponent, true);
+                validarPin.showInformarPin();
+        
+                retorno = SolicitarNovaSenha(parentComponent);
             }
             else{
                 JOptionPane.showMessageDialog(parentComponent, "No momento não foi possível enviar o código de validação para troca de senha.\n"
                         + "Por favor, corrija sua conexão com a internet ou tente novamente mais tarde.");
             }
-            */
-            retorno = true;
+        }
+        else{
+            retorno = false;
         }
         return retorno;
+    }
+    
+    public static boolean SolicitarNovaSenha(JFrame parentComponent){
+        AlterarSenha senha = new AlterarSenha(parentComponent, true);
+        senha.showInputSenha();
+        return true;
     }
     
     /*
@@ -92,4 +90,29 @@ public class AlterarSenhaController {
         }
         return retorno;
     }
+    
+    //retorna o pin enviado via e-mail ou
+    //-1 caso não consiga enviar.
+    public static int enviarEmail(String email){
+        // 1. Instancia o gerador de números aleatórios seguro
+        SecureRandom random = new SecureRandom();
+
+        // 2. Gera um número entre 100.000 e 999.999
+        // O nextInt(900000) gera de 0 a 899.999. Somando 100.000 garantimos que sempre terá 6 dígitos.
+        int numeroPin = 100000 + random.nextInt(900000); 
+       
+        // 3. Converte o número para String
+        String pin = String.valueOf(numeroPin);
+
+        // 4. Envia o e-mail com o PIN gerado
+        boolean enviado = EmailUtils.enviarEmailRecuperacao(email, pin);
+        
+        if(enviado){
+            return numeroPin;
+        }
+        else{
+            return -1;
+        }
+    }
+
 }

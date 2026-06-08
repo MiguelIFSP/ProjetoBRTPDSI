@@ -108,30 +108,6 @@ public class LoginController {
         }
     }
     
-    //retorna o pin enviado via e-mail ou
-    //-1 caso não consiga enviar.
-    public static int enviarEmail(String email){
-        // 1. Instancia o gerador de números aleatórios seguro
-        SecureRandom random = new SecureRandom();
-
-        // 2. Gera um número entre 100.000 e 999.999
-        // O nextInt(900000) gera de 0 a 899.999. Somando 100.000 garantimos que sempre terá 6 dígitos.
-        int numeroPin = 100000 + random.nextInt(900000); 
-       
-        // 3. Converte o número para String
-        String pin = String.valueOf(numeroPin);
-
-        // 4. Envia o e-mail com o PIN gerado
-        boolean enviado = EmailUtils.enviarEmailRecuperacao(email, pin);
-        
-        if(enviado){
-            return numeroPin;
-        }
-        else{
-            return -1;
-        }
-    }
-
     /**
      * Gera um Hash criptográfico altamente seguro utilizando a biblioteca jBCrypt.
      * O algoritmo cria um 'Salt' automático e o incorpora ao Hash final, protegendo

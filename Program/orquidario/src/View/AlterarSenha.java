@@ -4,6 +4,7 @@
  */
 package View;
 
+import Controller.AlterarSenhaController;
 import java.awt.Font;
 import java.io.InputStream;
 import javax.swing.JOptionPane;
@@ -84,6 +85,9 @@ public class AlterarSenha extends javax.swing.JDialog {
     }
     public void setPin(int pin){
         this.pin = pin;
+    }
+    public int getPin(){
+        return pin;
     }
     public boolean getValidado(){
         return validado;
@@ -298,20 +302,21 @@ public class AlterarSenha extends javax.swing.JDialog {
      * @param evt Evento de clique do botão "Salvar".
      */
     private void btnAvançarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAvançarActionPerformed
-        if(modo != "" && modo == "PIN"){
+        if(modo.equals("PIN")){
             if(pin >= 0){
-                if(txtCodigo.getText().equals(String.valueOf(pin))){
-                    validado = true;
+                if(txtCodigo.getText().trim().equals(String.valueOf(pin))){
+                    //AlterarSenhaController.SolicitarNovaSenha(this, true);
                 }
                 else{
-                    validado = false;
+                    System.out.println(
+                            "Código incorreto.\n"
+                            + "\n Por favor, insira o pin correto");                    
                 }
-                this.setVisible(false);
-                this.showInputSenha();
-                this.setVisible(true);
             }
             else{
-                System.out.println("PIN enviado inválido. Por favor, inicie novamente o processo de troca de senha,");
+                System.out.println(
+                        "Código enviado inválido.\n"
+                        + "\n Por favor, inicie novamente o processo de troca de senha,");
                 this.dispose();
             }
         }

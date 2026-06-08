@@ -318,7 +318,8 @@ public class Login extends javax.swing.JFrame {
             && !txtUsuario.getText().trim().isEmpty()
             && txtUsuario.getText().trim().contains("@")
             ){
-            boolean alterado = AlterarSenhaController.AlterarSenha(txtUsuario.getText(), this);
+            AlterarSenhaController alterarController = new AlterarSenhaController();
+            boolean alterado = alterarController.AlterarSenha(txtUsuario.getText(), this);
             if(alterado){
                 JOptionPane.showMessageDialog(rootPane,
                         "Senha alterada com sucesso!\n"
