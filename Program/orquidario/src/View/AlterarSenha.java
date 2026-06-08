@@ -77,8 +77,15 @@ public class AlterarSenha extends javax.swing.JDialog {
      *
      * @param parent O formulário pai (Frame) que invocou este diálogo.
      * @param modal  Se {@code true}, bloqueia a interação com outras janelas da aplicação.
+     * @param controller Indica a instância do Controller dessa tela para comunicação
+     * entre eles
      */
     public AlterarSenha(java.awt.Frame parent, boolean modal) {
+        super(parent, modal);
+        initComponents();
+        aplicarFonteCustomizada();
+    }
+    public AlterarSenha(java.awt.Frame parent, boolean modal, AlterarSenhaController controller) {
         super(parent, modal);
         initComponents();
         aplicarFonteCustomizada();
@@ -305,7 +312,7 @@ public class AlterarSenha extends javax.swing.JDialog {
         if(modo.equals("PIN")){
             if(pin >= 0){
                 if(txtCodigo.getText().trim().equals(String.valueOf(pin))){
-                    //AlterarSenhaController.SolicitarNovaSenha(this, true);
+                    
                 }
                 else{
                     System.out.println(

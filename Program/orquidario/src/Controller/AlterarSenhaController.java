@@ -18,6 +18,8 @@ import util.EmailUtils;
  * @author bruno
  */
 public class AlterarSenhaController {
+    private boolean pinValidado;
+    
     public boolean AlterarSenha(String email, JFrame parentComponent){
         boolean retorno = false;
         int idUsuario = buscarUsuario(email, parentComponent);
@@ -27,7 +29,7 @@ public class AlterarSenhaController {
             int enviado = enviarEmail(email);
             if(enviado >= 0){
                 enviar.dispose();
-                AlterarSenha validarPin = new AlterarSenha(parentComponent, true);
+                AlterarSenha validarPin = new AlterarSenha(parentComponent, true, this);
                 validarPin.showInformarPin();
         
                 retorno = true;
@@ -43,8 +45,12 @@ public class AlterarSenhaController {
         return retorno;
     }
     
-    public static boolean SolicitarNovaSenha(JFrame parentComponent){
-        AlterarSenha senha = new AlterarSenha(parentComponent, true);
+    public void setPinValidado(boolean validado){
+        this.pinValidado = validado;
+    }
+    
+    public boolean SolicitarNovaSenha(JFrame parentComponent){
+        AlterarSenha senha = new AlterarSenha(parentComponent, true, this);
         senha.showInputSenha();
         return true;
     }
