@@ -30,7 +30,7 @@ public class AlterarSenhaController {
                 AlterarSenha validarPin = new AlterarSenha(parentComponent, true);
                 validarPin.showInformarPin();
         
-                retorno = SolicitarNovaSenha(parentComponent);
+                retorno = true;
             }
             else{
                 JOptionPane.showMessageDialog(parentComponent, "No momento não foi possível enviar o código de validação para troca de senha.\n"
