@@ -231,13 +231,6 @@ public class EditarCruzamento extends javax.swing.JDialog {
         lblNovoCruzamento = new javax.swing.JLabel();
         pnlLinhaDecorativa = new javax.swing.JPanel();
         pnlMain = new javax.swing.JPanel();
-        pnlDatas = new javax.swing.JPanel();
-        lblDataCruzamento1 = new javax.swing.JLabel();
-        txtDataCruzamento1 = new javax.swing.JFormattedTextField();
-        lblDataEnvio1 = new javax.swing.JLabel();
-        txtDataEnvio1 = new javax.swing.JFormattedTextField();
-        lblDataRecebimento1 = new javax.swing.JLabel();
-        txtDataRecebimento1 = new javax.swing.JFormattedTextField();
         lblFoto1 = new javax.swing.JLabel();
         lblNome1 = new javax.swing.JLabel();
         cmbPlanta1 = new javax.swing.JComboBox<>();
@@ -259,6 +252,13 @@ public class EditarCruzamento extends javax.swing.JDialog {
         lblObservacao2 = new javax.swing.JLabel();
         sclObservacao2 = new javax.swing.JScrollPane();
         txtAreaObservacao2 = new javax.swing.JTextArea();
+        pnlDatas = new javax.swing.JPanel();
+        lblDataCruzamento1 = new javax.swing.JLabel();
+        txtDataCruzamento1 = new javax.swing.JFormattedTextField();
+        lblDataEnvio1 = new javax.swing.JLabel();
+        txtDataEnvio1 = new javax.swing.JFormattedTextField();
+        lblDataRecebimento1 = new javax.swing.JLabel();
+        txtDataRecebimento1 = new javax.swing.JFormattedTextField();
         btnSalvar = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
 
@@ -295,94 +295,6 @@ public class EditarCruzamento extends javax.swing.JDialog {
         pnlMain.setBackground(new java.awt.Color(30, 30, 30));
         pnlMain.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         pnlMain.setMinimumSize(new java.awt.Dimension(920, 277));
-
-        pnlDatas.setBackground(new java.awt.Color(30, 30, 30));
-
-        lblDataCruzamento1.setBackground(new java.awt.Color(10, 10, 10));
-        lblDataCruzamento1.setForeground(new java.awt.Color(212, 175, 55));
-        lblDataCruzamento1.setText("Data Cruzamento:");
-
-        txtDataCruzamento1.setBackground(new java.awt.Color(10, 10, 10));
-        txtDataCruzamento1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
-        txtDataCruzamento1.setForeground(new java.awt.Color(212, 175, 55));
-        try {
-            txtDataCruzamento1.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
-        } catch (java.text.ParseException ex) {
-            ex.printStackTrace();
-        }
-        txtDataCruzamento1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtDataCruzamento1.setText("__/__/____");
-        txtDataCruzamento1.setMinimumSize(new java.awt.Dimension(64, 26));
-        txtDataCruzamento1.setPreferredSize(new java.awt.Dimension(64, 26));
-
-        lblDataEnvio1.setBackground(new java.awt.Color(10, 10, 10));
-        lblDataEnvio1.setForeground(new java.awt.Color(212, 175, 55));
-        lblDataEnvio1.setText("Data Envio Laboratório:");
-
-        txtDataEnvio1.setBackground(new java.awt.Color(10, 10, 10));
-        txtDataEnvio1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
-        txtDataEnvio1.setForeground(new java.awt.Color(212, 175, 55));
-        try {
-            txtDataEnvio1.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
-        } catch (java.text.ParseException ex) {
-            ex.printStackTrace();
-        }
-        txtDataEnvio1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtDataEnvio1.setMinimumSize(new java.awt.Dimension(64, 26));
-        txtDataEnvio1.setPreferredSize(new java.awt.Dimension(64, 26));
-
-        lblDataRecebimento1.setBackground(new java.awt.Color(10, 10, 10));
-        lblDataRecebimento1.setForeground(new java.awt.Color(212, 175, 55));
-        lblDataRecebimento1.setText("Data Recebimento Laboratório:");
-
-        txtDataRecebimento1.setBackground(new java.awt.Color(10, 10, 10));
-        txtDataRecebimento1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
-        txtDataRecebimento1.setForeground(new java.awt.Color(212, 175, 55));
-        try {
-            txtDataRecebimento1.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
-        } catch (java.text.ParseException ex) {
-            ex.printStackTrace();
-        }
-        txtDataRecebimento1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtDataRecebimento1.setMinimumSize(new java.awt.Dimension(64, 26));
-        txtDataRecebimento1.setPreferredSize(new java.awt.Dimension(64, 26));
-        txtDataRecebimento1.addActionListener(this::txtDataRecebimento1ActionPerformed);
-
-        javax.swing.GroupLayout pnlDatasLayout = new javax.swing.GroupLayout(pnlDatas);
-        pnlDatas.setLayout(pnlDatasLayout);
-        pnlDatasLayout.setHorizontalGroup(
-            pnlDatasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlDatasLayout.createSequentialGroup()
-                .addGroup(pnlDatasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(pnlDatasLayout.createSequentialGroup()
-                        .addComponent(lblDataCruzamento1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtDataCruzamento1, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(pnlDatasLayout.createSequentialGroup()
-                        .addComponent(lblDataEnvio1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtDataEnvio1, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(lblDataRecebimento1)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtDataRecebimento1, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        pnlDatasLayout.setVerticalGroup(
-            pnlDatasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlDatasLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(pnlDatasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblDataCruzamento1)
-                    .addComponent(txtDataCruzamento1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(pnlDatasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblDataEnvio1)
-                    .addComponent(txtDataEnvio1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblDataRecebimento1)
-                    .addComponent(txtDataRecebimento1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(8, Short.MAX_VALUE))
-        );
 
         lblFoto1.setBackground(new java.awt.Color(10, 10, 10));
         lblFoto1.setForeground(new java.awt.Color(212, 175, 55));
@@ -510,6 +422,92 @@ public class EditarCruzamento extends javax.swing.JDialog {
         txtAreaObservacao2.setMaximumSize(new java.awt.Dimension(353, 2147483647));
         sclObservacao2.setViewportView(txtAreaObservacao2);
 
+        pnlDatas.setBackground(new java.awt.Color(30, 30, 30));
+
+        lblDataCruzamento1.setBackground(new java.awt.Color(10, 10, 10));
+        lblDataCruzamento1.setForeground(new java.awt.Color(212, 175, 55));
+        lblDataCruzamento1.setText("Data Cruzamento:");
+
+        txtDataCruzamento1.setBackground(new java.awt.Color(10, 10, 10));
+        txtDataCruzamento1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        txtDataCruzamento1.setForeground(new java.awt.Color(212, 175, 55));
+        try {
+            txtDataCruzamento1.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
+        } catch (java.text.ParseException ex) {
+            ex.printStackTrace();
+        }
+        txtDataCruzamento1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtDataCruzamento1.setText("__/__/____");
+        txtDataCruzamento1.setMinimumSize(new java.awt.Dimension(64, 26));
+        txtDataCruzamento1.setPreferredSize(new java.awt.Dimension(64, 26));
+
+        lblDataEnvio1.setBackground(new java.awt.Color(10, 10, 10));
+        lblDataEnvio1.setForeground(new java.awt.Color(212, 175, 55));
+        lblDataEnvio1.setText("Data Envio Laboratório:");
+
+        txtDataEnvio1.setBackground(new java.awt.Color(10, 10, 10));
+        txtDataEnvio1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        txtDataEnvio1.setForeground(new java.awt.Color(212, 175, 55));
+        try {
+            txtDataEnvio1.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
+        } catch (java.text.ParseException ex) {
+            ex.printStackTrace();
+        }
+        txtDataEnvio1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtDataEnvio1.setMinimumSize(new java.awt.Dimension(64, 26));
+        txtDataEnvio1.setPreferredSize(new java.awt.Dimension(64, 26));
+
+        lblDataRecebimento1.setBackground(new java.awt.Color(10, 10, 10));
+        lblDataRecebimento1.setForeground(new java.awt.Color(212, 175, 55));
+        lblDataRecebimento1.setText("Data Recebimento Laboratório:");
+
+        txtDataRecebimento1.setBackground(new java.awt.Color(10, 10, 10));
+        txtDataRecebimento1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        txtDataRecebimento1.setForeground(new java.awt.Color(212, 175, 55));
+        try {
+            txtDataRecebimento1.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
+        } catch (java.text.ParseException ex) {
+            ex.printStackTrace();
+        }
+        txtDataRecebimento1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtDataRecebimento1.setMinimumSize(new java.awt.Dimension(64, 26));
+        txtDataRecebimento1.setPreferredSize(new java.awt.Dimension(64, 26));
+        txtDataRecebimento1.addActionListener(this::txtDataRecebimento1ActionPerformed);
+
+        javax.swing.GroupLayout pnlDatasLayout = new javax.swing.GroupLayout(pnlDatas);
+        pnlDatas.setLayout(pnlDatasLayout);
+        pnlDatasLayout.setHorizontalGroup(
+            pnlDatasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDatasLayout.createSequentialGroup()
+                .addComponent(lblDataEnvio1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtDataEnvio1, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblDataRecebimento1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtDataRecebimento1, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+            .addGroup(pnlDatasLayout.createSequentialGroup()
+                .addComponent(lblDataCruzamento1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtDataCruzamento1, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        pnlDatasLayout.setVerticalGroup(
+            pnlDatasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDatasLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(pnlDatasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblDataCruzamento1)
+                    .addComponent(txtDataCruzamento1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnlDatasLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblDataEnvio1)
+                    .addComponent(lblDataRecebimento1)
+                    .addComponent(txtDataEnvio1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtDataRecebimento1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+        );
+
         javax.swing.GroupLayout pnlMainLayout = new javax.swing.GroupLayout(pnlMain);
         pnlMain.setLayout(pnlMainLayout);
         pnlMainLayout.setHorizontalGroup(
@@ -523,6 +521,9 @@ public class EditarCruzamento extends javax.swing.JDialog {
                     .addComponent(lblObservacao1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlMainLayout.createSequentialGroup()
+                        .addComponent(pnlDatas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(pnlMainLayout.createSequentialGroup()
                         .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(sclObservacao1)
@@ -547,19 +548,16 @@ public class EditarCruzamento extends javax.swing.JDialog {
                                     .addComponent(lblFoto2, javax.swing.GroupLayout.PREFERRED_SIZE, 353, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addComponent(sclObservacao2, javax.swing.GroupLayout.PREFERRED_SIZE, 353, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(txtViabilidade2, javax.swing.GroupLayout.PREFERRED_SIZE, 353, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(40, 40, Short.MAX_VALUE))
-                    .addGroup(pnlMainLayout.createSequentialGroup()
-                        .addComponent(pnlDatas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addGap(40, 40, Short.MAX_VALUE))))
         );
         pnlMainLayout.setVerticalGroup(
             pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlMainLayout.createSequentialGroup()
-                .addGap(29, 29, 29)
+                .addGap(21, 21, 21)
                 .addComponent(pnlDatas, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(pnlMainLayout.createSequentialGroup()
-                        .addGap(30, 30, 30)
+                        .addGap(29, 29, 29)
                         .addGroup(pnlMainLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(pnlMainLayout.createSequentialGroup()
                                 .addComponent(lblFoto1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -602,10 +600,10 @@ public class EditarCruzamento extends javax.swing.JDialog {
                                         .addGap(9, 9, 9)
                                         .addComponent(lblObservacao2)))
                                 .addGap(4, 4, 4))))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlMainLayout.createSequentialGroup()
+                    .addGroup(pnlMainLayout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(pnlLinhaDivisora, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(22, 22, 22))
+                .addGap(49, 49, 49))
         );
 
         btnSalvar.setBackground(new java.awt.Color(212, 175, 55));
@@ -655,7 +653,7 @@ public class EditarCruzamento extends javax.swing.JDialog {
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnSalvar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(52, Short.MAX_VALUE))
+                .addContainerGap(53, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
