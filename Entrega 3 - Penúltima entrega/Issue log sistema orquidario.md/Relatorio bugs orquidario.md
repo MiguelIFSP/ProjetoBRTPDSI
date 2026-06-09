@@ -3,7 +3,10 @@
 ## Tópico 1: Erro de Banco de Dados na Exclusão de Plantas Antigas
 
 **Módulo Afetado:** Tela de Plantas (antiga Sementes / Plantas)
-**Imagens de referência:** `VerificarTelaPlantas.png`, `VerificarTelaPlantas2.png`, `ErroNetBeans.png`
+**Imagens de referência:**
+![Tela de Plantas](Imagens/VerificarTelaPlantas.png)
+![Erro ao excluir](Imagens/VerificarTelaPlantas2.png)
+![Log NetBeans](Imagens/ErroNetBeans.png)
 
 ### O Problema:
 
@@ -24,7 +27,9 @@ INFO: HHH000010: On release of batch it still contained JDBC statements
 
 **Módulos Afetados:** Tela de Plantas e Tela de Cruzamentos
 
-**Imagens de referência:** VerificarTelaPlantas3.png
+**Imagens de referência:**
+![Pop up](Imagens/VerificarTelaPlantas3.png)
+![Pop up 2](Imagens/VerificarTelaPlantas4.png)
 
 ### O Problema:
 
