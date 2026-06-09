@@ -26,10 +26,7 @@
   <Layout>
     <DimensionLayout dim="0">
       <Group type="103" groupAlignment="0" attributes="0">
-          <Group type="102" alignment="0" attributes="0">
-              <Component id="pnlBackground" min="-2" max="-2" attributes="0"/>
-              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-          </Group>
+          <Component id="pnlBackground" min="-2" max="-2" attributes="0"/>
       </Group>
     </DimensionLayout>
     <DimensionLayout dim="1">
@@ -56,7 +53,7 @@
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
-                  <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="22" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" attributes="0">
                           <Group type="103" groupAlignment="0" attributes="0">
@@ -65,9 +62,9 @@
                           </Group>
                           <EmptySpace max="-2" attributes="0"/>
                       </Group>
-                      <Group type="102" attributes="0">
-                          <Component id="pnlMain" pref="1192" max="32767" attributes="0"/>
-                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Group type="102" alignment="1" attributes="0">
+                          <Component id="pnlMain" pref="1140" max="32767" attributes="0"/>
+                          <EmptySpace min="-2" max="-2" attributes="0"/>
                           <Component id="filler1" min="-2" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
                       </Group>
@@ -78,7 +75,7 @@
                   <Component id="btnSalvar" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="btnCancelar" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="157" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="70" max="-2" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -99,12 +96,12 @@
                           <Component id="filler1" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
-                  <EmptySpace pref="62" max="32767" attributes="0"/>
+                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="btnSalvar" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="btnCancelar" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
-                  <EmptySpace max="-2" attributes="0"/>
+                  <EmptySpace pref="31" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -196,7 +193,7 @@
                           </Group>
                           <Group type="102" alignment="0" attributes="0">
                               <Component id="txtDataCruzamento1" min="-2" pref="76" max="-2" attributes="0"/>
-                              <EmptySpace pref="71" max="32767" attributes="0"/>
+                              <EmptySpace max="32767" attributes="0"/>
                               <Component id="lblDataEnvio1" min="-2" max="-2" attributes="0"/>
                               <EmptySpace max="-2" attributes="0"/>
                               <Component id="txtDataEnvio1" min="-2" pref="77" max="-2" attributes="0"/>
@@ -212,37 +209,38 @@
                           <Component id="lblViabilidade2" min="-2" max="-2" attributes="0"/>
                           <Component id="lblDataCruzamento2" min="-2" max="-2" attributes="0"/>
                           <Component id="lblEspecie2" alignment="1" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblNome2" alignment="1" min="-2" max="-2" attributes="0"/>
                           <Component id="lblObservacao2" min="-2" max="-2" attributes="0"/>
+                          <Component id="lblNome2" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="1" attributes="0">
-                          <Group type="102" alignment="1" attributes="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="txtDataCruzamento2" min="-2" pref="76" max="-2" attributes="0"/>
                               <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-                              <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                                  <Group type="103" alignment="1" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="cmbPlanta2" min="-2" max="-2" attributes="0"/>
-                                      <Component id="txtEspecie2" max="32767" attributes="0"/>
-                                      <Component id="txtViabilidade2" max="32767" attributes="0"/>
-                                      <Component id="lblFoto2" alignment="0" min="-2" pref="353" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" alignment="0" attributes="0">
+                              <Group type="103" groupAlignment="1" attributes="0">
+                                  <Group type="102" attributes="0">
+                                      <Component id="lblDataEnvio2" min="-2" max="-2" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0"/>
+                                      <Component id="txtDataEnvio2" min="-2" pref="77" max="-2" attributes="0"/>
+                                  </Group>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="cmbPlanta2" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Component id="txtEspecie2" min="-2" pref="353" max="-2" attributes="0"/>
+                                      <Component id="txtViabilidade2" min="-2" pref="353" max="-2" attributes="0"/>
+                                      <Component id="lblFoto2" min="-2" pref="353" max="-2" attributes="0"/>
                                   </Group>
                                   <Group type="102" alignment="1" attributes="0">
-                                      <Group type="103" groupAlignment="1" attributes="0">
-                                          <Component id="lblDataRecebimento2" min="-2" max="-2" attributes="0"/>
-                                          <Component id="lblDataEnvio2" min="-2" max="-2" attributes="0"/>
-                                      </Group>
+                                      <Component id="lblDataRecebimento2" min="-2" max="-2" attributes="0"/>
                                       <EmptySpace max="-2" attributes="0"/>
-                                      <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="txtDataEnvio2" min="-2" pref="77" max="-2" attributes="0"/>
-                                          <Component id="txtDataRecebimento2" min="-2" pref="77" max="-2" attributes="0"/>
-                                      </Group>
+                                      <Component id="txtDataRecebimento2" min="-2" pref="77" max="-2" attributes="0"/>
                                   </Group>
+                                  <Component id="sclObservacao2" alignment="1" min="-2" pref="353" max="-2" attributes="0"/>
                               </Group>
+                              <EmptySpace pref="136" max="32767" attributes="0"/>
                           </Group>
-                          <Component id="txtDataCruzamento2" alignment="0" min="-2" pref="76" max="-2" attributes="0"/>
-                          <Component id="sclObservacao2" alignment="0" max="32767" attributes="0"/>
                       </Group>
-                      <EmptySpace min="-2" pref="188" max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -270,10 +268,10 @@
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="lblDataEnvio2" alignment="1" min="-2" max="-2" attributes="0"/>
                                   <Component id="txtDataCruzamento2" alignment="3" min="-2" max="-2" attributes="0"/>
                                   <Component id="lblDataCruzamento2" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="txtDataEnvio2" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="txtDataEnvio2" alignment="1" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblDataEnvio2" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
@@ -311,11 +309,13 @@
                                   <Component id="lblViabilidade1" alignment="3" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace min="-2" pref="11" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="lblDataCruzamento1" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="lblDataEnvio1" alignment="1" min="-2" max="-2" attributes="0"/>
-                                  <Component id="txtDataCruzamento1" alignment="3" min="-2" max="-2" attributes="0"/>
-                                  <Component id="txtDataEnvio1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="3" attributes="0">
+                                      <Component id="lblDataCruzamento1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                      <Component id="txtDataCruzamento1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                      <Component id="txtDataEnvio1" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  </Group>
                               </Group>
                               <EmptySpace max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="3" attributes="0">
@@ -361,7 +361,7 @@
                 </Property>
                 <Property name="horizontalTextPosition" type="int" value="0"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[237, 2]"/>
+                  <Dimension value="[353, 2]"/>
                 </Property>
               </Properties>
               <Events>
@@ -428,11 +428,14 @@
                 <Property name="disabledTextColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="1c" green="4e" red="6a" type="rgb"/>
                 </Property>
+                <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[353, 2147483647]"/>
+                </Property>
                 <Property name="minimumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[64, 26]"/>
+                  <Dimension value="[353, 26]"/>
                 </Property>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[70, 26]"/>
+                  <Dimension value="[353, 26]"/>
                 </Property>
               </Properties>
             </Component>
@@ -463,12 +466,16 @@
                     </LineBorder>
                   </Border>
                 </Property>
+                <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[353, 2147483647]"/>
+                </Property>
                 <Property name="minimumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[64, 26]"/>
+                  <Dimension value="[353, 26]"/>
                 </Property>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[70, 26]"/>
+                  <Dimension value="[353, 26]"/>
                 </Property>
+                <Property name="requestFocusEnabled" type="boolean" value="false"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="lblDataCruzamento1">
@@ -614,6 +621,10 @@
                       <Color blue="37" green="af" red="d4" type="rgb"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
+                    <Property name="dragEnabled" type="boolean" value="true"/>
+                    <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                      <Dimension value="[353, 2147483647]"/>
+                    </Property>
                   </Properties>
                 </Component>
               </SubComponents>
@@ -728,11 +739,14 @@
                 <Property name="disabledTextColor" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="1c" green="4e" red="6a" type="rgb"/>
                 </Property>
+                <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[353, 2147483647]"/>
+                </Property>
                 <Property name="minimumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[64, 26]"/>
+                  <Dimension value="[353, 26]"/>
                 </Property>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                  <Dimension value="[70, 26]"/>
+                  <Dimension value="[353, 26]"/>
                 </Property>
               </Properties>
             </Component>
@@ -914,6 +928,9 @@
                       <Color blue="37" green="af" red="d4" type="rgb"/>
                     </Property>
                     <Property name="rows" type="int" value="5"/>
+                    <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                      <Dimension value="[353, 2147483647]"/>
+                    </Property>
                   </Properties>
                 </Component>
               </SubComponents>
