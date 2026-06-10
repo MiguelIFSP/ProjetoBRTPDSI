@@ -51,6 +51,7 @@ public class PaginaInicial extends javax.swing.JFrame {
             
             Font fonteTituloBotoes = fontePFBase.deriveFont(Font.BOLD, 15f);
             lblTituloBtnSementes.setFont(fonteTituloBotoes);
+            lblTituloBtnPlantas.setFont(fonteTituloBotoes);
             lblTituloBtnCruzamentos.setFont(fonteTituloBotoes);
             lblTituloBtnClientes.setFont(fonteTituloBotoes);
             lblTituloBtnRelatorios.setFont(fonteTituloBotoes);
@@ -113,6 +114,10 @@ public class PaginaInicial extends javax.swing.JFrame {
         lblImagem = new javax.swing.JLabel();
         lblTituloBtnSementes = new javax.swing.JLabel();
         lblSubtituloBtnSementes = new javax.swing.JLabel();
+        pnlBtnPlantas = new javax.swing.JPanel();
+        lblImagem1 = new javax.swing.JLabel();
+        lblTituloBtnPlantas = new javax.swing.JLabel();
+        lblSubtituloBtnPlantas = new javax.swing.JLabel();
         pnlBtnCruzamentos = new javax.swing.JPanel();
         lblImagem2 = new javax.swing.JLabel();
         lblTituloBtnCruzamentos = new javax.swing.JLabel();
@@ -249,7 +254,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnSementes.add(lblImagem, gridBagConstraints);
 
         lblTituloBtnSementes.setForeground(new java.awt.Color(212, 175, 55));
-        lblTituloBtnSementes.setText("Sementes / Plantas");
+        lblTituloBtnSementes.setText("Sementes");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 1;
@@ -257,7 +262,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnSementes.add(lblTituloBtnSementes, gridBagConstraints);
 
         lblSubtituloBtnSementes.setForeground(new java.awt.Color(212, 175, 55));
-        lblSubtituloBtnSementes.setText("Cadastro de Sementes e Plantas");
+        lblSubtituloBtnSementes.setText("Cadastro de Estoque de Sementes");
         lblSubtituloBtnSementes.setMaximumSize(new java.awt.Dimension(200, 16));
         lblSubtituloBtnSementes.setMinimumSize(new java.awt.Dimension(200, 16));
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -270,6 +275,50 @@ public class PaginaInicial extends javax.swing.JFrame {
         gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_END;
         gridBagConstraints.insets = new java.awt.Insets(20, 20, 20, 10);
         pnlBotoesTelas.add(pnlBtnSementes, gridBagConstraints);
+
+        pnlBtnPlantas.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBtnPlantas.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        pnlBtnPlantas.setMaximumSize(new java.awt.Dimension(300, 300));
+        pnlBtnPlantas.setMinimumSize(new java.awt.Dimension(200, 200));
+        pnlBtnPlantas.setPreferredSize(new java.awt.Dimension(250, 250));
+        pnlBtnPlantas.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                pnlBtnPlantasMouseClicked(evt);
+            }
+        });
+        pnlBtnPlantas.setLayout(new java.awt.GridBagLayout());
+
+        lblImagem1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/flower.png"))); // NOI18N
+        lblImagem1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lblImagem1.setIconTextGap(0);
+        lblImagem1.setMaximumSize(new java.awt.Dimension(200, 200));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        pnlBtnPlantas.add(lblImagem1, gridBagConstraints);
+
+        lblTituloBtnPlantas.setForeground(new java.awt.Color(212, 175, 55));
+        lblTituloBtnPlantas.setText("Plantas");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.insets = new java.awt.Insets(12, 0, 0, 0);
+        pnlBtnPlantas.add(lblTituloBtnPlantas, gridBagConstraints);
+
+        lblSubtituloBtnPlantas.setForeground(new java.awt.Color(212, 175, 55));
+        lblSubtituloBtnPlantas.setText("Cadastro de Estoque de Plantas");
+        lblSubtituloBtnPlantas.setMaximumSize(new java.awt.Dimension(200, 16));
+        lblSubtituloBtnPlantas.setMinimumSize(new java.awt.Dimension(200, 16));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 0);
+        pnlBtnPlantas.add(lblSubtituloBtnPlantas, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.LINE_END;
+        gridBagConstraints.insets = new java.awt.Insets(20, 20, 20, 10);
+        pnlBotoesTelas.add(pnlBtnPlantas, gridBagConstraints);
 
         pnlBtnCruzamentos.setBackground(new java.awt.Color(10, 10, 10));
         pnlBtnCruzamentos.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
@@ -527,6 +576,11 @@ public class PaginaInicial extends javax.swing.JFrame {
         clientes.setVisible(true);
     }//GEN-LAST:event_pnlBtnClientesMouseClicked
 
+    private void pnlBtnPlantasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlBtnPlantasMouseClicked
+        Plantas plantas = new Plantas();
+        plantas.setVisible(true);
+    }//GEN-LAST:event_pnlBtnPlantasMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -535,6 +589,7 @@ public class PaginaInicial extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel lblControleSementesClientes;
     private javax.swing.JLabel lblImagem;
+    private javax.swing.JLabel lblImagem1;
     private javax.swing.JLabel lblImagem2;
     private javax.swing.JLabel lblImagem3;
     private javax.swing.JLabel lblImagem4;
@@ -545,11 +600,13 @@ public class PaginaInicial extends javax.swing.JFrame {
     private javax.swing.JLabel lblSistemaGestao;
     private javax.swing.JLabel lblSubtituloBtnClientes;
     private javax.swing.JLabel lblSubtituloBtnCruzamentos;
+    private javax.swing.JLabel lblSubtituloBtnPlantas;
     private javax.swing.JLabel lblSubtituloBtnRelatorios;
     private javax.swing.JLabel lblSubtituloBtnSementes;
     private javax.swing.JLabel lblSubtituloBtnUsuarios;
     private javax.swing.JLabel lblTituloBtnClientes;
     private javax.swing.JLabel lblTituloBtnCruzamentos;
+    private javax.swing.JLabel lblTituloBtnPlantas;
     private javax.swing.JLabel lblTituloBtnRelatorios;
     private javax.swing.JLabel lblTituloBtnSementes;
     private javax.swing.JLabel lblTituloBtnUsuarios;
@@ -557,6 +614,7 @@ public class PaginaInicial extends javax.swing.JFrame {
     private javax.swing.JPanel pnlBottom;
     private javax.swing.JPanel pnlBtnClientes;
     private javax.swing.JPanel pnlBtnCruzamentos;
+    private javax.swing.JPanel pnlBtnPlantas;
     private javax.swing.JPanel pnlBtnRelatorios;
     private javax.swing.JPanel pnlBtnSementes;
     private javax.swing.JPanel pnlBtnUsuarios;
