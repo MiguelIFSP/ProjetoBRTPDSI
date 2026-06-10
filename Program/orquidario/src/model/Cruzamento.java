@@ -79,6 +79,22 @@ public class Cruzamento {
     /** Observações, notas ou histórico relevante sobre a planta doadora. */
     @Column(length = 255) 
     private String planta2Observacao;
+    
+    // ==========================================
+    // DATAS DO PROCESSO
+    // ==========================================
+    
+    /** Data exata em que o cruzamento foi realizado manualmente. */
+    @Column(name = "data_cruzamento", nullable = false)
+    private java.time.LocalDate dataCruzamento;
+
+    /** Data em que a cápsula/material foi enviada ao laboratório. */
+    @Column(name = "data_envio_lab", nullable = false)
+    private java.time.LocalDate dataEnvioLaboratorio;
+
+    /** Data em que o laboratório devolveu o material (pode ser nulo/futuro). */
+    @Column(name = "data_recebimento_lab")
+    private java.time.LocalDate dataRecebimentoLaboratorio;
 
     /**
      * Construtor padrão vazio.
@@ -123,4 +139,13 @@ public class Cruzamento {
     
     public String getPlanta2Observacao() { return planta2Observacao; }
     public void setPlanta2Observacao(String planta2Observacao) { this.planta2Observacao = planta2Observacao; }
+    
+    public java.time.LocalDate getDataCruzamento() { return dataCruzamento; }
+    public void setDataCruzamento(java.time.LocalDate dataCruzamento) { this.dataCruzamento = dataCruzamento; }
+
+    public java.time.LocalDate getDataEnvioLaboratorio() { return dataEnvioLaboratorio; }
+    public void setDataEnvioLaboratorio(java.time.LocalDate dataEnvioLaboratorio) { this.dataEnvioLaboratorio = dataEnvioLaboratorio; }
+
+    public java.time.LocalDate getDataRecebimentoLaboratorio() { return dataRecebimentoLaboratorio; }
+    public void setDataRecebimentoLaboratorio(java.time.LocalDate dataRecebimentoLaboratorio) { this.dataRecebimentoLaboratorio = dataRecebimentoLaboratorio; }
 }

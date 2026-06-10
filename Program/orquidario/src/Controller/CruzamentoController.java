@@ -36,20 +36,47 @@ public class CruzamentoController {
      * @param p2Obs   Observações adicionais sobre a planta doadora (Planta 2).
      * @throws Exception Se ocorrer algum erro durante a operação de salvamento no banco de dados.
      */
-    public void cadastrarCruzamento(String p1Nome, String p1Esp, String p1Viab, String p1Obs,
-                                    String p2Nome, String p2Esp, String p2Viab, String p2Obs) throws Exception {
-        Cruzamento novo = new Cruzamento();
-        novo.setPlanta1Nome(p1Nome);
-        novo.setPlanta1Especie(p1Esp);
-        novo.setPlanta1Viabilidade(p1Viab);
-        novo.setPlanta1Observacao(p1Obs);
+    public void cadastrarCruzamento(String n1, String e1, String v1, String o1, 
+                                    String n2, String e2, String v2, String o2,
+                                    String strDataCruzamento, String strDataEnvio, String strDataRecebimento) throws Exception {
+        
+        // 1. Validação das plantas (Sua validação original)
+        if (n1 == null || n1.trim().isEmpty() || n2 == null || n2.trim().isEmpty()) {
+            throw new Exception("As duas plantas matrizes são obrigatórias.");
+        }
 
-        novo.setPlanta2Nome(p2Nome);
-        novo.setPlanta2Especie(p2Esp);
-        novo.setPlanta2Viabilidade(p2Viab);
-        novo.setPlanta2Observacao(p2Obs);
-        novo.setDataCadastro(java.time.LocalDate.now());
-        dao.salvar(novo);
+        // 2. Validação das datas obrigatórias (A máscara do Swing vazia geralmente fica "  /  /    ")
+        if (strDataCruzamento == null || strDataCruzamento.trim().length() < 10) {
+            throw new Exception("A Data do Cruzamento é obrigatória.");
+        }
+        if (strDataEnvio == null || strDataEnvio.trim().length() < 10) {
+            throw new Exception("A Data de Envio ao Laboratório é obrigatória.");
+        }
+
+        // 3. Conversão de String para LocalDate
+        java.time.format.DateTimeFormatter fmt = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        java.time.LocalDate dataCruzamento = java.time.LocalDate.parse(strDataCruzamento, fmt);
+        java.time.LocalDate dataEnvio = java.time.LocalDate.parse(strDataEnvio, fmt);
+        
+        // A data de recebimento é opcional, então só convertemos se o usuário digitou algo completo
+        java.time.LocalDate dataRecebimento = null;
+        if (strDataRecebimento != null && strDataRecebimento.trim().length() == 10) {
+            dataRecebimento = java.time.LocalDate.parse(strDataRecebimento, fmt);
+        }
+
+        // 4. Salva no banco
+        model.Cruzamento c = new model.Cruzamento();
+        c.setDataCadastro(java.time.LocalDate.now());
+        
+        c.setPlanta1Nome(n1); c.setPlanta1Especie(e1); c.setPlanta1Viabilidade(v1); c.setPlanta1Observacao(o1);
+        c.setPlanta2Nome(n2); c.setPlanta2Especie(e2); c.setPlanta2Viabilidade(v2); c.setPlanta2Observacao(o2);
+        
+        // Atribui as novas datas
+        c.setDataCruzamento(dataCruzamento);
+        c.setDataEnvioLaboratorio(dataEnvio);
+        c.setDataRecebimentoLaboratorio(dataRecebimento);
+
+        dao.salvar(c);
     }
 
     /**

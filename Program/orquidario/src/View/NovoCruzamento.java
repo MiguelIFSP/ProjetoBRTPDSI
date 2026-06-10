@@ -278,6 +278,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
         txtDataCruzamento1.setText("__/__/____");
         txtDataCruzamento1.setMinimumSize(new java.awt.Dimension(64, 26));
         txtDataCruzamento1.setPreferredSize(new java.awt.Dimension(64, 26));
+        txtDataCruzamento1.addActionListener(this::txtDataCruzamento1ActionPerformed);
 
         lblDataEnvio1.setBackground(new java.awt.Color(10, 10, 10));
         lblDataEnvio1.setForeground(new java.awt.Color(212, 175, 55));
@@ -655,26 +656,36 @@ public class NovoCruzamento extends javax.swing.JDialog {
      */
     private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
         try {
-            // Coleta dados automáticos e observação
+            // Coleta dados das plantas
             String n1 = cmbPlanta1.getSelectedItem().toString();
             String e1 = txtEspecie1.getText();
-            String v1 = txtViabilidade1.getText(); // Agora vem do campo automático
+            String v1 = txtViabilidade1.getText(); 
             String o1 = txtAreaObservacao1.getText();
 
             String n2 = cmbPlanta2.getSelectedItem().toString();
             String e2 = txtEspecie2.getText();
-            String v2 = txtViabilidade2.getText(); // Agora vem do campo automático
+            String v2 = txtViabilidade2.getText(); 
             String o2 = txtAreaObservacao2.getText();
+            
+            // Coleta as novas datas
+            String dtCruzamento = txtDataCruzamento1.getText();
+            String dtEnvio = txtDataEnvio1.getText();
+            String dtRecebimento = txtDataRecebimento1.getText();
 
             if (n1.equals("Selecione uma planta...") || n2.equals("Selecione uma planta...")) {
                 throw new Exception("Selecione ambas as plantas.");
             }
 
             Controller.CruzamentoController controller = new Controller.CruzamentoController();
-            controller.cadastrarCruzamento(n1, e1, v1, o1, n2, e2, v2, o2);
+            
+            // Passa os novos parâmetros no final
+            controller.cadastrarCruzamento(n1, e1, v1, o1, n2, e2, v2, o2, dtCruzamento, dtEnvio, dtRecebimento);
 
             JOptionPane.showMessageDialog(this, "Cruzamento registrado!");
             this.dispose();
+            
+        } catch (java.time.format.DateTimeParseException e) {
+             JOptionPane.showMessageDialog(this, "Data inválida! Verifique se digitou no formato DD/MM/AAAA.", "Erro", JOptionPane.ERROR_MESSAGE);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Erro: " + e.getMessage());
         }
@@ -798,6 +809,10 @@ public class NovoCruzamento extends javax.swing.JDialog {
     private void txtDataRecebimento1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDataRecebimento1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtDataRecebimento1ActionPerformed
+
+    private void txtDataCruzamento1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDataCruzamento1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtDataCruzamento1ActionPerformed
 
     /**
      * Método principal para instanciar e testar a janela de cruzamentos isoladamente.
