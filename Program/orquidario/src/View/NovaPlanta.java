@@ -128,6 +128,7 @@ public class NovaPlanta extends javax.swing.JDialog {
     public NovaPlanta(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(null);
         aplicarFonteCustomizada();
     }
 

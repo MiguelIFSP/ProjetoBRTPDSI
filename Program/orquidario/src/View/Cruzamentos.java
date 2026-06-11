@@ -58,7 +58,7 @@ public class Cruzamentos extends javax.swing.JFrame {
             lblTitulo.setFont(fonteTitulo);
             lblSubtitulo.setFont(fonteSubtitulo);
             btnSementes.setFont(fonteSubtitulo);
-            btnCultivos.setFont(fonteSubtitulo);
+            btnPlantas.setFont(fonteSubtitulo);
             btnUsuarios.setFont(fonteSubtitulo);
             btnClientes.setFont(fonteSubtitulo);
             btnRelatoritos.setFont(fonteSubtitulo);
@@ -126,6 +126,7 @@ public class Cruzamentos extends javax.swing.JFrame {
      */
     public Cruzamentos() {
         initComponents();
+        setLocationRelativeTo(null);
         
         //Desabilitando botões não permitidos para nível de acesso operador
         Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
@@ -138,8 +139,6 @@ public class Cruzamentos extends javax.swing.JFrame {
         }
         
         //Desabilitando visualização de componentes ainda não implementados
-        btnClientes.setVisible(false);
-        btnCultivos.setVisible(false);
         btnRelatoritos.setVisible(false);
         
         //Maximiza a tela e bloqueia o redimensionamento
@@ -241,7 +240,7 @@ public class Cruzamentos extends javax.swing.JFrame {
         lblSubtitulo = new javax.swing.JLabel();
         pnlBotoes = new javax.swing.JPanel();
         btnSementes = new javax.swing.JButton();
-        btnCultivos = new javax.swing.JButton();
+        btnPlantas = new javax.swing.JButton();
         btnUsuarios = new javax.swing.JButton();
         btnClientes = new javax.swing.JButton();
         btnRelatoritos = new javax.swing.JButton();
@@ -309,16 +308,17 @@ public class Cruzamentos extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 10);
         pnlBotoes.add(btnSementes, gridBagConstraints);
 
-        btnCultivos.setBackground(new java.awt.Color(10, 10, 10));
-        btnCultivos.setForeground(new java.awt.Color(212, 175, 55));
-        btnCultivos.setText("Cultivos");
-        btnCultivos.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btnCultivos.setMaximumSize(new java.awt.Dimension(150, 40));
-        btnCultivos.setMinimumSize(new java.awt.Dimension(150, 30));
-        btnCultivos.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnPlantas.setBackground(new java.awt.Color(10, 10, 10));
+        btnPlantas.setForeground(new java.awt.Color(212, 175, 55));
+        btnPlantas.setText("Plantas");
+        btnPlantas.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnPlantas.setMaximumSize(new java.awt.Dimension(150, 40));
+        btnPlantas.setMinimumSize(new java.awt.Dimension(150, 30));
+        btnPlantas.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnPlantas.addActionListener(this::btnPlantasActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.insets = new java.awt.Insets(0, 10, 0, 10);
-        pnlBotoes.add(btnCultivos, gridBagConstraints);
+        pnlBotoes.add(btnPlantas, gridBagConstraints);
 
         btnUsuarios.setBackground(new java.awt.Color(10, 10, 10));
         btnUsuarios.setForeground(new java.awt.Color(212, 175, 55));
@@ -339,6 +339,7 @@ public class Cruzamentos extends javax.swing.JFrame {
         btnClientes.setMaximumSize(new java.awt.Dimension(150, 40));
         btnClientes.setMinimumSize(new java.awt.Dimension(150, 30));
         btnClientes.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnClientes.addActionListener(this::btnClientesActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.insets = new java.awt.Insets(0, 10, 0, 10);
         pnlBotoes.add(btnClientes, gridBagConstraints);
@@ -350,6 +351,7 @@ public class Cruzamentos extends javax.swing.JFrame {
         btnRelatoritos.setMaximumSize(new java.awt.Dimension(150, 40));
         btnRelatoritos.setMinimumSize(new java.awt.Dimension(150, 30));
         btnRelatoritos.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnRelatoritos.addActionListener(this::btnRelatoritosActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.insets = new java.awt.Insets(0, 10, 0, 10);
         pnlBotoes.add(btnRelatoritos, gridBagConstraints);
@@ -753,7 +755,6 @@ public class Cruzamentos extends javax.swing.JFrame {
         telaSementes.setLocationRelativeTo(null); // Centraliza na tela
         telaSementes.setVisible(true);
         
-        
         this.dispose();
     }//GEN-LAST:event_btnSementesActionPerformed
 
@@ -798,6 +799,26 @@ public class Cruzamentos extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnUsuariosActionPerformed
 
+    private void btnPlantasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPlantasActionPerformed
+        Usuarios plantas = new Usuarios();
+        plantas.setLocationRelativeTo(null); // Centraliza na tela
+        plantas.setVisible(true);
+
+        this.dispose();
+    }//GEN-LAST:event_btnPlantasActionPerformed
+
+    private void btnClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClientesActionPerformed
+        Clientes clientes = new Clientes();
+        clientes.setLocationRelativeTo(null); // Centraliza na tela
+        clientes.setVisible(true);
+
+        this.dispose();
+    }//GEN-LAST:event_btnClientesActionPerformed
+
+    private void btnRelatoritosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRelatoritosActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnRelatoritosActionPerformed
+
     /**
      * Método principal responsável por arrancar a tela de Cruzamentos de forma isolada.
      * Aplica o visual "Nimbus" padrão da arquitetura Java Swing.
@@ -828,11 +849,11 @@ public class Cruzamentos extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnClientes;
-    private javax.swing.JButton btnCultivos;
     private javax.swing.JButton btnEditar;
     private javax.swing.JButton btnExcluir;
     private javax.swing.JButton btnNovo;
     private javax.swing.JButton btnPaginaIncial;
+    private javax.swing.JButton btnPlantas;
     private javax.swing.JButton btnRelatoritos;
     private javax.swing.JButton btnSementes;
     private javax.swing.JButton btnUsuarios;

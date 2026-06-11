@@ -83,11 +83,13 @@ public class AlterarSenha extends javax.swing.JDialog {
     public AlterarSenha(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(null);
         aplicarFonteCustomizada();
     }
     public AlterarSenha(java.awt.Frame parent, boolean modal, AlterarSenhaController controller) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(null);
         aplicarFonteCustomizada();
     }
     public void setPin(int pin){

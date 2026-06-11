@@ -76,6 +76,7 @@ public class PaginaInicial extends javax.swing.JFrame {
      */
     public PaginaInicial() {
         initComponents();
+        setLocationRelativeTo(null);
         aplicarFonteCustomizada();
         getContentPane().setBackground(Color.decode("#0a0a0a"));
         

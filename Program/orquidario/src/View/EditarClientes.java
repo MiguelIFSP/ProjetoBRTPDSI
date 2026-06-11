@@ -100,6 +100,7 @@ public class EditarClientes extends javax.swing.JDialog {
     public EditarClientes(java.awt.Frame parent, boolean modal, model.Cliente cliente) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(null);
         aplicarFonteCustomizada();
 
         if (cliente != null) {

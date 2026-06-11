@@ -92,6 +92,7 @@ public class NovoUsuario extends javax.swing.JDialog {
     public NovoUsuario(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(null);
         aplicarFonteCustomizada();
     }
 

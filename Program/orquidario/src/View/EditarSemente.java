@@ -145,6 +145,7 @@ public class EditarSemente extends javax.swing.JDialog {
     public EditarSemente(java.awt.Frame parent, boolean modal, model.Semente semente) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(null);
         aplicarFonteCustomizada();
 
         if (semente != null) {

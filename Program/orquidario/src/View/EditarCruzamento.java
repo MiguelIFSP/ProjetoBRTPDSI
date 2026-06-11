@@ -177,6 +177,7 @@ public class EditarCruzamento extends javax.swing.JDialog {
     public EditarCruzamento(java.awt.Frame parent, boolean modal, model.Cruzamento cruzamento) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(null);
         aplicarFonteCustomizada();
         carregarPlantasDoBanco(); // Carrega as opções primeiro
 

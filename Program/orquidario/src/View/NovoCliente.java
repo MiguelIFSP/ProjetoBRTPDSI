@@ -83,6 +83,7 @@ public class NovoCliente extends javax.swing.JDialog {
     public NovoCliente(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(null);
         aplicarFonteCustomizada();
     }
 

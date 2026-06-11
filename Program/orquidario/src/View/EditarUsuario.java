@@ -105,6 +105,7 @@ public class EditarUsuario extends javax.swing.JDialog {
     public EditarUsuario(java.awt.Frame parent, boolean modal, model.Usuario usuario) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(null);
         aplicarFonteCustomizada();
 
         if (usuario != null) {
@@ -143,6 +144,7 @@ public class EditarUsuario extends javax.swing.JDialog {
     public EditarUsuario(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(null);
         aplicarFonteCustomizada();
     }
 

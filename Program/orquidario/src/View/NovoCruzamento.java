@@ -178,6 +178,7 @@ public class NovoCruzamento extends javax.swing.JDialog {
     public NovoCruzamento(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(null);
         aplicarFonteCustomizada();
         carregarPlantasDoBanco();
     }

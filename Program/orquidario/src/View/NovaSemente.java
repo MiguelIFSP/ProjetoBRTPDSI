@@ -128,6 +128,7 @@ public class NovaSemente extends javax.swing.JDialog {
     public NovaSemente(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(null);
         aplicarFonteCustomizada();
     }
 

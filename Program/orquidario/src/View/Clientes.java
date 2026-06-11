@@ -58,7 +58,7 @@ public class Clientes extends javax.swing.JFrame {
             lblTitulo.setFont(fonteTitulo);
             lblSubtitulo.setFont(fonteSubtitulo);
             btnSementes.setFont(fonteSubtitulo);
-            btnCultivos.setFont(fonteSubtitulo);
+            btnPlantas.setFont(fonteSubtitulo);
             btnCruzamentos.setFont(fonteSubtitulo);
             btnUsuarios.setFont(fonteSubtitulo);
             btnRelatoritos.setFont(fonteSubtitulo);
@@ -122,7 +122,7 @@ public class Clientes extends javax.swing.JFrame {
      */
     public Clientes() {
         initComponents();
-        
+        setLocationRelativeTo(null);
         
         //Desaabilitando botões por nível de acesso
         Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
@@ -134,8 +134,6 @@ public class Clientes extends javax.swing.JFrame {
             btnExcluir.setVisible(false);
         }
         //Desabilitando visualização de componentes ainda não implementados
-        btnUsuarios.setVisible(false);
-        btnCultivos.setVisible(false);
         btnRelatoritos.setVisible(false);
         
         //Maximiza a tela e bloqueia o redimensionamento
@@ -229,7 +227,7 @@ public class Clientes extends javax.swing.JFrame {
         lblSubtitulo = new javax.swing.JLabel();
         pnlBotoes = new javax.swing.JPanel();
         btnSementes = new javax.swing.JButton();
-        btnCultivos = new javax.swing.JButton();
+        btnPlantas = new javax.swing.JButton();
         btnCruzamentos = new javax.swing.JButton();
         btnUsuarios = new javax.swing.JButton();
         btnRelatoritos = new javax.swing.JButton();
@@ -297,16 +295,17 @@ public class Clientes extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(0, 0, 0, 10);
         pnlBotoes.add(btnSementes, gridBagConstraints);
 
-        btnCultivos.setBackground(new java.awt.Color(10, 10, 10));
-        btnCultivos.setForeground(new java.awt.Color(212, 175, 55));
-        btnCultivos.setText("Cultivos");
-        btnCultivos.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        btnCultivos.setMaximumSize(new java.awt.Dimension(150, 40));
-        btnCultivos.setMinimumSize(new java.awt.Dimension(150, 30));
-        btnCultivos.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnPlantas.setBackground(new java.awt.Color(10, 10, 10));
+        btnPlantas.setForeground(new java.awt.Color(212, 175, 55));
+        btnPlantas.setText("Plantas");
+        btnPlantas.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        btnPlantas.setMaximumSize(new java.awt.Dimension(150, 40));
+        btnPlantas.setMinimumSize(new java.awt.Dimension(150, 30));
+        btnPlantas.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnPlantas.addActionListener(this::btnPlantasActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.insets = new java.awt.Insets(0, 10, 0, 10);
-        pnlBotoes.add(btnCultivos, gridBagConstraints);
+        pnlBotoes.add(btnPlantas, gridBagConstraints);
 
         btnCruzamentos.setBackground(new java.awt.Color(10, 10, 10));
         btnCruzamentos.setForeground(new java.awt.Color(212, 175, 55));
@@ -339,6 +338,7 @@ public class Clientes extends javax.swing.JFrame {
         btnRelatoritos.setMaximumSize(new java.awt.Dimension(150, 40));
         btnRelatoritos.setMinimumSize(new java.awt.Dimension(150, 30));
         btnRelatoritos.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnRelatoritos.addActionListener(this::btnRelatoritosActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.insets = new java.awt.Insets(0, 10, 0, 10);
         pnlBotoes.add(btnRelatoritos, gridBagConstraints);
@@ -494,10 +494,10 @@ public class Clientes extends javax.swing.JFrame {
 
         btnNovo.setBackground(new java.awt.Color(212, 175, 55));
         btnNovo.setForeground(new java.awt.Color(10, 10, 10));
-        btnNovo.setText("Novo Usuário");
-        btnNovo.setMaximumSize(new java.awt.Dimension(150, 40));
+        btnNovo.setText("Novo Cliente");
+        btnNovo.setMaximumSize(new java.awt.Dimension(200, 40));
         btnNovo.setMinimumSize(new java.awt.Dimension(150, 30));
-        btnNovo.setPreferredSize(new java.awt.Dimension(150, 40));
+        btnNovo.setPreferredSize(new java.awt.Dimension(200, 40));
         btnNovo.addActionListener(this::btnNovoActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -609,7 +609,6 @@ public class Clientes extends javax.swing.JFrame {
      * * @param evt Evento de ação do botão "Novo Usuário".
      */
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
-       
        // Instancia a tela modal de Novo Cliente
         NovoCliente novoCliente = new NovoCliente(this, true);
         novoCliente.setLocationRelativeTo(this); // Centraliza na tela
@@ -706,7 +705,7 @@ public class Clientes extends javax.swing.JFrame {
      * * @param evt Evento de ação do botão "Editar".
      */
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
-    javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblClientes.getModel();
+        javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblClientes.getModel();
         Controller.ClienteController controller = new Controller.ClienteController();
         String cpfSelecionado = null;
 
@@ -751,7 +750,6 @@ public class Clientes extends javax.swing.JFrame {
         View.Sementes telaSementes = new View.Sementes();
         telaSementes.setLocationRelativeTo(null); // Centraliza na tela
         telaSementes.setVisible(true);
-        
         
         this.dispose();
     }//GEN-LAST:event_btnSementesActionPerformed
@@ -799,11 +797,21 @@ public class Clientes extends javax.swing.JFrame {
             telaUsuarios.setLocationRelativeTo(null); // Centraliza na tela
             telaUsuarios.setVisible(true);
 
-
-
             this.dispose();
         }
     }//GEN-LAST:event_btnUsuariosActionPerformed
+
+    private void btnPlantasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPlantasActionPerformed
+        Plantas plantas = new Plantas();
+        plantas.setLocationRelativeTo(null); // Centraliza na tela
+        plantas.setVisible(true);
+
+        this.dispose();
+    }//GEN-LAST:event_btnPlantasActionPerformed
+
+    private void btnRelatoritosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRelatoritosActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnRelatoritosActionPerformed
 
     /**
      * Ponto de entrada da aplicação para o módulo de utilizadores.
@@ -837,11 +845,11 @@ public class Clientes extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCruzamentos;
-    private javax.swing.JButton btnCultivos;
     private javax.swing.JButton btnEditar;
     private javax.swing.JButton btnExcluir;
     private javax.swing.JButton btnNovo;
     private javax.swing.JButton btnPaginaIncial;
+    private javax.swing.JButton btnPlantas;
     private javax.swing.JButton btnRelatoritos;
     private javax.swing.JButton btnSementes;
     private javax.swing.JPanel btnUsuario;
