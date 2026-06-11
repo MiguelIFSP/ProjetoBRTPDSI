@@ -76,41 +76,28 @@ public class Plantas extends javax.swing.JFrame {
     }
     
     /**
-     * Consulta o banco de dados via {@link Controller.SementeController} e popula a tabela da interface.
-     * <p>
-     * Este método limpa o modelo atual da tabela e insere as linhas correspondentes aos 
-     * registros encontrados. Pode ser usado para carregar todos os dados ou filtrar 
-     * com base em um termo de pesquisa.
-     * </p>
-     *
-     * @param termoPesquisa O nome ou espécie da semente a ser pesquisada. Passe uma string 
-     * vazia ({@code ""}) para listar todos os registros.
+     * Consulta o banco de dados via {@link Controller.PlantaController} e popula a tabela da interface.
      */
     public void carregarDados(String termoPesquisa) {
-        // capturar o modelo da tabela
         DefaultTableModel modelo = (DefaultTableModel) tblSementes.getModel();
-
-        // limpa a tabela antes de carregar
         modelo.setRowCount(0);
         
         try {
-           
-            Controller.SementeController controller = new Controller.SementeController();
-            List<model.Semente> lista = controller.buscarPorNome(termoPesquisa);
+            Controller.PlantasController controller = new Controller.PlantasController();
+            List<model.Plantas> lista = controller.buscarPlantas(termoPesquisa);
             
-            
-            for (model.Semente s : lista) {
+            for (model.Plantas p : lista) {
                 modelo.addRow(new Object[]{
-                    false,                  // Coluna 0: Selecionar (Checkbox)
-                    s.getNome(),            // Coluna 1: Nome
-                    s.getEspecie(),         // Coluna 2: Espécie
-                    s.getOrigem(),          // Coluna 3: Origem
-                    s.getViabilidade(),      // Coluna 4: Viabilidade
-                    s.getQuantidade()       // Coluna 5: Quantidade
+                    false,                          // Coluna 0: Checkbox
+                    p.getNome(),                    // Coluna 1: Nome
+                    p.getEspecie(),                 // Coluna 2: Espécie
+                    p.getOrigem(),                  // Coluna 3: Origem
+                    p.getEstagioDesenvolvimento(),  // Coluna 4: Estágio (antiga Viabilidade)
+                    p.getStatusSaude()              // Coluna 5: Saúde (antiga Quantidade)
                 });
             }
         } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao carregar sementes: " + e.getMessage());
+            javax.swing.JOptionPane.showMessageDialog(this, "Erro ao carregar plantas: " + e.getMessage());
         }
     }
     
@@ -475,7 +462,7 @@ public class Plantas extends javax.swing.JFrame {
                 {null, null, null, null, null, null}
             },
             new String [] {
-                "Selecionar", "Nome", "Espécie", "Origem", "Viabilidade", "Quantidade"
+                "Selecionar", "Nome", "Espécie", "Origem", "Estágio", "Saúde"
             }
         ) {
             Class[] types = new Class [] {
@@ -642,10 +629,11 @@ public class Plantas extends javax.swing.JFrame {
      * @param evt Evento de ação disparado pelo botão Excluir.
      */
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
-        Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
+       Usuario usuarioLogado = SessaoUsuario.getInstancia().getUsuarioLogado();
+        
         if(usuarioLogado.getNivelAcesso() == NivelAcesso.ADMINISTRADOR){
             javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblSementes.getModel();
-            Controller.SementeController controller = new Controller.SementeController();
+            Controller.PlantasController controller = new Controller.PlantasController();
             boolean apagouAlguma = false;
 
             try {
@@ -654,15 +642,17 @@ public class Plantas extends javax.swing.JFrame {
                     Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); 
 
                     if (selecionado != null && selecionado) {
-                        // Pega o Nome da Semente (Coluna 1)
-                        String nomeSemente = modelo.getValueAt(i, 1).toString();
+                        String nomePlanta = modelo.getValueAt(i, 1).toString();
 
-                        // Verifica e Exclui do banco
-                        int confirmacao = 0;
-                        confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente excluir o cadastro com nome "+modelo.getValueAt(i,1)+"?");
+                        int confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente excluir o cadastro com nome "+modelo.getValueAt(i,1)+"?");
                         if(confirmacao == JOptionPane.YES_OPTION){
-                            controller.excluirPorNome(nomeSemente);
-                            apagouAlguma = true;
+                            
+                            // Busca a planta pelo nome para pegar o ID e deletar
+                            List<model.Plantas> busca = controller.buscarPlantas(nomePlanta);
+                            if (!busca.isEmpty()) {
+                                controller.excluirPlanta(busca.get(0).getId());
+                                apagouAlguma = true;
+                            }
                         }
                     }
                 }
@@ -670,7 +660,7 @@ public class Plantas extends javax.swing.JFrame {
                 if (apagouAlguma) {
                     javax.swing.JOptionPane.showMessageDialog(this, "Planta(s) excluída(s) com sucesso do estoque!");
                     carregarDados(""); // Atualiza a tabela
-                } else {
+                } else if (modelo.getRowCount() > 0) {
                     javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos uma planta na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
                 }
 
@@ -697,36 +687,18 @@ public class Plantas extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnUsuariosActionPerformed
     
-    /**
-     * Acionado ao clicar no botão "Nova Semente".
-     * <p>
-     * Instancia e exibe a janela modal de cadastro ({@link NovaSemente}). 
-     * A execução desta tela principal fica pausada até que a janela de cadastro seja 
-     * fechada. Após o fechamento, a tabela é recarregada para exibir o novo item inserido.
-     * </p>
-     *
-     * @param evt Evento de ação disparado pelo botão.
-     */
+
     private void btnNovoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNovoActionPerformed
-        NovaSemente nova = new NovaSemente(this, true);
+        NovaPlanta nova = new NovaPlanta(this, true);
         nova.setLocationRelativeTo(this);
         nova.setVisible(true);
-        carregarDados(""); // Recarrega a tabela quando fechar
+        carregarDados("");
     }//GEN-LAST:event_btnNovoActionPerformed
 
-    /**
-     * Acionado ao clicar no botão "Editar".
-     * <p>
-     * Verifica qual semente está com a checkbox marcada na tabela. Se houver uma seleção 
-     * válida, busca os dados completos no banco e abre a tela modal {@link EditarSemente} 
-     * passando o objeto selecionado. Caso contrário, exibe um aviso solicitando a seleção.
-     * </p>
-     *
-     * @param evt Evento de ação disparado pelo botão.
-     */
+    
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
     javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblSementes.getModel();
-        Controller.SementeController controller = new Controller.SementeController();
+        Controller.PlantasController controller = new Controller.PlantasController();
         String nomeSelecionado = null;
 
         for (int i = 0; i < modelo.getRowCount(); i++) {
@@ -739,9 +711,11 @@ public class Plantas extends javax.swing.JFrame {
 
         if (nomeSelecionado != null) {
             try {
-                // Busca no banco e abre a tela
-                model.Semente semente = controller.buscarPorNome(nomeSelecionado).get(0);
-                EditarSemente editar = new EditarSemente(this, true, semente);
+                // Busca no banco e abre a tela (pegando o primeiro resultado do filtro por nome)
+                model.Plantas plantas = controller.buscarPlantas(nomeSelecionado).get(0);
+                
+                
+                EditarPlanta editar = new EditarPlanta(this, true, plantas);
                 editar.setLocationRelativeTo(this);
                 editar.setVisible(true);
                 
