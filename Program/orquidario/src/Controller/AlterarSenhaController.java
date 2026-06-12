@@ -12,6 +12,9 @@ import javax.swing.JOptionPane;
 import javax.swing.JRootPane;
 import javax.swing.table.DefaultTableModel;
 import util.EmailUtils;
+import Controller.UsuarioController;
+import model.NivelAcesso;
+import model.Usuario;
 
 /**
  *
@@ -31,6 +34,7 @@ public class AlterarSenhaController {
                 enviar.dispose();
                 AlterarSenha validarPin = new AlterarSenha(parentComponent, true, this);
                 validarPin.setPin(enviado);
+                validarPin.setEmail(email);
                 validarPin.showInformarPin();
                 validarPin.setVisible(true);
                 
@@ -47,35 +51,36 @@ public class AlterarSenhaController {
         return retorno;
     }
     
-    public static boolean alterarSenhaNoBanco(){
-        /*try{
+    public static boolean alterarSenhaNoBanco(String email, AlterarSenha parentComponent, char[] senha){
+        boolean retorno = false;
+        try{
             Controller.UsuarioController controller = new Controller.UsuarioController();
-            List<model.Usuario> lista = controller.buscarUsuarios(termoPesquisa);
+            List<model.Usuario> lista = controller.buscarUsuarios(email);
             if(lista.size() == 0){
-                JOptionPane.showMessageDialog(parentConponent,
+                JOptionPane.showMessageDialog(parentComponent,
                     "Não foi encontrado um usuário com esse e-mail no sistema!\n"
                     + "\nPor favor, corrija o e-mail inserido na tela de Login e\n"
                     + "caso o erro perista entre em contato com um usuário\n"
                     + "Administrador do Sistema!");
-                retorno = 0;
+                retorno = false;
             } else if(lista.size() == 1){
-                retorno = lista.get(0).getId();
+                model.Usuario usuario = lista.getFirst();
+                controller.atualizarUsuario(usuario.getId(), usuario.getNome(), usuario.getCpf(), usuario.getLogin(), usuario.getNivelAcesso(), senha.toString());
             } else if(lista.size() > 1){
-                JOptionPane.showMessageDialog(parentConponent,
+                JOptionPane.showMessageDialog(parentComponent,
                     "Foi encontrado mais de um usuário com esse e-mail no sistema!\n"
                     + "\nPor favor, entre em contato com um\n"
                     + "usuário Administrador do Sistema!");
-                retorno = -1;
+                retorno = false;
             }
-        }
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(parentConponent,
+            JOptionPane.showMessageDialog(parentComponent,
                     "Houve um erro ao tentar buscar seu usuário no sistema!\n"
                     + "\nPor favor, tente novamente mais tarde e caso o\n"
                     + "erro persista, entre em contato com o suporte!");
-            retorno = -2;
-        }*/
-        return true;
+            retorno = false;
+        }
+        return retorno;
     }
     
     public void setPinValidado(boolean validado){

@@ -7,6 +7,7 @@ package View;
 import Controller.AlterarSenhaController;
 import java.awt.Font;
 import java.io.InputStream;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 /**
@@ -66,6 +67,7 @@ public class AlterarSenha extends javax.swing.JDialog {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AlterarSenha.class.getName());
 
     private int pin;
+    private String email;
     private boolean validado;
     
     /**
@@ -92,11 +94,11 @@ public class AlterarSenha extends javax.swing.JDialog {
         setLocationRelativeTo(null);
         aplicarFonteCustomizada();
     }
+    public void setEmail(String email){
+        this.email = email;
+    }
     public void setPin(int pin){
         this.pin = pin;
-    }
-    public int getPin(){
-        return pin;
     }
     public boolean getValidado(){
         return validado;
@@ -329,9 +331,9 @@ public class AlterarSenha extends javax.swing.JDialog {
                 this.dispose();
             }
         }
-        else if (modo.isBlank() && modo.equals("SENHA")){
+        else if (!modo.isBlank() && modo.equals("SENHA")){
             if(!pwdSenha.getPassword().equals("") && !pwdConfirmaSenha.getPassword().equals("") && pwdSenha.getPassword().equals(pwdConfirmaSenha.getPassword())){
-                //alterarSenhaNoBanco(pwdSenha.getPassword());
+                AlterarSenhaController.alterarSenhaNoBanco(email, this, pwdSenha.getPassword());
             }
         }
         else{
