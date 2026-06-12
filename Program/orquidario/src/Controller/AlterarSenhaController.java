@@ -5,6 +5,7 @@
 package Controller;
 
 import View.AlterarSenha;
+import View.Carregando;
 import java.security.SecureRandom;
 import java.util.List;
 import javax.swing.JFrame;
@@ -21,24 +22,23 @@ import model.Usuario;
  * @author bruno
  */
 public class AlterarSenhaController {
-    private boolean pinValidado;
-    
+    private static boolean alterado = false;
     public boolean AlterarSenha(String email, JFrame parentComponent){
         boolean retorno = false;
         int idUsuario = buscarUsuario(email, parentComponent);
         if(idUsuario > 0){
-            AlterarSenha enviar = new AlterarSenha(parentComponent, true);
-            enviar.showEnviando();
+            Carregando carregando = new Carregando();
+            carregando.setVisible(true);
             int enviado = enviarEmail(email);
             if(enviado >= 0){
-                enviar.dispose();
+                carregando.setVisible(false);
                 AlterarSenha validarPin = new AlterarSenha(parentComponent, true, this);
                 validarPin.setPin(enviado);
                 validarPin.setEmail(email);
                 validarPin.showInformarPin();
                 validarPin.setVisible(true);
                 
-                retorno = true;
+                retorno = alterado;
             }
             else{
                 JOptionPane.showMessageDialog(parentComponent, "No momento não foi possível enviar o código de validação para troca de senha.\n"
@@ -64,8 +64,15 @@ public class AlterarSenhaController {
                     + "Administrador do Sistema!");
                 retorno = false;
             } else if(lista.size() == 1){
-                model.Usuario usuario = lista.getFirst();
-                controller.atualizarUsuario(usuario.getId(), usuario.getNome(), usuario.getCpf(), usuario.getLogin(), usuario.getNivelAcesso(), senha);
+                try{
+                    model.Usuario usuario = lista.getFirst();
+                    controller.atualizarUsuario(usuario.getId(), usuario.getNome(), usuario.getCpf(), usuario.getLogin(), usuario.getNivelAcesso(), senha);
+                    alterado = true;
+                    retorno = true;
+                } catch (Exception e) {
+                    alterado = false;
+                    retorno = false;
+                }
             } else if(lista.size() > 1){
                 JOptionPane.showMessageDialog(parentComponent,
                     "Foi encontrado mais de um usuário com esse e-mail no sistema!\n"
@@ -83,15 +90,6 @@ public class AlterarSenhaController {
         return retorno;
     }
     
-    public void setPinValidado(boolean validado){
-        this.pinValidado = validado;
-    }
-    
-    public boolean SolicitarNovaSenha(JFrame parentComponent){
-        AlterarSenha senha = new AlterarSenha(parentComponent, true, this);
-        senha.showInputSenha();
-        return true;
-    }
     
     /*
     Função de buscar usuário informado na tela de login para alterar senha
@@ -158,5 +156,7 @@ public class AlterarSenhaController {
             return -1;
         }
     }
-
+    public boolean getAlterado(){
+        return this.alterado;
+    }
 }

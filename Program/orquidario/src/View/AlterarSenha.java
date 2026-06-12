@@ -65,10 +65,8 @@ public class AlterarSenha extends javax.swing.JDialog {
    
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AlterarSenha.class.getName());
-
     private int pin;
     private String email;
-    private boolean validado;
     
     /**
      * Construtor da janela modal de Novo Usuário.
@@ -99,9 +97,6 @@ public class AlterarSenha extends javax.swing.JDialog {
     }
     public void setPin(int pin){
         this.pin = pin;
-    }
-    public boolean getValidado(){
-        return validado;
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -335,15 +330,13 @@ public class AlterarSenha extends javax.swing.JDialog {
             String senhaDigitada = new String(pwdSenha.getPassword());
             String senhaConfirmada = new String(pwdConfirmaSenha.getPassword());
 
-            System.out.println("Senha: " + senhaDigitada);
-            System.out.println("Confirma Senha: " + senhaConfirmada);
             if(!pwdSenha.getPassword().toString().isBlank()
                 && !pwdConfirmaSenha.getPassword().toString().isBlank()
                 && senhaDigitada.equals(senhaConfirmada)
               ){
-                System.out.println("Senha correta");
-                AlterarSenhaController.alterarSenhaNoBanco(email, this, senhaDigitada);
-                this.dispose();
+                if(AlterarSenhaController.alterarSenhaNoBanco(email, this, senhaDigitada)){
+                    this.dispose();
+                }
             }
         }
         else{

@@ -328,6 +328,13 @@ public class Login extends javax.swing.JFrame {
                         + " o e-mail e a nova senha para\n"
                         + "entrar no sistema.");
             }
+            else{
+                JOptionPane.showMessageDialog(rootPane,
+                        "Não foi possível alterar sua senha.\n"
+                        + "\nVerifique sua conexão com a"
+                        + "\ninternet e tente novamente."
+                        + "\nCaso o erro persista, contate o Suporte.");
+            }
         }
         else{
             JOptionPane.showMessageDialog(rootPane, "Digite um e-mail na tela de login para poder alterar a senha!");
