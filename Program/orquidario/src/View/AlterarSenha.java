@@ -332,8 +332,18 @@ public class AlterarSenha extends javax.swing.JDialog {
             }
         }
         else if (!modo.isBlank() && modo.equals("SENHA")){
-            if(!pwdSenha.getPassword().equals("") && !pwdConfirmaSenha.getPassword().equals("") && pwdSenha.getPassword().equals(pwdConfirmaSenha.getPassword())){
-                AlterarSenhaController.alterarSenhaNoBanco(email, this, pwdSenha.getPassword());
+            String senhaDigitada = new String(pwdSenha.getPassword());
+            String senhaConfirmada = new String(pwdConfirmaSenha.getPassword());
+
+            System.out.println("Senha: " + senhaDigitada);
+            System.out.println("Confirma Senha: " + senhaConfirmada);
+            if(!pwdSenha.getPassword().toString().isBlank()
+                && !pwdConfirmaSenha.getPassword().toString().isBlank()
+                && senhaDigitada.equals(senhaConfirmada)
+              ){
+                System.out.println("Senha correta");
+                AlterarSenhaController.alterarSenhaNoBanco(email, this, senhaDigitada);
+                this.dispose();
             }
         }
         else{

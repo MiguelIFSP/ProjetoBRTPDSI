@@ -51,7 +51,7 @@ public class AlterarSenhaController {
         return retorno;
     }
     
-    public static boolean alterarSenhaNoBanco(String email, AlterarSenha parentComponent, char[] senha){
+    public static boolean alterarSenhaNoBanco(String email, AlterarSenha parentComponent, String senha){
         boolean retorno = false;
         try{
             Controller.UsuarioController controller = new Controller.UsuarioController();
@@ -65,7 +65,7 @@ public class AlterarSenhaController {
                 retorno = false;
             } else if(lista.size() == 1){
                 model.Usuario usuario = lista.getFirst();
-                controller.atualizarUsuario(usuario.getId(), usuario.getNome(), usuario.getCpf(), usuario.getLogin(), usuario.getNivelAcesso(), senha.toString());
+                controller.atualizarUsuario(usuario.getId(), usuario.getNome(), usuario.getCpf(), usuario.getLogin(), usuario.getNivelAcesso(), senha);
             } else if(lista.size() > 1){
                 JOptionPane.showMessageDialog(parentComponent,
                     "Foi encontrado mais de um usuário com esse e-mail no sistema!\n"
