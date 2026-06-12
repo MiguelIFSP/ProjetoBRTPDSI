@@ -800,8 +800,8 @@ public class Cruzamentos extends javax.swing.JFrame {
     }//GEN-LAST:event_btnUsuariosActionPerformed
 
     private void btnPlantasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPlantasActionPerformed
-        Usuarios plantas = new Usuarios();
-        plantas.setLocationRelativeTo(null); // Centraliza na tela
+        View.Plantas plantas = new View.Plantas();
+        plantas.setLocationRelativeTo(null); 
         plantas.setVisible(true);
 
         this.dispose();
