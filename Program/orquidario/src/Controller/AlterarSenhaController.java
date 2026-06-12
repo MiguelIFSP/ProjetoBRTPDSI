@@ -30,8 +30,10 @@ public class AlterarSenhaController {
             if(enviado >= 0){
                 enviar.dispose();
                 AlterarSenha validarPin = new AlterarSenha(parentComponent, true, this);
+                validarPin.setPin(enviado);
                 validarPin.showInformarPin();
-        
+                validarPin.setVisible(true);
+                
                 retorno = true;
             }
             else{
@@ -43,6 +45,37 @@ public class AlterarSenhaController {
             retorno = false;
         }
         return retorno;
+    }
+    
+    public static boolean alterarSenhaNoBanco(){
+        /*try{
+            Controller.UsuarioController controller = new Controller.UsuarioController();
+            List<model.Usuario> lista = controller.buscarUsuarios(termoPesquisa);
+            if(lista.size() == 0){
+                JOptionPane.showMessageDialog(parentConponent,
+                    "Não foi encontrado um usuário com esse e-mail no sistema!\n"
+                    + "\nPor favor, corrija o e-mail inserido na tela de Login e\n"
+                    + "caso o erro perista entre em contato com um usuário\n"
+                    + "Administrador do Sistema!");
+                retorno = 0;
+            } else if(lista.size() == 1){
+                retorno = lista.get(0).getId();
+            } else if(lista.size() > 1){
+                JOptionPane.showMessageDialog(parentConponent,
+                    "Foi encontrado mais de um usuário com esse e-mail no sistema!\n"
+                    + "\nPor favor, entre em contato com um\n"
+                    + "usuário Administrador do Sistema!");
+                retorno = -1;
+            }
+        }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(parentConponent,
+                    "Houve um erro ao tentar buscar seu usuário no sistema!\n"
+                    + "\nPor favor, tente novamente mais tarde e caso o\n"
+                    + "erro persista, entre em contato com o suporte!");
+            retorno = -2;
+        }*/
+        return true;
     }
     
     public void setPinValidado(boolean validado){

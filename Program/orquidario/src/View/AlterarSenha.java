@@ -120,7 +120,7 @@ public class AlterarSenha extends javax.swing.JDialog {
         pwdSenha = new javax.swing.JPasswordField();
         lblConfirmaSenha = new javax.swing.JLabel();
         lblSenha = new javax.swing.JLabel();
-        pwdSenha1 = new javax.swing.JPasswordField();
+        pwdConfirmaSenha = new javax.swing.JPasswordField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(460, 316));
@@ -205,11 +205,11 @@ public class AlterarSenha extends javax.swing.JDialog {
         lblSenha.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblSenha.setText("Insira a senha:");
 
-        pwdSenha1.setBackground(new java.awt.Color(10, 10, 10));
-        pwdSenha1.setForeground(new java.awt.Color(212, 175, 55));
-        pwdSenha1.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        pwdSenha1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
-        pwdSenha1.setEnabled(false);
+        pwdConfirmaSenha.setBackground(new java.awt.Color(10, 10, 10));
+        pwdConfirmaSenha.setForeground(new java.awt.Color(212, 175, 55));
+        pwdConfirmaSenha.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        pwdConfirmaSenha.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        pwdConfirmaSenha.setEnabled(false);
 
         javax.swing.GroupLayout pnlBackgroundLayout = new javax.swing.GroupLayout(pnlBackground);
         pnlBackground.setLayout(pnlBackgroundLayout);
@@ -238,7 +238,7 @@ public class AlterarSenha extends javax.swing.JDialog {
                         .addComponent(pwdSenha, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(pnlBackgroundLayout.createSequentialGroup()
                         .addGap(174, 174, 174)
-                        .addComponent(pwdSenha1, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(pwdConfirmaSenha, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(25, Short.MAX_VALUE))
         );
         pnlBackgroundLayout.setVerticalGroup(
@@ -259,7 +259,7 @@ public class AlterarSenha extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblConfirmaSenha)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pwdSenha1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(pwdConfirmaSenha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -314,7 +314,7 @@ public class AlterarSenha extends javax.swing.JDialog {
         if(modo.equals("PIN")){
             if(pin >= 0){
                 if(txtCodigo.getText().trim().equals(String.valueOf(pin))){
-                    
+                    this.showInputSenha();
                 }
                 else{
                     System.out.println(
@@ -329,8 +329,10 @@ public class AlterarSenha extends javax.swing.JDialog {
                 this.dispose();
             }
         }
-        else if (modo != "" && modo == "SENHA"){
-            //lógica de alteração de senha
+        else if (modo.isBlank() && modo.equals("SENHA")){
+            if(!pwdSenha.getPassword().equals("") && !pwdConfirmaSenha.getPassword().equals("") && pwdSenha.getPassword().equals(pwdConfirmaSenha.getPassword())){
+                //alterarSenhaNoBanco(pwdSenha.getPassword());
+            }
         }
         else{
             System.out.println("Modo inválido para uso do botão Avançar!\n"
@@ -420,8 +422,8 @@ public class AlterarSenha extends javax.swing.JDialog {
         pwdSenha.setVisible(false);
         lblConfirmaSenha.setVisible(false);
         lblConfirmaSenha.setEnabled(false);
-        pwdSenha1.setEnabled(false);
-        pwdSenha1.setVisible(false);
+        pwdConfirmaSenha.setEnabled(false);
+        pwdConfirmaSenha.setVisible(false);
         btnAvançar.setEnabled(false);
         btnAvançar.setVisible(false);
         
@@ -438,8 +440,8 @@ public class AlterarSenha extends javax.swing.JDialog {
         pwdSenha.setVisible(false);
         lblConfirmaSenha.setVisible(false);
         lblConfirmaSenha.setEnabled(false);
-        pwdSenha1.setEnabled(false);
-        pwdSenha1.setVisible(false);
+        pwdConfirmaSenha.setEnabled(false);
+        pwdConfirmaSenha.setVisible(false);
         
         modo = "PIN";
     }
@@ -454,8 +456,8 @@ public class AlterarSenha extends javax.swing.JDialog {
         pwdSenha.setVisible(true);
         lblConfirmaSenha.setEnabled(true);
         lblConfirmaSenha.setVisible(true);
-        pwdSenha1.setEnabled(true);
-        pwdSenha1.setVisible(true);
+        pwdConfirmaSenha.setEnabled(true);
+        pwdConfirmaSenha.setVisible(true);
         modo = "SENHA";
         
         btnAvançar.setEnabled(true);
@@ -473,8 +475,8 @@ public class AlterarSenha extends javax.swing.JDialog {
     private javax.swing.JLabel lblSenha;
     private javax.swing.JPanel pnlBackground;
     private javax.swing.JPanel pnlLinhaDecorativa;
+    private javax.swing.JPasswordField pwdConfirmaSenha;
     private javax.swing.JPasswordField pwdSenha;
-    private javax.swing.JPasswordField pwdSenha1;
     private javax.swing.JTextField txtCodigo;
     // End of variables declaration//GEN-END:variables
 }
