@@ -4,41 +4,11 @@
  */
 package View;
 
-import java.awt.Font;
-import java.io.InputStream;
-
 /**
  *
  * @author ALUNO
  */
 public class Carregando extends javax.swing.JFrame {
-    
-    private void aplicarFonteCustomizada() {
-        try {
-            // 1. Aponta para o caminho onde a fonte está no seu projeto
-            // O caminho deve começar com "/" seguido da estrutura de pacotes
-            InputStream playFair = getClass().getResourceAsStream("/fonts/PlayFairDisplay-VariableFont_wght.ttf");
-            InputStream montSerrat = getClass().getResourceAsStream("/fonts/Montserrat-VariableFont_wght.ttf");
-            
-            // 2. Cria a fonte a partir do arquivo
-            Font fontePFBase = Font.createFont(Font.TRUETYPE_FONT, playFair);
-            Font fonteMSBase = Font.createFont(Font.TRUETYPE_FONT, montSerrat);
-            
-            // 3. Deriva a fonte para o tamanho e estilo desejados (ex: 36f é o tamanho em float)
-            Font fonteTitulo = fontePFBase.deriveFont(Font.BOLD, 48f);
-            Font fonteTitulomain = fontePFBase.deriveFont(Font.BOLD, 30f);
-            Font fonteLabel = fonteMSBase.deriveFont(Font.BOLD, 15f);
-            Font fonteTextField = fonteMSBase.deriveFont(Font.BOLD, 13f);
-            
-            // 4. Aplica aos seus JLabels (substitua pelos nomes reais das suas variáveis)
-            lblTitulo.setFont(fonteTitulomain);
-            
-            lblInformacao.setFont(fonteLabel);
-        } catch (Exception e) {
-            System.err.println("Erro ao carregar a fonte: " + e.getMessage());
-            // Se der erro, o Java continuará usando a fonte padrão do sistema
-        }
-    }
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Carregando.class.getName());
 
@@ -47,11 +17,6 @@ public class Carregando extends javax.swing.JFrame {
      */
     public Carregando() {
         initComponents();
-        setLocationRelativeTo(null);
-        lblInformacao.setVisible(true);
-        lblInformacao.setEnabled(true);
-                
-        
     }
 
     /**
@@ -63,65 +28,22 @@ public class Carregando extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        lblTitulo = new javax.swing.JLabel();
-        pnlLinhaDecorativa = new javax.swing.JPanel();
-        lblInformacao = new javax.swing.JLabel();
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setAlwaysOnTop(true);
         setBackground(new java.awt.Color(10, 10, 10));
-
-        lblTitulo.setBackground(new java.awt.Color(10, 10, 10));
-        lblTitulo.setForeground(new java.awt.Color(212, 175, 55));
-        lblTitulo.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        lblTitulo.setText("Alterar Senha");
-        lblTitulo.setToolTipText("");
-        lblTitulo.setHorizontalTextPosition(javax.swing.SwingConstants.LEFT);
-
-        pnlLinhaDecorativa.setBackground(new java.awt.Color(217, 175, 55));
-        pnlLinhaDecorativa.setMinimumSize(new java.awt.Dimension(80, 10));
-        pnlLinhaDecorativa.setPreferredSize(new java.awt.Dimension(99, 11));
-
-        javax.swing.GroupLayout pnlLinhaDecorativaLayout = new javax.swing.GroupLayout(pnlLinhaDecorativa);
-        pnlLinhaDecorativa.setLayout(pnlLinhaDecorativaLayout);
-        pnlLinhaDecorativaLayout.setHorizontalGroup(
-            pnlLinhaDecorativaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
-        pnlLinhaDecorativaLayout.setVerticalGroup(
-            pnlLinhaDecorativaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 10, Short.MAX_VALUE)
-        );
-
-        lblInformacao.setBackground(new java.awt.Color(10, 10, 10));
-        lblInformacao.setForeground(new java.awt.Color(212, 175, 55));
-        lblInformacao.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblInformacao.setText("Aguarde enquanto enviamos seu código de validação no e-mail...");
+        setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
+        setForeground(new java.awt.Color(10, 10, 10));
+        setResizable(false);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(58, Short.MAX_VALUE)
-                .addComponent(lblInformacao, javax.swing.GroupLayout.PREFERRED_SIZE, 442, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(43, 43, 43))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(29, 29, 29)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblTitulo)
-                    .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGap(0, 400, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addComponent(lblTitulo)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(pnlLinhaDecorativa, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(70, 70, 70)
-                .addComponent(lblInformacao)
-                .addContainerGap(156, Short.MAX_VALUE))
+            .addGap(0, 300, Short.MAX_VALUE)
         );
 
         pack();
@@ -153,8 +75,5 @@ public class Carregando extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel lblInformacao;
-    private javax.swing.JLabel lblTitulo;
-    private javax.swing.JPanel pnlLinhaDecorativa;
     // End of variables declaration//GEN-END:variables
 }

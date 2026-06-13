@@ -29,9 +29,10 @@ public class AlterarSenhaController {
         if(idUsuario > 0){
             Carregando carregando = new Carregando();
             carregando.setVisible(true);
+            
             int enviado = enviarEmail(email);
             if(enviado >= 0){
-                carregando.setVisible(false);
+                carregando.dispose();
                 AlterarSenha validarPin = new AlterarSenha(parentComponent, true, this);
                 validarPin.setPin(enviado);
                 validarPin.setEmail(email);
