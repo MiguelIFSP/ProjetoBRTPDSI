@@ -10,46 +10,72 @@ import java.security.SecureRandom;
 import java.util.List;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
-import javax.swing.JRootPane;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.SwingWorker; // Adicionada a importação do SwingWorker
 import util.EmailUtils;
-import Controller.UsuarioController;
-import model.NivelAcesso;
 import model.Usuario;
 
-/**
- *
- * @author bruno
- */
 public class AlterarSenhaController {
+    
     private static boolean alterado = false;
-    public boolean AlterarSenha(String email, JFrame parentComponent){
-        boolean retorno = false;
+    
+    /*
+     * MUDANÇA IMPORTANTE: O retorno mudou de 'boolean' para 'void'.
+     * Como o envio de e-mail agora é assíncrono (segundo plano), este método
+     * não "trava" mais esperando o resultado. O fluxo do sistema (abrir a tela de PIN)
+     * continua automaticamente dentro do método done() do SwingWorker.
+     */
+    public void AlterarSenha(String email, JFrame parentComponent){
         int idUsuario = buscarUsuario(email, parentComponent);
+        
         if(idUsuario > 0){
+            // 1. Instancia e mostra a tela de carregamento animada
             Carregando carregando = new Carregando();
             carregando.setVisible(true);
             
-            int enviado = enviarEmail(email);
-            if(enviado >= 0){
-                carregando.dispose();
-                AlterarSenha validarPin = new AlterarSenha(parentComponent, true, this);
-                validarPin.setPin(enviado);
-                validarPin.setEmail(email);
-                validarPin.showInformarPin();
-                validarPin.setVisible(true);
+            // 2. Cria o SwingWorker para o trabalho pesado
+            SwingWorker<Integer, Void> worker = new SwingWorker<Integer, Void>() {
                 
-                retorno = alterado;
-            }
-            else{
-                JOptionPane.showMessageDialog(parentComponent, "No momento não foi possível enviar o código de validação para troca de senha.\n"
-                        + "Por favor, corrija sua conexão com a internet ou tente novamente mais tarde.");
-            }
+                @Override
+                protected Integer doInBackground() throws Exception {
+                    // TUDO AQUI RODA EM SEGUNDO PLANO (Não trava a animação)
+                    return enviarEmail(email); 
+                }
+
+                @Override
+                protected void done() {
+                    // TUDO AQUI RODA NA TELA PRINCIPAL ASSIM QUE O E-MAIL É ENVIADO
+                    
+                    // O e-mail foi enviado (ou falhou), então fechamos o loading
+                    carregando.dispose();
+                    
+                    try {
+                        // get() recupera o resultado do 'doInBackground' (o PIN gerado ou -1)
+                        int enviado = get(); 
+                        
+                        if(enviado >= 0){
+                            // Sucesso! Abre a tela modal para o usuário digitar o PIN
+                            AlterarSenha validarPin = new AlterarSenha(parentComponent, true, AlterarSenhaController.this);
+                            validarPin.setPin(enviado);
+                            validarPin.setEmail(email);
+                            validarPin.showInformarPin();
+                            validarPin.setVisible(true);
+                        }
+                        else{
+                            JOptionPane.showMessageDialog(parentComponent, 
+                                "No momento não foi possível enviar o código de validação para troca de senha.\n"
+                              + "Por favor, corrija sua conexão com a internet ou tente novamente mais tarde.");
+                        }
+                        
+                    } catch (Exception e) {
+                        JOptionPane.showMessageDialog(parentComponent, 
+                            "Ocorreu um erro inesperado na comunicação com o servidor de e-mail.");
+                    }
+                }
+            };
+            
+            // 3. Dá a ordem para o trabalho em segundo plano começar
+            worker.execute(); 
         }
-        else{
-            retorno = false;
-        }
-        return retorno;
     }
     
     public static boolean alterarSenhaNoBanco(String email, AlterarSenha parentComponent, String senha){
@@ -57,6 +83,7 @@ public class AlterarSenhaController {
         try{
             Controller.UsuarioController controller = new Controller.UsuarioController();
             List<model.Usuario> lista = controller.buscarUsuarios(email);
+            
             if(lista.size() == 0){
                 JOptionPane.showMessageDialog(parentComponent,
                     "Não foi encontrado um usuário com esse e-mail no sistema!\n"
@@ -64,6 +91,7 @@ public class AlterarSenhaController {
                     + "caso o erro perista entre em contato com um usuário\n"
                     + "Administrador do Sistema!");
                 retorno = false;
+                
             } else if(lista.size() == 1){
                 try{
                     model.Usuario usuario = lista.getFirst();
@@ -74,6 +102,7 @@ public class AlterarSenhaController {
                     alterado = false;
                     retorno = false;
                 }
+                
             } else if(lista.size() > 1){
                 JOptionPane.showMessageDialog(parentComponent,
                     "Foi encontrado mais de um usuário com esse e-mail no sistema!\n"
@@ -90,7 +119,6 @@ public class AlterarSenhaController {
         }
         return retorno;
     }
-    
     
     /*
     Função de buscar usuário informado na tela de login para alterar senha
@@ -141,7 +169,6 @@ public class AlterarSenhaController {
         SecureRandom random = new SecureRandom();
 
         // 2. Gera um número entre 100.000 e 999.999
-        // O nextInt(900000) gera de 0 a 899.999. Somando 100.000 garantimos que sempre terá 6 dígitos.
         int numeroPin = 100000 + random.nextInt(900000); 
        
         // 3. Converte o número para String
@@ -157,6 +184,7 @@ public class AlterarSenhaController {
             return -1;
         }
     }
+    
     public boolean getAlterado(){
         return this.alterado;
     }

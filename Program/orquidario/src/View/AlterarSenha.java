@@ -314,13 +314,13 @@ public class AlterarSenha extends javax.swing.JDialog {
                     this.showInputSenha();
                 }
                 else{
-                    System.out.println(
+                    JOptionPane.showMessageDialog(rootPane,
                             "Código incorreto.\n"
                             + "\n Por favor, insira o pin correto");                    
                 }
             }
             else{
-                System.out.println(
+                JOptionPane.showMessageDialog(rootPane,
                         "Código enviado inválido.\n"
                         + "\n Por favor, inicie novamente o processo de troca de senha,");
                 this.dispose();
@@ -335,7 +335,19 @@ public class AlterarSenha extends javax.swing.JDialog {
                 && senhaDigitada.equals(senhaConfirmada)
               ){
                 if(AlterarSenhaController.alterarSenhaNoBanco(email, this, senhaDigitada)){
+                    JOptionPane.showMessageDialog(rootPane,
+                        "Senha alterada com sucesso!\n"
+                        + "\nVolte à tela de login e insira\n"
+                        + " o e-mail e a nova senha para\n"
+                        + "entrar no sistema.");
                     this.dispose();
+                }
+                else{
+                    JOptionPane.showMessageDialog(rootPane,
+                        "Não foi possível alterar sua senha.\n"
+                        + "\nVerifique sua conexão com a"
+                        + "\ninternet e tente novamente."
+                        + "\nCaso o erro persista, contate o Suporte.");
                 }
             }
         }

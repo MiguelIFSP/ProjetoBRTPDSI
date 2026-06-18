@@ -4,11 +4,35 @@
  */
 package View;
 
+import java.awt.Font;
+import java.io.InputStream;
+
 /**
  *
  * @author ALUNO
  */
 public class Carregando extends javax.swing.JFrame {
+    
+    private void aplicarFonteCustomizada() {
+        try {
+            // 1. Aponta para o caminho onde a fonte está no seu projeto
+            // O caminho deve começar com "/" seguido da estrutura de pacotes
+            InputStream montSerrat = getClass().getResourceAsStream("/fonts/Montserrat-VariableFont_wght.ttf");
+            
+            // 2. Cria a fonte a partir do arquivo
+            Font fonteMSBase = Font.createFont(Font.TRUETYPE_FONT, montSerrat);
+            
+            // 3. Deriva a fonte para o tamanho e estilo desejados (ex: 36f é o tamanho em float)
+            Font fonteLabel = fonteMSBase.deriveFont(Font.BOLD, 15f);
+            
+            // 4. Aplica aos seus JLabels (substitua pelos nomes reais das suas variáveis)
+            lblCarregandoLn1.setFont(fonteLabel);
+            lblCarregandoLn2.setFont(fonteLabel);
+        } catch (Exception e) {
+            System.err.println("Erro ao carregar a fonte: " + e.getMessage());
+            // Se der erro, o Java continuará usando a fonte padrão do sistema
+        }
+    }
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Carregando.class.getName());
 
@@ -17,6 +41,8 @@ public class Carregando extends javax.swing.JFrame {
      */
     public Carregando() {
         initComponents();
+        aplicarFonteCustomizada();
+        this.setVisible(true);
     }
 
     /**
@@ -27,6 +53,12 @@ public class Carregando extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
+
+        pnlBackground = new javax.swing.JPanel();
+        progBarCarregando = new javax.swing.JProgressBar();
+        lblCarregandoLn1 = new javax.swing.JLabel();
+        lblCarregandoLn2 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setAlwaysOnTop(true);
@@ -35,15 +67,56 @@ public class Carregando extends javax.swing.JFrame {
         setForeground(new java.awt.Color(10, 10, 10));
         setResizable(false);
 
+        pnlBackground.setBackground(new java.awt.Color(10, 10, 10));
+        pnlBackground.setForeground(new java.awt.Color(215, 175, 55));
+        pnlBackground.setLayout(new java.awt.GridBagLayout());
+
+        progBarCarregando.setBackground(new java.awt.Color(10, 10, 10));
+        progBarCarregando.setForeground(new java.awt.Color(215, 175, 55));
+        progBarCarregando.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(108, 88, 28), 1, true));
+        progBarCarregando.setIndeterminate(true);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.ipadx = 253;
+        gridBagConstraints.ipady = 8;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(18, 72, 115, 90);
+        pnlBackground.add(progBarCarregando, gridBagConstraints);
+
+        lblCarregandoLn1.setBackground(new java.awt.Color(10, 10, 10));
+        lblCarregandoLn1.setForeground(new java.awt.Color(215, 175, 55));
+        lblCarregandoLn1.setText("Enviando código de confirmação");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.ipadx = 88;
+        gridBagConstraints.ipady = 8;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(99, 72, 0, 90);
+        pnlBackground.add(lblCarregandoLn1, gridBagConstraints);
+
+        lblCarregandoLn2.setBackground(new java.awt.Color(10, 10, 10));
+        lblCarregandoLn2.setForeground(new java.awt.Color(215, 175, 55));
+        lblCarregandoLn2.setText("no e-mail...");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.ipadx = 203;
+        gridBagConstraints.ipady = 8;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(6, 72, 0, 90);
+        pnlBackground.add(lblCarregandoLn2, gridBagConstraints);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(pnlBackground, javax.swing.GroupLayout.DEFAULT_SIZE, 425, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(pnlBackground, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -75,5 +148,9 @@ public class Carregando extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel lblCarregandoLn1;
+    private javax.swing.JLabel lblCarregandoLn2;
+    private javax.swing.JPanel pnlBackground;
+    private javax.swing.JProgressBar progBarCarregando;
     // End of variables declaration//GEN-END:variables
 }

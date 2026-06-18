@@ -320,21 +320,7 @@ public class Login extends javax.swing.JFrame {
             && txtUsuario.getText().trim().contains("@")
             ){
             AlterarSenhaController alterarController = new AlterarSenhaController();
-            boolean alterado = alterarController.AlterarSenha(txtUsuario.getText(), this);
-            if(alterado){
-                JOptionPane.showMessageDialog(rootPane,
-                        "Senha alterada com sucesso!\n"
-                        + "\nVolte à tela de login e insira\n"
-                        + " o e-mail e a nova senha para\n"
-                        + "entrar no sistema.");
-            }
-            else{
-                JOptionPane.showMessageDialog(rootPane,
-                        "Não foi possível alterar sua senha.\n"
-                        + "\nVerifique sua conexão com a"
-                        + "\ninternet e tente novamente."
-                        + "\nCaso o erro persista, contate o Suporte.");
-            }
+            alterarController.AlterarSenha(txtUsuario.getText(), this);
         }
         else{
             JOptionPane.showMessageDialog(rootPane, "Digite um e-mail na tela de login para poder alterar a senha!");
