@@ -42,6 +42,7 @@ public class Carregando extends javax.swing.JFrame {
     public Carregando() {
         initComponents();
         aplicarFonteCustomizada();
+        setLocationRelativeTo(null);
         this.setVisible(true);
     }
 
