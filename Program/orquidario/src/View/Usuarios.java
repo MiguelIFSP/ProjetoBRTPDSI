@@ -646,18 +646,22 @@ public class Usuarios extends javax.swing.JFrame {
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
         javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblUsuario.getModel();
         Controller.UsuarioController controller = new Controller.UsuarioController();
+        
         boolean apagouAlguem = false;
+        boolean selecionouAlguem = false;
 
         try {
             // percorre todas as linhas da tabela (de baixo para cima para evitar erros ao remover linhas)
             for (int i = modelo.getRowCount() - 1; i >= 0; i--) {
-                Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); // Pega a checkbox
+                Boolean selecionado = (Boolean) modelo.getValueAt(i, 0);
                 
                 if(selecionado != null && selecionado){
+                    selecionouAlguem = true; 
+                    
                     int confirmacao = 0;
-                    confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente excluir o cadastro com nome"+modelo.getValueAt(i,1)+"\ne-mail "+modelo.getValueAt(i,2)+"?\n");
+                    confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente excluir o cadastro com nome "+modelo.getValueAt(i,1)+"\ne-mail "+modelo.getValueAt(i,2)+"?\n");
                     if(confirmacao == JOptionPane.YES_OPTION){
-                        // Pega o E-mail (que está na coluna 2)
+                        
                         String emailUsuario = modelo.getValueAt(i, 2).toString();
                         controller.excluirPorEmail(emailUsuario);
                         apagouAlguem = true;
@@ -667,7 +671,9 @@ public class Usuarios extends javax.swing.JFrame {
             if (apagouAlguem) {
                 javax.swing.JOptionPane.showMessageDialog(this, "Usuário(s) excluído(s) com sucesso!");
                 carregarDados(""); // aq atualiza a tabela para sumir com a linha
-            } else {
+                
+            } else if (!selecionouAlguem) { 
+               
                 javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos um usuário na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
             }
         } catch (Exception e) {

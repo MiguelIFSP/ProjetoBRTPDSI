@@ -630,7 +630,9 @@ public class Sementes extends javax.swing.JFrame {
         if(usuarioLogado.getNivelAcesso() == NivelAcesso.ADMINISTRADOR){
             javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblSementes.getModel();
             Controller.SementeController controller = new Controller.SementeController();
+            
             boolean apagouAlguma = false;
+            boolean selecionouAlguma = false; 
 
             try {
                 // Percorre a tabela de baixo para cima
@@ -638,7 +640,9 @@ public class Sementes extends javax.swing.JFrame {
                     Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); 
 
                     if (selecionado != null && selecionado) {
-                        // Pega o Nome da Semente (Coluna 1)
+                        selecionouAlguma = true;
+                        
+                       
                         String nomeSemente = modelo.getValueAt(i, 1).toString();
 
                         // Verifica e Exclui do banco
@@ -654,7 +658,9 @@ public class Sementes extends javax.swing.JFrame {
                 if (apagouAlguma) {
                     javax.swing.JOptionPane.showMessageDialog(this, "Semente(s) excluída(s) com sucesso do estoque!");
                     carregarDados(""); // Atualiza a tabela
-                } else {
+                    
+                } else if (!selecionouAlguma) { 
+                    // <---  SÓ MOSTRA O AVISO SE ELE REALMENTE NÃO MARCOU NADA
                     javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos uma semente na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
                 }
 

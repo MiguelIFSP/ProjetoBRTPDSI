@@ -652,16 +652,20 @@ public class Clientes extends javax.swing.JFrame {
             
             javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblClientes.getModel();
             Controller.ClienteController controller = new Controller.ClienteController();
+            
             boolean apagouAlguem = false;
+            boolean selecionouAlguem = false;
 
             try {
                 // Percorre todas as linhas da tabela (de baixo para cima para evitar erros ao remover linhas visuais)
                 for (int i = modelo.getRowCount() - 1; i >= 0; i--) {
-                    Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); // Pega a checkbox
+                    Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); 
 
                     if(selecionado != null && selecionado){
+                        selecionouAlguem = true; // 
+                        
                         String nomeCliente = modelo.getValueAt(i, 1).toString();
-                        String cpfCliente = modelo.getValueAt(i, 3).toString(); // Coluna 3 é o CPF
+                        String cpfCliente = modelo.getValueAt(i, 3).toString(); 
                         
                         int confirmacao = JOptionPane.showConfirmDialog(rootPane, 
                             "Deseja realmente excluir o cliente " + nomeCliente + "\nCPF: " + cpfCliente + "?\n",
@@ -681,8 +685,9 @@ public class Clientes extends javax.swing.JFrame {
                 if (apagouAlguem) {
                     javax.swing.JOptionPane.showMessageDialog(this, "Cliente(s) excluído(s) com sucesso!");
                     carregarDados(""); // Atualiza a tabela para sumir com as linhas excluídas
-                } else if (modelo.getRowCount() > 0) {
-                    // Só avisa se a tabela não estiver vazia e a pessoa não selecionou nada nem apagou
+                    
+                } else if (!selecionouAlguem && modelo.getRowCount() > 0) {
+                    
                     javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos um cliente na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
                 }
                 

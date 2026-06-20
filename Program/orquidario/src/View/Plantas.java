@@ -634,7 +634,9 @@ public class Plantas extends javax.swing.JFrame {
         if(usuarioLogado.getNivelAcesso() == NivelAcesso.ADMINISTRADOR){
             javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblSementes.getModel();
             Controller.PlantasController controller = new Controller.PlantasController();
+            
             boolean apagouAlguma = false;
+            boolean selecionouAlguma = false; 
 
             try {
                 // Percorre a tabela de baixo para cima
@@ -642,6 +644,8 @@ public class Plantas extends javax.swing.JFrame {
                     Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); 
 
                     if (selecionado != null && selecionado) {
+                        selecionouAlguma = true; // REGISTRAR QUE ELE MARCOU A CAIXINHA
+                        
                         String nomePlanta = modelo.getValueAt(i, 1).toString();
 
                         int confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente excluir o cadastro com nome "+modelo.getValueAt(i,1)+"?");
@@ -660,7 +664,9 @@ public class Plantas extends javax.swing.JFrame {
                 if (apagouAlguma) {
                     javax.swing.JOptionPane.showMessageDialog(this, "Planta(s) excluída(s) com sucesso do estoque!");
                     carregarDados(""); // Atualiza a tabela
-                } else if (modelo.getRowCount() > 0) {
+                    
+                } else if (!selecionouAlguma) { 
+                    // AGORA ELE SÓ AVISA SE NENHUMA CAIXA FOI MARCADA MESMO
                     javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos uma planta na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
                 }
 
