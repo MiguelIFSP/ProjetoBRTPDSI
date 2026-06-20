@@ -69,7 +69,7 @@ A funcionalidade de alteração de senha permite que o usuário redefina seu ace
 ![Aviso - Código enviado](Prints%20Orquidário/TelaTrocaSenha3.png)
 
 #### Cenário 4: Validação do Código de Segurança
-* Após a confirmação do envio, um email será enviado para o usuário e uma nova janela surgirá solicitando a digitação do código recebido.
+* Após a confirmação do envio, um e-mail será enviado para o usuário e uma nova janela surgirá solicitando a digitação do código recebido.
   
 ![Tela de Inserção de Código](Prints%20Orquidário/TelaTrocaSenha4.png)
 ![Erro - Código Vazio](Prints%20Orquidário/TelaTrocaSenha6.png)
@@ -78,18 +78,18 @@ A funcionalidade de alteração de senha permite que o usuário redefina seu ace
 
 ![Erro - Código Inválido](Prints%20Orquidário/TelaTrocaSenha7.png)
 
-* **Cancelamento:** Se, em qualquer momento desta etapa, o usuário clicar no botão **"Cancelar"**, o sistema pedirá uma confirmação: **"Atenção: Deseja cancelar a alteração de senha?"**. Clicar em "Sim" encerra o processo de recuperação e anula o código enviado por email, retorna imediatamente à tela de login, clicar em **"Não"** ou **X**, retorna para o pop-up anterior.
+* **Cancelamento:** Se, em qualquer momento desta etapa, o usuário clicar no botão **"Cancelar"**, o sistema pedirá uma confirmação: **"Atenção: Deseja cancelar a alteração de senha?"**. Clicar em "Sim" encerra o processo de recuperação e anula o código enviado por e-mail, retorna imediatamente à tela de login; clicar em **"Não"** ou **X**, retorna para o pop-up anterior.
 
 ![Aviso - Cancelar Alteração](Prints%20Orquidário/TelaTrocaSenha5.png)
 
 #### Cenário 5: Redefinição da Senha
 * Ao inserir o código corretamente e confirmar, o usuário terá acesso à tela final de redefinição.
 * **Preenchimento:** O usuário deve digitar a sua nova credencial no campo **"Nova Senha"** e repeti-la de forma idêntica no campo **"Confirmar Senha"**.
-* **Senhas Divergentes:** Se as senhas digitadas nos dois campos não forem rigorosamente iguais ao clicar no botão "Alterar", o sistema não realizara a troca até que as senhas estejam condizentes.
+* **Senhas Divergentes:** Se as senhas digitadas nos dois campos não forem rigorosamente iguais ao clicar no botão "Alterar", o sistema não realizará a troca até que as senhas estejam condizentes.
 
 ![Tela de Nova Senha](Prints%20Orquidário/TelaTrocaSenha8.png)
 
-* **Cancelamento:** Se, em qualquer momento desta etapa, o usuário clicar no botão **"Cancelar"**, o sistema pedirá uma confirmação: **"Deseja realmente cancelar?"**. Caso o usuário cancele clicando em "Sim" encerra o processo de recuperação e retorna imediatamente à tela de login anulando o código enviado por email, clicar em **"Não"** ou **X**, retorna para o pop-up anterior.
+* **Cancelamento:** Se, em qualquer momento desta etapa, o usuário clicar no botão **"Cancelar"**, o sistema pedirá uma confirmação: **"Deseja realmente cancelar?"**. Caso o usuário cancele clicando em "Sim", encerra o processo de recuperação e retorna imediatamente à tela de login anulando o código enviado por e-mail; clicar em **"Não"** ou **X**, retorna para o pop-up anterior.
 
 ![Aviso - Cancelar nova senha](Prints%20Orquidário/TelaTrocaSenha9.png)
 
@@ -106,13 +106,14 @@ A página inicial constitui a interface principal do sistema, sendo o ponto de p
 ![Tela Inicial Principal](Prints%20Orquidário/PaginaInicial1.png)
 
 ### Cenários de Interação
-No centro da tela, sob o título "Controle de Sementes e Clientes", o sistema agora apresenta **quatro** grandes botões quadrados compostos por ícones ilustrativos dourados e textos indicativos. O usuário deve interagir com eles da seguinte forma:
+No centro da tela, sob o título "Controle de Sementes e Clientes", o sistema apresenta grandes botões quadrados compostos por ícones ilustrativos dourados e textos indicativos. O usuário deve interagir com eles da seguinte forma:
 
-1. **Acesso ao Módulo de Sementes e Plantas:** Posicione o cursor do mouse sobre o botão com o ícone de um pacote de sementes e o texto **"Sementes"**. Clique uma vez com o botão esquerdo. O sistema carregará a tela de gestão do inventário de sementes.
-2. **Acesso ao Módulo de Sementes e Plantas:** Posicione o cursor do mouse sobre o botão com o ícone de um pacote de sementes e o texto **"Plantas"**. Clique uma vez com o botão esquerdo. O sistema acessara a tela de gestão de inventário botânico de plantas.
+1. **Acesso ao Módulo de Sementes:** Posicione o cursor do mouse sobre o botão com o ícone de um pacote de sementes e o texto **"Sementes"**. Clique uma vez com o botão esquerdo. O sistema carregará a tela de gestão do inventário de sementes.
+2. **Acesso ao Módulo de Plantas:** Posicione o cursor do mouse sobre o botão com o ícone de uma planta e o texto **"Plantas"**. Clique uma vez com o botão esquerdo. O sistema acessará a tela de gestão de inventário botânico de plantas.
 3. **Acesso ao Módulo de Cruzamentos:** Posicione o cursor do mouse sobre o botão com o ícone de mãos segurando uma muda e o texto **"Cruzamentos"**. Clique uma vez com o botão esquerdo para acessar a área de registro de hibridizações.
 4. **Acesso ao Módulo de Usuários:** Posicione o cursor do mouse sobre o botão com o ícone de três pessoas e o texto **"Usuários"**. Clique com o botão esquerdo para abrir a tela de gerenciamento da equipe e controle de acessos.
 5. **Acesso ao Módulo de Clientes:** Posicione o cursor do mouse sobre o botão com o ícone de um perfil de pessoa e o texto **"Clientes"**. Clique uma vez com o botão esquerdo para abrir a interface de cadastro e gestão da base de clientes do orquidário.
+
 ---
 
 ## 3. Tela de Sementes
@@ -193,6 +194,8 @@ Esta área é dedicada exclusivamente ao controle de estoque e arquivamento dos 
 
 ![TelaSementes18.png](Prints%20Orquidário/TelaSementes18.png)
 
+---
+
 ## 4. Tela de Plantas
 
 Esta interface concentra o banco de dados e o gerenciamento das plantas do orquidário. A tela exibe uma barra de navegação superior, uma barra de pesquisa para filtragem rápida, uma tabela central listando os itens e botões de ação na parte inferior.
@@ -252,7 +255,7 @@ Esta interface concentra o banco de dados e o gerenciamento das plantas do orqui
 
 ![Confirmação de Cancelamento de Edição](Prints%20Orquidário/TelaPlantas12.png)
 
-* **Sucesso na Atualização:** Ao concluir as edições e clicar em **"Salvar"**, a modal exibe a notificação de êxito: **"Planta updated com sucesso no estoque!"**.
+* **Sucesso na Atualização:** Ao concluir as edições e clicar em **"Salvar"**, a modal exibe a notificação de êxito: **"Planta atualizada com sucesso no estoque!"**.
 
 ![Pop-up de Sucesso na Atualização da Planta](Prints%20Orquidário/TelaPlantas13.png)
 
@@ -261,9 +264,9 @@ Esta interface concentra o banco de dados e o gerenciamento das plantas do orqui
 
 ![Alerta de Necessidade de Seleção para Exclusão](Prints%20Orquidário/TelaPlantas10.png)
 
-* **Confirmação de Deleção:** Quando um item está selecionado e o botão **"Excluir"** é clicado, uma caixa de diálogo é aberta exibindo o aviso de segurança nominal antes de apagar o registro: **"Deseja realmente excluir o cadastro com nome Cattleya trianae?"**.
+* **Confirmação e Deleção:** Quando um item está selecionado e o botão **"Excluir"** é clicado, uma caixa de diálogo é aberta exibindo o aviso de segurança nominal. Ao confirmar a transação no botão "Sim", o registro é permanentemente removido e o sistema notifica a conclusão: **"Planta(s) excluída(s) com sucesso do estoque!"**.
 
-![Pop-up de Confirmação Nominal de Exclusão](Prints%20Orquidário/TelaPlantas14.png)
+![Pop-up Final de Sucesso na Exclusão](Prints%20Orquidário/TelaPlantas14.png)
 
 ---
 
@@ -363,10 +366,6 @@ Esta interface é responsável por listar todos os clientes cadastrados no siste
 
 ![Erro - Campos Obrigatórios Vazios](Prints%20Orquidário/TelaGestaoClientes7.png)
 
-* Caso o nível de acesso não seja informado o sistema subirá um pop-up de erro com a mensagem: "Por favor, selecione o nível de acesso". O usuário deve clicar em "OK" para fechar o aviso e selecionar o nível de acesso para que possa realizar o cadastro.
-
-![Erro - Campo de nivel de acesso vazio](Prints%20Orquidário/TelaGestaoClientes15.png)
-
 #### Cenário 3: Cancelamento e Descarte de Dados
 * **Ação:** Caso o usuário decida abortar o processo de cadastro de um cliente, ele deve clicar no botão cinza **"Cancelar"** no rodapé do formulário.
 * **Segurança:** Para evitar a perda acidental de dados, o sistema exibirá um pop-up de confirmação alertando: **"Deseja realmente cancelar o cadastro? Obs.: Os dados inseridos nesta tela serão perdidos!"**.
@@ -376,30 +375,28 @@ Esta interface é responsável por listar todos os clientes cadastrados no siste
 ![Confirmação de Cancelamento](Prints%20Orquidário/TelaGestaoClientes6.png)
 
 #### Cenário 4: Edição de Registro Existente
-* **Ação de Seleção:** Para atualizar os dados de um cliente já cadastrado, localize-o na tabela e marque a caixa de seleção (checkbox) na coluna **"Selecionar"** à esquerda.
+* **Ação de Seleção:** Para atualizar os dados de um cliente já cadastrado, localize-o na tabela e marque a caixa de seleção (*checkbox*) na coluna **"Selecionar"** à esquerda.
 
 ![Selecionar Cliente](Prints%20Orquidário/TelaGestaoClientes8.png)
 
-* **Modificação:** Com a linha devidamente destacada, clique no botão cinza **"Editar"** na parte inferior da tela. O formulário será reaberto com todas as informações atuais do cliente. Basta alterar os campos de texto desejados e clicar em **"Salvar"** para registrar a mudança. Aparecera um pop up mostrando que as alterações foram realizadas com sucesso.
+* **Modificação:** Com a linha devidamente destacada, clique no botão cinza **"Editar"** na parte inferior da tela. O formulário será reaberto com todas as informações atuais do cliente. Basta alterar os campos de texto desejados e clicar em **"Salvar"** para registrar a mudança. Aparecerá um pop-up mostrando que as alterações foram realizadas com sucesso.
 
 ![Editando Informações do Cliente](Prints%20Orquidário/TelaGestaoClientes9.png)
-![Pop Up Alteração realizda com sucesso](Prints%20Orquidário/TelaGestaoClientes10.png)
+![Pop-up Alteração realizada com sucesso](Prints%20Orquidário/TelaGestaoClientes10.png)
 ![Cliente alterado dentro do sistema](Prints%20Orquidário/TelaGestaoClientes11.png)
 
-* **Seleção vazia:** Clicando no botão **'Editar'** sem selecionar um cliente resultará em um pop up informando ao usuário para selecionar o cliente desejado antes de tentar editar.
+* **Tentativa sem Seleção:** Clicar no botão **"Editar"** sem selecionar um cliente resultará em um pop-up alertando ao usuário para assinalar o cliente desejado antes de tentar alterar.
 
 ![Editar sem Selecionar Cliente](Prints%20Orquidário/TelaGestaoClientes14.png)
 
 #### Cenário 5: Exclusão de Registro
 * **Ação de Seleção:** Marque a caixa de seleção ao lado do cliente que deseja remover do banco de dados.
-* **Comando de Exclusão:** Clique no botão cinza **"Excluir"** na parte inferior da interface. O sistema emitirá um pop-up de segurança para confirmar a exclusão. Selecionando **"Não"** ou **"X"** o processo será abortado. Confirmando a ação no botão **"Sim"**, o cadastro do cliente será permanentemente deletado e um pop up confirmando a ação aparecerá.
+* **Comando de Exclusão:** Clique no botão cinza **"Excluir"** na parte inferior da interface. O sistema emitirá um pop-up de segurança para confirmar a exclusão. Selecionando **"Não"** ou **'X'**, o processo será abortado. Confirmando a ação no botão **"Sim"**, o cadastro do cliente será permanentemente deletado e um pop-up confirmando a transação aparecerá.
 
-![Pop up de confirmação de exclusão](Prints%20Orquidário/TelaGestaoClientes12.png)
-![Pop up de exclusão realizada](Prints%20Orquidário/TelaGestaoClientes13.png)
+![Pop-up de confirmação de exclusão](Prints%20Orquidário/TelaGestaoClientes12.png)
+![Pop-up de exclusão realizada](Prints%20Orquidário/TelaGestaoClientes13.png)
 
-(Essa parte só vai estar disponivel em um manual separado para o usuário administrador)
-
---
+---
 
 ## 7. Tela de Controle de Usuários
 
@@ -410,57 +407,54 @@ Este módulo é dedicado exclusivamente ao gerenciamento da equipe que possui ac
 ### Cenários de Interação
 
 #### Cenário 1: Inclusão de Novo Colaborador (Cadastro)
-*   **Abertura do Formulário:** Para conceder acesso a um novo membro da equipe, clique no botão amarelo **"Novo Usuário"**, situado na área inferior da tela. Uma janela sobreposta surgirá para a inserção dos dados cadastrais.
+* **Abertura do Formulário:** Para conceder acesso a um novo membro da equipe, clique no botão amarelo **"Novo Usuário"**, situado na área inferior da tela. Uma janela sobreposta surgirá para a inserção dos dados cadastrais.
 
 ![Formulário de Novo Usuário Vazio](Prints%20Orquidário/TelaGestaoUsuario2.png)
 
-*   **Preenchimento de Dados:** O administrador deve interagir com os campos de texto, fornecendo as credenciais e informações pessoais do colaborador. 
-*   **Validação Obrigatória e Nível de Acesso:** Note que todos os campos apresentados são de preenchimento obrigatório. Além disso, é imprescindível definir os privilégios da conta através do menu suspenso **"Nível de acesso"**, escolhendo entre as funções de **"Administrador"** ou **"Operador"**.
+* **Preenchimento de Dados e Nível de Acesso:** O administrador deve interagir com os campos de texto, fornecendo as credenciais e informações pessoais do colaborador. Note que todos os campos apresentados são de preenchimento obrigatório. Além disso, é imprescindível definir os privilégios da conta através do menu suspenso **"Nível de acesso"**, escolhendo entre as funções de **"Administrador"** ou **"Operador"**.
 
 ![Formulário de Novo Usuário Preenchido](Prints%20Orquidário/TelaGestaoUsuario3.png)
 ![Seleção do nível de acesso](Prints%20Orquidário/TelaGestaoUsuario3,5.png)
 
-*   **Finalização:** Com o formulário devidamente completado, clique no botão amarelo **"Salvar"**. O sistema fará a validação e emitirá a mensagem: **"Usuário cadastrado com sucesso no sistema!"**. Pressione "OK" para retornar à listagem, onde o novo colaborador já estará visível e apto a fazer login.
+* **Finalização:** Com o formulário devidamente completado, clique no botão amarelo **"Salvar"**. O sistema fará a validação e emitirá a mensagem: **"Usuário cadastrado com sucesso no sistema!"**. Pressione "OK" para retornar à listagem, onde o novo colaborador já estará visível e apto a fazer login.
 
 ![Mensagem de Sucesso](Prints%20Orquidário/TelaGestaoUsuario4.png)
 ![Usuário Adicionado na Lista](Prints%20Orquidário/TelaGestaoUsuario5.png)
 
 #### Cenário 2: Bloqueio por Campos Incompletos
-*   **Ação:** Se o administrador tentar finalizar o cadastro (clicando em **"Salvar"**) omitindo qualquer uma das informações exigidas no formulário.
-*   **Resultado:** O sistema impedirá a gravação e alertará o operador através de um pop-up de erro com o texto: **"Por favor, preencha todos os campos com os dados reais do novo usuário."**. O processo não avançará até que a pendência seja resolvida. Clique em "OK" para ocultar o aviso e corrigir os dados.
-*   
+* **Ação:** Ocorre se o administrador tentar finalizar o cadastro (clicando em **"Salvar"**) omitindo qualquer uma das informações exigidas no formulário ou sem definir o cargo.
+* **Resultado:** O sistema impedirá a gravação e alertará o operador através de um pop-up de erro com o texto: **"Por favor, preencha todos os campos com os dados reais do novo usuário."** (ou solicitando a escolha do nível de acesso). O processo não avançará até que a pendência seja resolvida. Clique em "OK" para ocultar o aviso e corrigir os dados.
+
 ![Erro - Campos Obrigatórios Vazios](Prints%20Orquidário/TelaGestaoUsuario6.png)
 
 #### Cenário 3: Interrupção e Abandono do Cadastro
-*   **Ação:** Se houver a necessidade de interromper a criação da credencial de um usuário, basta clicar no botão cinza **"Cancelar"**, localizado no rodapé do formulário.
-*   **Segurança:** Uma janela de advertência aparecerá para prevenir exclusões acidentais, perguntando: **"Deseja realmente cancelar o cadastro? Obs.: Os dados inseridos nesta tela serão perdidos!"**.
-    *   Escolher **"Sim"** encerrará o formulário e limpará tudo o que foi digitado.
-    *   Escolher **"Não"**, **"Cancelar"** ou fechar no **'X'** fará com que o alerta desapareça, mantendo a janela aberta para a retomada do trabalho.
+* **Ação:** Se houver a necessidade de interromper a criação da credencial de um usuário, basta clicar no botão cinza **"Cancelar"**, localizado no rodapé do formulário.
+* **Segurança:** Uma janela de advertência aparecerá para prevenir perdas acidentais, perguntando: **"Deseja realmente cancelar o cadastro? Obs.: Os dados inseridos nesta tela serão perdidos!"**.
+    * Escolher **"Sim"** encerrará o formulário e limpará tudo o que foi digitado.
+    * Escolher **"Não"**, **"Cancelar"** ou fechar no **'X'** fará com que o alerta desapareça, mantendo a janela aberta para a retomada do trabalho.
 
 ![Confirmação de Cancelamento](Prints%20Orquidário/TelaGestaoUsuario7.png)
 
 #### Cenário 4: Modificação de Dados Cadastrais (Edição)
-*   **Ação de Seleção:** Para corrigir ou atualizar as informações de um membro da equipe já cadastrado, primeiro encontre-o na tabela e marque o quadrinho de seleção (checkbox) na coluna **"Selecionar"** à esquerda.
+* **Ação de Seleção:** Para corrigir ou atualizar as informações de um membro da equipe já cadastrado, primeiro encontre-o na tabela e marque o quadrinho de seleção (*checkbox*) na coluna **"Selecionar"** à esquerda.
   
 ![Selecionar Usuário](Prints%20Orquidário/TelaGestaoUsuario8.png)
 
-*   **Atualização de Dados:** Com o registro devidamente marcado e a linha destacada em azul, clique no botão cinza **"Editar"** na parte inferior da tela. A janela de formulário reabrirá trazendo os dados atuais do colaborador. Faça as substituições necessárias nos campos desejados e acione **"Salvar"**. Um pop-up surgirá confirmando que a atualização foi bem-sucedida.
+* **Atualização de Dados:** Com o registro devidamente marcado e a linha destacada em azul, clique no botão cinza **"Editar"** na parte inferior da tela. A janela de formulário reabrirá trazendo os dados atuais do colaborador. Faça as substituições necessárias nos campos desejados e acione **"Salvar"**. Um pop-up surgirá confirmando que a atualização foi bem-sucedida.
 
 ![Editando Informações do Usuário](Prints%20Orquidário/TelaGestaoUsuario9.png)
 ![Pop-up Alteração realizada com sucesso](Prints%20Orquidário/TelaGestaoUsuario10.png)
 ![Usuário alterado dentro do sistema](Prints%20Orquidário/TelaGestaoUsuario11.png)
 
-*   **Tentativa sem Seleção:** Se o operador clicar no botão **"Editar"** sem antes marcar um colaborador específico na lista, o sistema exibirá um pop-up de advertência instruindo que a seleção seja feita primeiramente.
+* **Tentativa sem Seleção:** Se o operador clicar no botão **"Editar"** sem antes marcar um colaborador específico na lista, o sistema exibirá um pop-up de advertência instruindo que a seleção seja feita primeiramente.
 
 ![Editar sem Selecionar Usuário](Prints%20Orquidário/TelaGestaoUsuario12.png)
 
 #### Cenário 5: Remoção Definitiva de Usuário
-*   **Ação de Seleção:** Assinale a caixa de marcação correspondente ao colaborador que terá seu acesso revogado e seu registro excluído.
-*   **Comando de Exclusão:** Pressione o botão cinza **"Excluir"** no rodapé da página. O sistema pedirá uma confirmação de segurança através de um pop-up. 
-    *   Optar por **"Não"** ou clicar no **'X'** da janela abortará o processo. 
-    *   Confirmar a ação clicando em **"Sim"** apagará permanentemente o usuário do banco de dados, seguido por um pop-up indicando o êxito da exclusão.
+* **Ação de Seleção:** Assinale a caixa de marcação correspondente ao colaborador que terá seu acesso revogado e seu registro excluído.
+* **Comando de Exclusão:** Pressione o botão cinza **"Excluir"** no rodapé da página. O sistema pedirá uma confirmação de segurança através de um pop-up. 
+    * Optar por **"Não"** ou clicar no **'X'** da janela abortará o processo. 
+    * Confirmar a ação clicando em **"Sim"** apagará permanentemente o usuário do banco de dados, seguido por um pop-up indicando o êxito da exclusão.
 
 ![Pop-up de confirmação de exclusão](Prints%20Orquidário/TelaGestaoUsuario13.png)
 ![Pop-up de exclusão realizada](Prints%20Orquidário/TelaGestaoUsuario14.png)
-
-
