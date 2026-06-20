@@ -217,9 +217,9 @@ Esta interface concentra o banco de dados e o gerenciamento das plantas do orqui
 
 * **Preenchimento de Dados:** O usuário seleciona a imagem da orquídea desejada e preenche os campos de texto estruturados: **Nome**, **Espécie**, **Saúde**, **Data de Aquisição** e **Origem**. No campo **"Estágio"**, utiliza-se o menu suspenso (*dropdown*) para selecionar a maturação da planta (*Muda*, *Jovem*, *Pré-florações* ou *Adulta*).
 
-![Formulário Preenchido com Menu Suspenso Ativo](../Entrega%203%20-%20Penúltima%20Entrega/Prints%20Orquidário/TelaPlantas5.jpg)
+![Formulário Preenchido com Menu Suspenso Ativo](../Entrega%203%20-%20Penúltima%20Entrega/Prints%20Orquidário/TelaPlantas5.png)
 
-![Formulário Finalizado com Dados Preenchidos](../Entrega%203%20-%20Penúltima%20Entrega/Prints%20Orquidário/TelaPlantas5,5.jpg)
+![Formulário Finalizado com Dados Preenchidos](../Entrega%203%20-%20Penúltima%20Entrega/Prints%20Orquidário/TelaPlantas5,5.png)
 
 * **Confirmação:** Após preencher os dados e revisar a foto, clique no botão **"Salvar"**. O sistema exibirá uma janela de mensagem pop-up confirmando o sucesso da operação.
 
