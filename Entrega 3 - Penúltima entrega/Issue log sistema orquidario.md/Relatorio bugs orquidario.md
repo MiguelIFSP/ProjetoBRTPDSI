@@ -31,4 +31,27 @@ Na tela inicial, quando o usuário tenta realizar o processo de troca de senha s
 ### O Problema:
 
 No momento em que o usuário seleciona um arquivo de imagem para anexar a uma planta, a interface gráfica do sistema não atualiza nem renderiza a foto imediatamente. O espaço destinado à exibição da imagem renderiza apenas um quadrado em branco, não dando o feedback visual instantâneo de que o arquivo foi carregado com sucesso.
-* Adendo: Pode ser um erro local de máquina por que na faculdade funcionava normal.
+
+## Tópico 4: Inconsistência Visual e Falha de Placeholder no Campo "Saúde"
+
+**Módulo Afetado:** Tela de Controle de Plantas -> Nova Planta
+**Imagens de referência:**
+![Erro Cadastro Planta](Imagens/ErroCadastroPlanta.png)
+
+### O Problema:
+
+No modal de cadastro de "Nova Planta", o campo de entrada destinado à "Saúde" apresenta dois problemas de usabilidade e layout:
+1. **Cor da Fonte Incorreta:** O texto exibido no campo está com uma tonalidade cinza/escura, quebrando o padrão visual de texto em amarelo utilizado nos demais campos da interface.
+2. **Falha no Placeholder:** O texto que fica pré-definido atua como um texto fixo comum; ele não desaparece automaticamente quando o usuário clica no componente para digitar um novo estado.
+
+## Tópico 5: Erro Crítico de Persistência (GenericJDBCException) ao Salvar Planta
+
+**Módulo Afetado:** Tela de Controle de Plantas -> Nova Planta (Botão Salvar)
+**Imagens de referência:**
+![Erro SQL Nova Planta](Imagens/ErroCadastroPlanta.png)
+
+### O Problema:
+
+Ao preencher os dados de uma nova planta e acionar o botão "Salvar", a aplicação falha em registrar a entidade no banco de dados e exibe um pop-up com a exceção não tratada: `"org.hibernate.exception.GenericJDBCException: could not execute statement"`. 
+
+*(Nota de Depuração: O erro indica que a instrução SQL de `INSERT` gerada pelo Hibernate foi rejeitada pelo SGBD. É altamente provável que a string convertida em array de bytes da foto tenha excedido o limite de armazenamento da coluna `BLOB` na tabela, ou que o formato da "Data de Aquisição" passado pelo formulário esteja incompatível com o tipo `DATE` do banco).*
