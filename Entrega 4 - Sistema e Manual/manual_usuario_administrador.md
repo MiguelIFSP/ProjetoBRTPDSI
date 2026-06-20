@@ -137,6 +137,7 @@ Esta área é dedicada exclusivamente ao controle de estoque e arquivamento dos 
 * **Preenchimento dos Dados:** O operador digita as especificações nos campos textuais: **Nome**, **Espécie**, **Quantidade**, **Data de Coleta** (obedecendo ao formato `DD/MM/AAAA`) e **Origem**.
 
 ![Formulário Preenchido com Imagem e Textos](../Entrega%203%20-%20Penúltima%20Entrega/Prints%20Orquidário/TelaSementes4.png)
+
 ![Seleção do Grau de Viabilidade](../Entrega%203%20-%20Penúltima%20Entrega/Prints%20Orquidário/TelaSementes5.png)
 
 * **Definição da Viabilidade:** No campo **Viabilidade**, aciona-se a lista suspensa (*dropdown*) para classificar o potencial de germinação do lote, escolhendo entre **Alta**, **Média** ou **Baixa**.
@@ -219,9 +220,9 @@ Esta interface concentra o banco de dados e o gerenciamento das plantas do orqui
 
 * **Preenchimento de Dados:** O usuário seleciona a imagem da orquídea desejada e preenche os campos de texto estruturados: **Nome**, **Espécie**, **Saúde**, **Data de Aquisição** e **Origem**. No campo **"Estágio"**, utiliza-se o menu suspenso (*dropdown*) para selecionar a maturação da planta (*Muda*, *Jovem*, *Pré-florações* ou *Adulta*).
 
-![Formulário Preenchido com Menu Suspenso Ativo](../Entrega%203%20-%20Penúltima%20Entrega/Prints%20Orquidário/TelaPlantas5.jpg)
+![Formulário Preenchido com Menu Suspenso Ativo](../Entrega%203%20-%20Penúltima%20Entrega/Prints%20Orquidário/TelaPlantas5.png)
 
-![Formulário Finalizado com Dados Preenchidos](../Entrega%203%20-%20Penúltima%20Entrega/Prints%20Orquidário/TelaPlantas5,5.jpg)
+![Formulário Finalizado com Dados Preenchidos](../Entrega%203%20-%20Penúltima%20Entrega/Prints%20Orquidário/TelaPlantas5,5.png)
 
 * **Confirmação:** Após preencher os dados e revisar a foto, clique no botão **"Salvar"**. O sistema exibirá uma janela de mensagem pop-up confirmando o sucesso da operação.
 
