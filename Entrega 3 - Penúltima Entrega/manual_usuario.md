@@ -44,12 +44,58 @@ Este cenário ocorre quando o usuário insere um e-mail válido, mas erra a digi
 
 ![Erro - Senha incorreta](Prints%20Orquidário/TelaLogin4.png)
 
-#### Cenário 5: Tentativa de alterar senha sem informar e-mail
-Este cenário ocorre quando o usuário deseja alterar sua senha, mas não informa a qual conta a solicitação pertence. *(Nota: A funcionalidade de alteração de senha encontra-se em desenvolvimento, mas a validação inicial já está ativa).*
-* **Ação:** O usuário clica no botão cinza **"Alterar Senha"** com o campo de e-mail em branco.
-* **Resultado:** O sistema exibirá uma janela com o título "Mensagem" e um ícone azul de informação contendo a diretriz: **"Digite um e-mail na tela de login para poder alterar a senha!"**. O usuário deve clicar no botão **"OK"** para fechar o aviso e preencher o seu e-mail de acesso antes de tentar novamente.
+---
 
-![Aviso - Informar e-mail para alterar senha](Prints%20Orquidário/TelaLogin7.png)
+### 1.2. Recuperação e Alteração de Senha
+
+A funcionalidade de alteração de senha permite que o usuário redefina seu acesso caso o tenha esquecido, utilizando um sistema de verificação de segurança em etapas (via e-mail).
+
+#### Cenário 1: Tentativa sem informar e-mail
+* **Ação:** O usuário clica no botão cinza **"Alterar Senha"** deixando o campo "E-mail" da tela de login em branco.
+* **Resultado:** O sistema alertará que o usuário precisa ser identificado primeiro. Um pop-up exibirá a mensagem: **"Digite um e-mail na tela de login para poder alterar a senha!"**. O usuário deve clicar em "OK" ou no 'X' para fechar e preencher o seu e-mail.
+
+![Aviso - Informar e-mail](Prints%20Orquidário/TelaTrocaSenha1.png)
+
+#### Cenário 2: Tentativa com e-mail inválido ou não cadastrado
+* **Ação:** O usuário preenche o campo "E-mail" com um endereço incorreto ou inexistente no sistema e clica em **"Alterar Senha"**.
+* **Resultado:** Um pop-up de erro surgirá com a mensagem: **"Não foi encontrado um usuário com esse e-mail no sistema! Por favor, corrija o e-mail inserido na tela de Login e caso o erro persista entre em contato com um usuário Administrador do Sistema!"**. O usuário deve clicar em "OK" para fechar a janela e corrigir a digitação.
+
+![Erro - E-mail incorreto](Prints%20Orquidário/TelaTrocaSenha2.png)
+
+#### Cenário 3: Solicitação válida e envio de código
+* **Ação:** Com um e-mail válido devidamente preenchido na tela inicial, o usuário clica em **"Alterar Senha"**.
+* **Resultado:** O sistema identificará o usuário e confirmará a ação com um pop-up informando: **"Enviando um código de verificação no e-mail..."**. Após alguns segundos o código será enviado pelo e-mail e o pop-up será fechado.   
+
+![Aviso - Código enviado](Prints%20Orquidário/TelaTrocaSenha3.png)
+
+#### Cenário 4: Validação do Código de Segurança
+* Após a confirmação do envio, um email será enviado para o usuário e uma nova janela surgirá solicitando a digitação do código recebido.
+  
+![Tela de Inserção de Código](Prints%20Orquidário/TelaTrocaSenha4.png)
+![Erro - Código Vazio](Prints%20Orquidário/TelaTrocaSenha6.png)
+
+* **Código Inválido ou em branco:** Se o PIN digitado estiver incorreto, a validação falhará e a mensagem exibida será: **"Código inválido! Por favor, insira o PIN correto!"**.
+
+![Erro - Código Inválido](Prints%20Orquidário/TelaTrocaSenha7.png)
+
+* **Cancelamento:** Se, em qualquer momento desta etapa, o usuário clicar no botão **"Cancelar"**, o sistema pedirá uma confirmação: **"Atenção: Deseja cancelar a alteração de senha?"**. Clicar em "Sim" encerra o processo de recuperação e anula o código enviado por email, retorna imediatamente à tela de login, clicar em **"Não"** ou **X**, retorna para o pop-up anterior.
+
+![Aviso - Cancelar Alteração](Prints%20Orquidário/TelaTrocaSenha5.png)
+
+#### Cenário 5: Redefinição da Senha
+* Ao inserir o código corretamente e confirmar, o usuário terá acesso à tela final de redefinição.
+* **Preenchimento:** O usuário deve digitar a sua nova credencial no campo **"Nova Senha"** e repeti-la de forma idêntica no campo **"Confirmar Senha"**.
+* **Senhas Divergentes:** Se as senhas digitadas nos dois campos não forem rigorosamente iguais ao clicar no botão "Alterar", o sistema bloqueará a ação até que as senhas estejam condizentes.
+
+![Tela de Nova Senha](Prints%20Orquidário/TelaTrocaSenha8.png)
+
+* **Cancelamento:** Se, em qualquer momento desta etapa, o usuário clicar no botão **"Cancelar"**, o sistema pedirá uma confirmação: **"Deseja realmente cancelar?"**. Caso o usuário cancele clicando em "Sim" encerra o processo de recuperação e retorna imediatamente à tela de login anulando o código enviado por email, clicar em **"Não"** ou **X**, retorna para o pop-up anterior.
+
+![Aviso - Cancelar nova senha](Prints%20Orquidário/TelaTrocaSenha9.png)
+
+* **Sucesso na Redefinição:** Com as senhas idênticas, ao clicar em **"Alterar"**, o sistema processará a mudança no banco de dados e exibirá o pop-up de êxito: **"Senha alterada com sucesso! Você já pode usar a nova senha para acessar o sistema."**. O processo é finalizado e o usuário é redirecionado para realizar o login com sua nova senha.
+
+![Sucesso - Senha alterada](Prints%20Orquidário/TelaTrocaSenha10.png)
 
 ---
 
