@@ -61,6 +61,8 @@ public class PaginaInicial extends javax.swing.JFrame {
             lblNome.setFont(fonteSubtitulo);
             lblLocalizacao.setFont(fonteSubtituloBotoes);
             
+            lblCreditosDesenvolvimento.setFont(fonteSubtituloBotoes);
+            lblCreditosIcones.setFont(fonteSubtituloBotoes);
         } catch (Exception e) {
             System.err.println("Erro ao carregar a fonte: " + e.getMessage());
             // Se der erro, o Java continuará usando a fonte padrão do sistema
@@ -136,16 +138,19 @@ public class PaginaInicial extends javax.swing.JFrame {
         lblTituloBtnRelatorios = new javax.swing.JLabel();
         lblSubtituloBtnRelatorios = new javax.swing.JLabel();
         pnlBottom = new javax.swing.JPanel();
+        pnlSeparadorBottom = new javax.swing.JPanel();
         lblNome = new javax.swing.JLabel();
         lblLocalizacao = new javax.swing.JLabel();
-        pnlSeparadorBottom = new javax.swing.JPanel();
+        pnlLinha = new javax.swing.JPanel();
+        lblCreditosDesenvolvimento = new javax.swing.JLabel();
+        lblCreditosIcones = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(10, 10, 10));
         setMinimumSize(new java.awt.Dimension(1280, 920));
         setName("frmPaginaInicial"); // NOI18N
-        setPreferredSize(new java.awt.Dimension(1280, 920));
-        setSize(new java.awt.Dimension(1280, 720));
+        setPreferredSize(new java.awt.Dimension(1280, 1020));
+        setSize(new java.awt.Dimension(1280, 1020));
         getContentPane().setLayout(new java.awt.GridBagLayout());
 
         pnlLogo.setBackground(new java.awt.Color(10, 10, 10));
@@ -160,10 +165,10 @@ public class PaginaInicial extends javax.swing.JFrame {
         lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/logo256.jpg"))); // NOI18N
         lblLogo.setVerticalAlignment(javax.swing.SwingConstants.TOP);
         lblLogo.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        lblLogo.setMaximumSize(new java.awt.Dimension(256, 256));
-        lblLogo.setMinimumSize(new java.awt.Dimension(256, 256));
+        lblLogo.setMaximumSize(new java.awt.Dimension(256, 180));
+        lblLogo.setMinimumSize(new java.awt.Dimension(256, 180));
         lblLogo.setName("lblLogo"); // NOI18N
-        lblLogo.setPreferredSize(new java.awt.Dimension(256, 256));
+        lblLogo.setPreferredSize(new java.awt.Dimension(256, 180));
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 0;
@@ -487,26 +492,6 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBottom.setBackground(new java.awt.Color(10, 10, 10));
         pnlBottom.setLayout(new java.awt.GridBagLayout());
 
-        lblNome.setBackground(new java.awt.Color(10, 10, 10));
-        lblNome.setForeground(new java.awt.Color(212, 175, 55));
-        lblNome.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblNome.setText("Ricardo Vilches Aprile - Orquidario");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 1;
-        gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
-        pnlBottom.add(lblNome, gridBagConstraints);
-
-        lblLocalizacao.setBackground(new java.awt.Color(10, 10, 10));
-        lblLocalizacao.setForeground(new java.awt.Color(212, 175, 55));
-        lblLocalizacao.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblLocalizacao.setText("São José do Rio Preto - SP");
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
-        pnlBottom.add(lblLocalizacao, gridBagConstraints);
-
         pnlSeparadorBottom.setBackground(new java.awt.Color(217, 175, 55));
         pnlSeparadorBottom.setMinimumSize(new java.awt.Dimension(980, 2));
         pnlSeparadorBottom.setPreferredSize(new java.awt.Dimension(1080, 2));
@@ -527,13 +512,71 @@ public class PaginaInicial extends javax.swing.JFrame {
         gridBagConstraints.gridy = 0;
         pnlBottom.add(pnlSeparadorBottom, gridBagConstraints);
 
+        lblNome.setBackground(new java.awt.Color(10, 10, 10));
+        lblNome.setForeground(new java.awt.Color(212, 175, 55));
+        lblNome.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblNome.setText("Ricardo Vilches Aprile - Orquidario");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
-        pnlLogo.add(pnlBottom, gridBagConstraints);
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
+        pnlBottom.add(lblNome, gridBagConstraints);
+
+        lblLocalizacao.setBackground(new java.awt.Color(10, 10, 10));
+        lblLocalizacao.setForeground(new java.awt.Color(212, 175, 55));
+        lblLocalizacao.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblLocalizacao.setText("São José do Rio Preto - SP");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.gridwidth = 2;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
+        pnlBottom.add(lblLocalizacao, gridBagConstraints);
+
+        pnlLinha.setBackground(new java.awt.Color(10, 10, 10));
+        pnlLinha.setLayout(new java.awt.GridBagLayout());
+
+        lblCreditosDesenvolvimento.setBackground(new java.awt.Color(10, 10, 10));
+        lblCreditosDesenvolvimento.setForeground(new java.awt.Color(212, 175, 55));
+        lblCreditosDesenvolvimento.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblCreditosDesenvolvimento.setText("Desenvolvido por Novasoft");
+        lblCreditosDesenvolvimento.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblCreditosDesenvolvimentoMouseClicked(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
+        pnlLinha.add(lblCreditosDesenvolvimento, gridBagConstraints);
+
+        lblCreditosIcones.setBackground(new java.awt.Color(10, 10, 10));
+        lblCreditosIcones.setForeground(new java.awt.Color(212, 175, 55));
+        lblCreditosIcones.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblCreditosIcones.setText("Ícones por FlatIcon");
+        lblCreditosIcones.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblCreditosIconesMouseClicked(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.insets = new java.awt.Insets(6, 6, 6, 6);
+        pnlLinha.add(lblCreditosIcones, gridBagConstraints);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.fill = java.awt.GridBagConstraints.BOTH;
-        getContentPane().add(pnlLogo, gridBagConstraints);
+        gridBagConstraints.gridx = 0;
+        pnlBottom.add(pnlLinha, gridBagConstraints);
+
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 0, 50, 0);
+        pnlLogo.add(pnlBottom, gridBagConstraints);
+
+        getContentPane().add(pnlLogo, new java.awt.GridBagConstraints());
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -582,6 +625,33 @@ public class PaginaInicial extends javax.swing.JFrame {
         plantas.setVisible(true);
     }//GEN-LAST:event_pnlBtnPlantasMouseClicked
 
+    private void lblCreditosIconesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblCreditosIconesMouseClicked
+        try {
+            // A classe Desktop se comunica diretamente com o sistema operacional (Windows/Mac/Linux)
+            // para abrir o navegador padrão do usuário no link especificado.
+            java.awt.Desktop.getDesktop().browse(new java.net.URI("https://www.flaticon.com"));
+
+        } catch (Exception e) {
+            // Plano B caso o computador do usuário não tenha navegador ou bloqueie a ação
+            javax.swing.JOptionPane.showMessageDialog(this, 
+                "Não foi possível abrir o link. \nErro: " + e.getMessage());
+        }
+    }//GEN-LAST:event_lblCreditosIconesMouseClicked
+
+    private void lblCreditosDesenvolvimentoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblCreditosDesenvolvimentoMouseClicked
+        try {
+            // Cria a URI com o mailto apontando para o e-mail de destino
+            java.net.URI uriEmail = new java.net.URI("mailto:novasoft.contato@gmail.com");
+
+            // Aciona o cliente de e-mail padrão do sistema operacional
+            java.awt.Desktop.getDesktop().mail(uriEmail);
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, 
+                "Não foi possível abrir o programa de e-mail padrão. \nErro: " + e.getMessage());
+        }
+    }//GEN-LAST:event_lblCreditosDesenvolvimentoMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -589,6 +659,8 @@ public class PaginaInicial extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel lblControleSementesClientes;
+    private javax.swing.JLabel lblCreditosDesenvolvimento;
+    private javax.swing.JLabel lblCreditosIcones;
     private javax.swing.JLabel lblImagem;
     private javax.swing.JLabel lblImagem1;
     private javax.swing.JLabel lblImagem2;
@@ -619,6 +691,7 @@ public class PaginaInicial extends javax.swing.JFrame {
     private javax.swing.JPanel pnlBtnRelatorios;
     private javax.swing.JPanel pnlBtnSementes;
     private javax.swing.JPanel pnlBtnUsuarios;
+    private javax.swing.JPanel pnlLinha;
     private javax.swing.JPanel pnlLinhaDecorativa;
     private javax.swing.JPanel pnlLogo;
     private javax.swing.JPanel pnlSeparador;

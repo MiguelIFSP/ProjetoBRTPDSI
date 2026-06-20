@@ -228,7 +228,6 @@ public class EditarCruzamento extends javax.swing.JDialog {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-        java.awt.GridBagConstraints gridBagConstraints;
 
         pnlBackground = new javax.swing.JPanel();
         lblNovoCruzamento = new javax.swing.JLabel();
@@ -267,6 +266,7 @@ public class EditarCruzamento extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(898, 422));
+        setResizable(false);
 
         pnlBackground.setBackground(new java.awt.Color(10, 10, 10));
         pnlBackground.setForeground(new java.awt.Color(212, 175, 55));
