@@ -154,4 +154,29 @@ public class CruzamentoController {
         
         dao.deletar(id);
     }
+    
+    
+    /**
+     * Verifica se uma determinada planta está sendo utilizada em algum cruzamento.
+     * * @param nomePlanta O nome da planta que deseja verificar.
+     * @return true se a planta estiver em uso, false caso contrário.
+     */
+    public boolean verificarPlantaEmUso(String nomePlanta) {
+        if (nomePlanta == null || nomePlanta.trim().isEmpty()) {
+            return false;
+        }
+        
+        // Utiliza o seu padrão de listar todos os cruzamentos
+        List<model.Cruzamento> todosCruzamentos = dao.listarTodos(); // ou dao.listarTodos() se preferir usar direto
+        
+        if (todosCruzamentos == null) {
+            return false;
+        }
+        
+        // Verifica se o nome bate com a Planta 1 ou com a Planta 2 de qualquer cruzamento
+        return todosCruzamentos.stream().anyMatch(c -> 
+            nomePlanta.equalsIgnoreCase(c.getPlanta1Nome()) || 
+            nomePlanta.equalsIgnoreCase(c.getPlanta2Nome())
+        );
+    }
 }

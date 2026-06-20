@@ -635,6 +635,9 @@ public class Plantas extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel modelo = (javax.swing.table.DefaultTableModel) tblSementes.getModel();
             Controller.PlantasController controller = new Controller.PlantasController();
             
+            
+            Controller.CruzamentoController cruzamentoController = new Controller.CruzamentoController();
+            
             boolean apagouAlguma = false;
             boolean selecionouAlguma = false; 
 
@@ -644,9 +647,21 @@ public class Plantas extends javax.swing.JFrame {
                     Boolean selecionado = (Boolean) modelo.getValueAt(i, 0); 
 
                     if (selecionado != null && selecionado) {
-                        selecionouAlguma = true; // REGISTRAR QUE ELE MARCOU A CAIXINHA
-                        
+                        selecionouAlguma = true; 
                         String nomePlanta = modelo.getValueAt(i, 1).toString();
+
+                        // ==========================================================
+                        // CRIAÇÃO DA NOVA VALIDAÇÃO DE SEGURANÇA
+                        // ================================================
+                        if (cruzamentoController.verificarPlantaEmUso(nomePlanta)) {
+                            javax.swing.JOptionPane.showMessageDialog(this, 
+                                "A planta \"" + nomePlanta + "\" não pode ser excluída!\n" +
+                                "Ela está vinculada a um histórico de cruzamento ativo.", 
+                                "Alerta de Segurança", 
+                                javax.swing.JOptionPane.WARNING_MESSAGE);
+                            continue; // Pula essa planta e vai para a próxima da lista
+                        }
+                        // ==========================================================
 
                         int confirmacao = JOptionPane.showConfirmDialog(rootPane, "Deseja realmente excluir o cadastro com nome "+modelo.getValueAt(i,1)+"?");
                         if(confirmacao == JOptionPane.YES_OPTION){
@@ -663,10 +678,8 @@ public class Plantas extends javax.swing.JFrame {
 
                 if (apagouAlguma) {
                     javax.swing.JOptionPane.showMessageDialog(this, "Planta(s) excluída(s) com sucesso do estoque!");
-                    carregarDados(""); // Atualiza a tabela
-                    
+                    carregarDados(""); 
                 } else if (!selecionouAlguma) { 
-                    // AGORA ELE SÓ AVISA SE NENHUMA CAIXA FOI MARCADA MESMO
                     javax.swing.JOptionPane.showMessageDialog(this, "Selecione pelo menos uma planta na caixa para excluir.", "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
                 }
 
