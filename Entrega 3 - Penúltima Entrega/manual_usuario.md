@@ -117,55 +117,87 @@ No centro da tela, sob o título "Controle de Sementes e Clientes", o sistema ag
 
 ## 3. Tela de Sementes
 
-Esta área é dedicada exclusivamente ao controle de estoque e arquivamento dos lotes de sementes armazenados no orquidário. A interface disponibiliza um menu de navegação no topo, um campo de busca para localização rápida, uma tabela centralizada que lista os registros cadastrados e botões de controle e ação posicionados estrategicamente no rodapé.
+Esta área é dedicada exclusivamente ao controle de estoque e arquivamento dos lotes de sementes armazenados no orquidário. A interface disponibiliza um menu de navegação no topo, um campo de busca para localização rápida, uma tabela centralizada que lista os registros e botões de comando no rodapé.
 
 ![Tela de Controle de Sementes Inicial](Prints%20Orquidário/TelaSementes1.png)
 
 ### Cenários de Interação
 
 #### Cenário 1: Navegação e Filtragem de Dados
-* **Menu Superior:** Permite o direcionamento imediato para os módulos de "Usuarios", "Plantas", "Cruzamentos", "Clientes" ou o retorno para a "Pagina Inicial" por meio de cliques nos botões do canto superior direito.
-* **Listagem Central:** Exibe as informações detalhadas das sementes guardadas. O operador pode digitar termos específicos no campo **"Pesquise por nome ou espécie"** para reduzir os resultados e filtrar os dados exibidos na tabela em tempo real.
+* **Menu Superior:** Permite o direcionamento imediato para os módulos de "Usuários", "Plantas", "Cruzamentos", "Clientes" ou retornar à "Página Inicial" através dos botões situados no canto superior direito.
+* **Busca Dinâmica:** O operador pode digitar termos específicos no campo **"Pesquise por nome ou espécie"**; a tabela filtrará e exibirá os lotes correspondentes em tempo real.
 
-#### Cenário 2: Inclusão de Nova Semente (Fluxo Perfeito)
-* **Abertura do Formulário:** O processo se inicia ao clicar no botão amarelo **"Nova Semente"** localizado na parte inferior da tela. O sistema abrirá uma janela modal centralizada.
+#### Cenário 2: Inclusão de Nova Semente (Fluxo de Sucesso)
+* **Abertura do Formulário:** O processo se inicia ao clicar no botão amarelo **"Nova Semente"**, localizado no rodapé da interface. Uma janela modal centralizada será aberta com os campos limpos.
 
 ![Formulário de Nova Semente Vazio](Prints%20Orquidário/TelaSementes2.png)
 
-* **Inserção de Imagem:** Na janela aberta, há um quadro com a instrução *"Clique no campo acima para adicionar ou alterar a foto"*. Ao clicar com o botão esquerdo sobre esta área, o sistema abre a janela de upload do explorador de arquivos local do computador. O usuário deve navegar até o diretório correspondente, selecionar a foto do lote de sementes e clicar em **"Abrir"**.
+* **Inserção de Imagem:** No quadro superior do formulário com a instrução *"Clique no campo acima para adicionar ou alterar a foto"*, o usuário deve dar um clique com o botão esquerdo. O explorador de arquivos do computador será aberto para a busca e seleção da fotografia do lote.
 
-![Explorador de Arquivos para Upload de Imagem](Prints%20Orquidário/TelaSementes4.png)
+![Explorador de Arquivos para Upload de Foto](Prints%20Orquidário/TelaSementes3.png)
 
-* **Preenchimento do Registro:** A imagem selecionada será carregada na parte superior do formulário. Em seguida, o usuário preenche os campos textuais obrigatórios: **Nome**, **Espécie**, **Quantidade**, **Data de Coleta** (no formato DD/MM/AAAA) e **Origem**. 
+* **Preenchimento dos Dados:** Com a foto carregada e visível, o operador digita as especificações nos campos textuais: **Nome**, **Espécie**, **Quantidade**, **Data de Coleta** (obedecendo ao formato `DD/MM/AAAA`) e **Origem**.
 
-![Formulário de Nova Semente Preenchido](Prints%20Orquidário/TelaSementes5.png)
+![Formulário Preenchido com Imagem e Textos](Prints%20Orquidário/TelaSementes4.png)
 
-* **Definição de Viabilidade:** No item **"Viabilidade"**, deve-se acionar o menu de seleção suspenso (*dropdown*) para classificar o status biológico do lote entre as opções disponíveis: **Alta**, **Média** ou **Baixa**.
+* **Definição da Viabilidade:** No campo **Viabilidade**, aciona-se a lista suspensa (*dropdown*) para classificar o potencial de germinação do lote, escolhendo entre **Alta**, **Média** ou **Baixa**.
 
-![Seleção de Menu Suspenso de Viabilidade](Prints%20Orquidário/TelaSementes5,5.jpg)
+![Seleção do Grau de Viabilidade](Prints%20Orquidário/TelaSementes5.jpg)
 
-* **Conclusão do Cadastro:** Após validar todas as informações inseridas, clica-se no botão amarelo **"Salvar"**. O sistema processa o armazenamento e exibe uma caixa de mensagem de sucesso: **"Semente cadastrada com sucesso no estoque!"**. O operador deve clicar em **"OK"** para encerrar a janela modal e retornar à listagem principal atualizada.
+* **Salvamento:** O usuário clica no botão amarelo **"Salvar"**. O sistema validará a transação e exibirá a caixa de confirmação com a mensagem: **"Semente cadastrada com sucesso no estoque!"**.
 
-#### Cenário 3: Validação de Dados e Tratamento de Erros
-* **Campos Obrigatórios Vazios:** Caso o operador clique no botão **"Salvar"** sem preencher todas as informações requeridas ou sem carregar a foto do lote, o sistema impede o envio e exibe um pop-up com ícone de alerta vermelho informando: **"Por favor, preencha todos os dados corretamente."**. O usuário deve clicar em **"OK"** e completar os campos pendentes.
+![Pop-up de Sucesso no Cadastro](Prints%20Orquidário/TelaSementes5,5.jpg)
 
-![Alerta de Campos Obrigatórios Incompletos](Prints%20Orquidário/TelaSementes8.png)
+* **Conclusão:** Ao clicar em **"OK"**, a janela modal é encerrada automaticamente e a tabela de estoque recarrega, passando a exibir o novo lote listado.
 
-* **Formato de Data Inválido:** Se o campo **"Data de Coleta"** for preenchido fora do padrão cronológico aceito pelo sistema, o mecanismo de validação interceptará o salvamento exibindo o alerta: **"Data inválida! Use o formato DD/MM/AAAA"**. A modal permanece aberta para que a correção seja efetuada.
+![Estoque Atualizado com a Nova Semente](Prints%20Orquidário/TelaSementes6.png)
 
-![Alerta de Data de Coleta Inválida](Prints%20Orquidário/TelaSementes9.png)
+#### Cenário 3: Validações e Bloqueios de Preenchimento
+* **Campos Obrigatórios Pendentes:** Se o operador clicar em "Salvar" deixando caixas de texto em branco ou sem anexar a fotografia, o sistema impedirá o envio e emitirá o alerta: **"Por favor, preencha todos os dados corretamente."**. Pressione "OK" para retornar ao formulário e concluir a digitação.
 
-#### Cenário 4: Desistência e Descarte de Dados (Cancelamento)
-* **Ação de Interrupção:** Se o operador decidir interromper o preenchimento ou edição e clicar no botão cinza **"Cancelar"** antes de concluir o salvamento do lote.
-* **Trava de Segurança:** Para evitar a perda acidental de dados digitados, o sistema exibe uma caixa de diálogo de confirmação com a mensagem: **"Deseja realmente cancelar o cadastro? Obs.: Os dados inseridos nesta tela serão perdidos!"**.
-    * Selecionar **"Sim"** fecha a janela modal definitivamente e descarta todas as alterações, imagens e textos inseridos.
-    * Selecionar **"Não"**, **"Cancelar"** ou clicar no botão fechar **'X'** superior oculta o aviso e mantém o formulário de cadastro intacto para a continuidade do trabalho.
+![Alerta de Preenchimento Obrigatório Incompleto](Prints%20Orquidário/TelaSementes8.png)
 
-![Janela de Confirmação de Cancelamento](Prints%20Orquidário/TelaSementes7.png)
+* **Erro de Formatação de Data:** Caso a "Data de Coleta" seja inserida fora do padrão cronológico aceito, o sistema disparará a advertência: **"Data inválida! Use o formato DD/MM/AAAA"**.
 
-#### Cenário 5: Alteração de Registro (Edição)
-* **Seleção do Item:** Para modificar os dados de um lote existente no estoque, o usuário deve localizar a semente correspondente na tabela central e marcar a caixa de seleção (*checkbox*) localizada na coluna **"Selecionar"** na extremidade esquerda da linha.
-* **Modificação:** Com o registro selecionado e destacado em azul, clica-se no botão cinza **"Editar"** no rodapé da página. O formulário modal será exibido trazendo a foto atual e todo o histórico da semente carregado em seus respectivos campos. O usuário poderá alterar a imagem clicando sobre ela ou corrigir as informações textuais antes de salvar a nova versão.
+![Alerta de Formato de Data Inválido](Prints%20Orquidário/TelaSementes9.png)
+
+#### Cenário 4: Interrupção e Descarte de Cadastro
+* **Comando de Desistência:** Durante a criação de um lote, o operador decide abortar a tarefa clicando no botão cinza **"Cancelar"**.
+* **Trava de Proteção:** O sistema interceptará a ação abrindo a caixa de diálogo: **"Deseja realmente cancelar o cadastro? Obs.: Os dados inseridos nesta tela serão perdidos!"**.
+  * O clique em **"Sim"** descarta as edições e fecha a janela modal.
+  * O clique em **"Não"**, **"Cancelar"** ou no **'X'** ignora o alerta e mantém o formulário aberto para a continuação do trabalho.
+
+![Confirmação de Cancelamento de Operação](Prints%20Orquidário/TelaSementes7.png)
+
+#### Cenário 5: Alteração de Lote Existente (Edição)
+* **Tentativa sem Item Selecionado:** Se o usuário clicar no botão **"Editar"** sem marcar nenhuma checkbox na tabela, o sistema impede o avanço e exibe a mensagem de aviso: **"Selecione uma semente para editar."**.
+
+![TelaSementes11.png](TelaSementes11.png)
+
+* **Formulário de Edição Carregado:** Ao selecionar devidamente o registro desejado na tabela e clicar em **"Editar"**, a janela modal **"Editar Semente"** é exibida, trazendo todos os dados previamente cadastrados e a imagem atual do lote para modificação.
+
+![TelaSementes13.jpg](TelaSementes13.jpg)
+
+* **Cancelamento na Edição:** Se o operador clicar em **"Cancelar"** após ter alterado alguma informação na janela de edição, o sistema exibe a mesma caixa de diálogo protetiva para confirmar se ele deseja descartar as novas alterações.
+
+![TelaSementes15.png](TelaSementes15.png)
+
+* **Sucesso na Atualização:** Ao concluir as modificações e clicar em **"Salvar"**, a modal exibe a notificação de êxito: **"Semente atualizada com sucesso no estoque!"**. O usuário clica em **"OK"** para retornar à tabela atualizada.
+
+![TelaSementes16.png](TelaSementes16.png)
+
+#### Cenário 6: Exclusão de Lote do Estoque
+* **Tentativa sem Item Selecionado:** Se o botão **"Excluir"** for acionado sem que haja algum registro marcado na tabela, o sistema bloqueia a ação exibindo o alerta: **"Selecione pelo menos uma semente na caixa para excluir."**.
+
+![TelaSementes12.png](TelaSementes12.png)
+
+* **Confirmação de Deleção:** Quando um item está selecionado e o botão **"Excluir"** é clicado, uma caixa de texto é aberta exibindo o aviso de segurança nominal: **"Deseja realmente excluir o cadastro com nome [Nome da Semente]?"**.
+
+![TelaSementes17.png](TelaSementes17.png)
+
+* **Sucesso na Exclusão:** Se o operador confirmar a exclusão clicando em **"Sim"**, o registro é apagado do banco de dados e a mensagem de confirmação final é apresentada: **"Semente(s) excluída(s) com sucesso do estoque!"**.
+
+![TelaSementes18.png](TelaSementes18.png)
 
 ## 4. Tela de Plantas
 
