@@ -42,16 +42,38 @@ No momento em que o usuário seleciona um arquivo de imagem para anexar a uma pl
 
 No modal de cadastro de "Nova Planta", o campo de entrada destinado à "Saúde" apresenta dois problemas de usabilidade e layout:
 1. **Cor da Fonte Incorreta:** O texto exibido no campo está com uma tonalidade cinza/escura, quebrando o padrão visual de texto em amarelo utilizado nos demais campos da interface.
-2. **Falha no Placeholder:** O texto que fica pré-definido atua como um texto fixo comum; ele não desaparece automaticamente quando o usuário clica no componente para digitar um novo estado.
+2. **Falha no Placeholder:** O texto de dica pré-definido ("Saudável") atua como um texto fixo comum; ele não desaparece automaticamente quando o usuário clica no componente para digitar um novo estado.
 
-## Tópico 5: Erro Crítico de Persistência (GenericJDBCException) ao Salvar Planta
+## Tópico 5: Erro Crítico de Persistência (GenericJDBCException) ao Anexar Imagens
 
-**Módulo Afetado:** Tela de Controle de Plantas -> Nova Planta (Botão Salvar)
+**Módulos Afetados:** Cadastro de Plantas e Cadastro de Sementes (Botão Salvar)
 **Imagens de referência:**
-![Erro SQL Nova Planta](Imagens/ErroCadastroPlanta.png)
+![Erro SQL Planta](ErroCadastroPlanta.png)
+![Erro SQL Semente](Imagens/ErroSQLSemente.png)
 
 ### O Problema:
 
-Ao preencher os dados de uma nova planta e acionar o botão "Salvar", a aplicação falha em registrar a entidade no banco de dados e exibe um pop-up com a exceção não tratada: `"org.hibernate.exception.GenericJDBCException: could not execute statement"`. 
+Ao tentar salvar uma Nova Planta ou uma Nova Semente contendo uma imagem anexada, o sistema falha e exibe a exceção: `"org.hibernate.exception.GenericJDBCException: could not execute statement"`. 
 
-*(Nota de Depuração: O erro indica que a instrução SQL de `INSERT` gerada pelo Hibernate foi rejeitada pelo SGBD. É altamente provável que a string convertida em array de bytes da foto tenha excedido o limite de armazenamento da coluna `BLOB` na tabela, ou que o formato da "Data de Aquisição" passado pelo formulário esteja incompatível com o tipo `DATE` do banco).*
+**Comportamento crucial de diagnóstico:** O erro ocorre *exclusivamente* quando o usuário anexa um arquivo de imagem. Se o formulário for preenchido e salvo deixando o quadro de foto vazio, o registro é gravado no banco de dados normalmente. *(Causa provável: estouro do limite de bytes da coluna BLOB no banco de dados).*
+
+## Tópico 6: Quebra de Layout e Vazamento de Fundo ao Redimensionar Modais
+
+**Módulos Afetados:** Global (Identificado nos modais de Sementes e Plantas, estendendo-se à maioria dos pop-ups do sistema)
+**Imagens de referência:**
+![Modal Semente Quebrado](Imagens/ErroModalSementeBranco.png)
+![Modal Planta Quebrado](Imagens/ErroModalPlantaBranco.png)
+
+### O Problema:
+
+As janelas modais do sistema (como "Nova Semente", "Editar Planta", etc.) permitem que o usuário redimensione/estique a tela horizontalmente. Ao fazer isso, os painéis de fundo (background escuro) não acompanham a nova proporção da janela, gerando um enorme bloco branco vazio no lado direito da interface.
+
+## Tópico 7: Inconsistências Tipográficas e Sugestão de Máscara de Data
+
+**Módulos Afetados:** Modais de Criação e Edição (Plantas e Sementes)
+
+### O Problema:
+
+Identificadas pequenas quebras de harmonia visual nos formulários:
+1. **Fontes divergentes:** Na tela de *Sementes*, os campos `Quantidade` e `Origem` estão utilizando uma fonte diferente do restante do formulário. Na tela de *Plantas* (edição), o campo `Origem` apresenta o mesmo desvio.
+2. **Sugestão de Usabilidade (Opcional):** Recomenda-se aplicar uma máscara de entrada automática (`DD/MM/YYYY`) nos campos "Data de Coleta" e "Data de Aquisição". Atualmente o usuário é obrigado a digitar as barras `/` manualmente, ao contrário da tela de *Cruzamentos*, onde essa facilidade já existe e funciona bem.
