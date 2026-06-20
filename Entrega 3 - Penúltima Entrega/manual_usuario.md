@@ -133,10 +133,7 @@ Esta área é dedicada exclusivamente ao controle de estoque e arquivamento dos 
 ![Formulário de Nova Semente Vazio](Prints%20Orquidário/TelaSementes2.png)
 
 * **Inserção de Imagem:** No quadro superior do formulário com a instrução *"Clique no campo acima para adicionar ou alterar a foto"*, o usuário deve dar um clique com o botão esquerdo. O explorador de arquivos do computador será aberto para a busca e seleção da fotografia do lote.
-
-![Explorador de Arquivos para Upload de Foto](Prints%20Orquidário/TelaSementes3.png)
-
-* **Preenchimento dos Dados:** Com a foto carregada e visível, o operador digita as especificações nos campos textuais: **Nome**, **Espécie**, **Quantidade**, **Data de Coleta** (obedecendo ao formato `DD/MM/AAAA`) e **Origem**.
+* **Preenchimento dos Dados:** O operador digita as especificações nos campos textuais: **Nome**, **Espécie**, **Quantidade**, **Data de Coleta** (obedecendo ao formato `DD/MM/AAAA`) e **Origem**.
 
 ![Formulário Preenchido com Imagem e Textos](Prints%20Orquidário/TelaSementes4.png)
 
@@ -171,59 +168,102 @@ Esta área é dedicada exclusivamente ao controle de estoque e arquivamento dos 
 
 #### Cenário 5: Alteração de Lote Existente (Edição)
 * **Tentativa sem Item Selecionado:** Se o usuário clicar no botão **"Editar"** sem marcar nenhuma checkbox na tabela, o sistema impede o avanço e exibe a mensagem de aviso: **"Selecione uma semente para editar."**.
-
-![TelaSementes11.png](TelaSementes11.png)
-
 * **Formulário de Edição Carregado:** Ao selecionar devidamente o registro desejado na tabela e clicar em **"Editar"**, a janela modal **"Editar Semente"** é exibida, trazendo todos os dados previamente cadastrados e a imagem atual do lote para modificação.
 
-![TelaSementes13.jpg](TelaSementes13.jpg)
+![TelaSementes11.png](Prints%20Orquidário/TelaSementes11.png)
 
 * **Cancelamento na Edição:** Se o operador clicar em **"Cancelar"** após ter alterado alguma informação na janela de edição, o sistema exibe a mesma caixa de diálogo protetiva para confirmar se ele deseja descartar as novas alterações.
 
-![TelaSementes15.png](TelaSementes15.png)
+![TelaSementes15.png](Prints%20Orquidário/TelaSementes15.png)
 
 * **Sucesso na Atualização:** Ao concluir as modificações e clicar em **"Salvar"**, a modal exibe a notificação de êxito: **"Semente atualizada com sucesso no estoque!"**. O usuário clica em **"OK"** para retornar à tabela atualizada.
 
-![TelaSementes16.png](TelaSementes16.png)
+![TelaSementes16.png](Prints%20Orquidário/TelaSementes16.png)
 
 #### Cenário 6: Exclusão de Lote do Estoque
 * **Tentativa sem Item Selecionado:** Se o botão **"Excluir"** for acionado sem que haja algum registro marcado na tabela, o sistema bloqueia a ação exibindo o alerta: **"Selecione pelo menos uma semente na caixa para excluir."**.
 
-![TelaSementes12.png](TelaSementes12.png)
+![TelaSementes12.png](Prints%20Orquidário/TelaSementes12.png)
 
 * **Confirmação de Deleção:** Quando um item está selecionado e o botão **"Excluir"** é clicado, uma caixa de texto é aberta exibindo o aviso de segurança nominal: **"Deseja realmente excluir o cadastro com nome [Nome da Semente]?"**.
 
-![TelaSementes17.png](TelaSementes17.png)
+![TelaSementes17.png](Prints%20Orquidário/TelaSementes17.png)
 
 * **Sucesso na Exclusão:** Se o operador confirmar a exclusão clicando em **"Sim"**, o registro é apagado do banco de dados e a mensagem de confirmação final é apresentada: **"Semente(s) excluída(s) com sucesso do estoque!"**.
 
-![TelaSementes18.png](TelaSementes18.png)
+![TelaSementes18.png](Prints%20Orquidário/TelaSementes18.png)
 
 ## 4. Tela de Plantas
 
 Esta interface concentra o banco de dados e o gerenciamento das plantas do orquidário. A tela exibe uma barra de navegação superior, uma barra de pesquisa para filtragem rápida, uma tabela central listando os itens e botões de ação na parte inferior.
 
+![Tela Principal de Plantas Inicial](Prints%20Orquidário/TelaPlantas1.png)
+
 ### Cenários de Interação
 
-#### 1. Visualização e Navegação
-* **Barra Superior:** Permite alternar rapidamente entre as telas de "Usuarios", "Cruzamentos" e "Pagina Inicial" através de cliques nos botões localizados no canto superior direito.
-* **Tabela de Dados:** Exibe a lista de plantas cadastradas. O usuário pode utilizar a caixa "Pesquise por nome ou espécie" para filtrar os resultados em tempo real.
+#### Cenário 1: Visualização e Navegação
+* **Barra Superior:** Permite alternar rapidamente entre as telas de "Usuários", "Sementes", "Cruzamentos", "Clientes" ou retornar à "Página Inicial" através de cliques nos botões localizados no canto superior direito.
+* **Tabela de Dados:** Exibe a lista de plantas cadastradas. O usuário pode utilizar a caixa **"Pesquise por nome ou espécie"** para filtrar os resultados em tempo real.
 
-#### 2. Cadastro de Nova Planta
-* **Início do Cadastro:** Clique no botão amarelo **"Nova Planta"** na parte inferior da tela para abrir a janela de cadastro.
-* **Upload de Foto:** Na janela "Nova Planta", há um quadrado grande com a instrução *"Clique no campo acima para adicionar ou alterar a foto"*. Ao clicar com o botão esquerdo nele, o sistema abre uma janela do explorador de arquivos do sistema operacional. O usuário deve navegar até a pasta correspondente, selecionar a imagem da orquídea desejada e clicar em "Abrir". Após a seleção, a imagem será renderizada perfeitamente dentro do campo superior da janela.
-* **Preenchimento de Dados:** O usuário deve clicar e preencher os campos de texto estruturados: **Nome**, **Espécie**, **Quantidade**, **Data de Coleta** e **Origem**. No campo **"Viabilidade"**, utiliza-se o menu suspenso (dropdown) para selecionar entre as opções estáveis: *Alta*, *Média* ou *Baixa*.
-* **Confirmação:** Após preencher os dados e revisar a foto, clique no botão **"Salvar"**. O sistema exibirá uma janela de mensagem pop-up confirmando: **"Planta cadastrada com sucesso no estoque!"**. O usuário clica em "OK", a janela fecha e o novo registro aparece na tabela principal.
+#### Cenário 2: Cadastro de Nova Planta (Fluxo de Sucesso)
+* **Início do Cadastro:** Clique no botão amarelo **"Nova Planta"** na parte inferior da tela para abrir a janela de cadastro. A modal surgirá centralizada com os campos limpos.
 
-#### 3. Cancelamento de Processo
+![Formulário de Nova Planta Vazio](Prints%20Orquidário/TelaPlantas2.png)
+
+* **Upload de Foto:** Na janela "Nova Planta", há um quadrado grande com a instrução *"Clique no campo acima para adicionar ou alterar a foto"*. Ao clicar com o botão esquerdo nele, o sistema abre a janela do explorador de arquivos do sistema operacional.
+
+![Explorador de Arquivos para Upload de Imagem](Prints%20Orquidário/TelaPlantas4.png)
+
+* **Preenchimento de Dados:** O usuário seleciona a imagem da orquídea desejada e preenche os campos de texto estruturados: **Nome**, **Espécie**, **Saúde**, **Data de Aquisição** e **Origem**. No campo **"Estágio"**, utiliza-se o menu suspenso (*dropdown*) para selecionar a maturação da planta (*Muda*, *Jovem*, *Pré-florações* ou *Adulta*).
+
+![Formulário Preenchido com Menu Suspenso Ativo](Prints%20Orquidário/TelaPlantas5.jpg)
+
+![Formulário Finalizado com Dados Preenchidos](Prints%20Orquidário/TelaPlantas5,5.jpg)
+
+* **Confirmação:** Após preencher os dados e revisar a foto, clique no botão **"Salvar"**. O sistema exibirá uma janela de mensagem pop-up confirmando o sucesso da operação.
+
+![Pop-up de Sucesso no Cadastro](Prints%20Orquidário/TelaPlantas7.png)
+
+* **Conclusão:** O usuário clica em **"OK"**, a janela fecha e o novo registro aparece destacado na tabela principal.
+
+![Tabela Atualizada com o Novo Registro](Prints%20Orquidário/TelaPlantas8.png)
+
+#### Cenário 3: Validações e Mensagens de Erro de Data
+* **Erro de Formatação:** Caso a data de aquisição seja digitada fora do padrão aceito pelo sistema ou de forma descritiva por extenso durante o cadastro, o sistema impedirá o salvamento exibindo o alerta: **"Data inválida! Use o formato DD/MM/AAAA"**.
+
+![Alerta de Formato de Data Inválido](Prints%20Orquidário/TelaPlantas3.png)
+
+#### Cenário 4: Cancelamento de Cadastro
 * **Ação:** Caso o usuário decida interromper o cadastro e clique no botão **"Cancelar"** no meio do processo, o sistema interceptará a ação por segurança.
-* **Resultado:** Uma janela de confirmação surgirá na tela questionando: **"Deseja realmente cancelar o cadastro? Obs.: Os dados inseridos nesta tela serão perdidos!"**.
-    * Clicando em **"Sim"**, a janela de cadastro fecha e as informações/fotos são descartadas.
-    * Clicando em **"Não"** ou **"Cancelar"**, o pop-up fecha e o usuário pode continuar editando a planta de onde parou.
+* **Resultado:** Uma janela de confirmação surgirá na tela questionando a intenção do operador. Clicando em **"Sim"**, a janela fecha e os dados são descartados.
 
-#### 4. Seleção para Edição
-* **Ação de Seleção:** Para realizar alterações em uma planta já existente, o usuário deve identificar a linha correspondente na tabela central e marcar a caixa de seleção (checkbox) localizada na coluna **"Selecionar"** à esquerda.
-* **Abertura da Edição:** Com o registro devidamente marcado (a linha ficará destacada em azul), o usuário deve clicar no botão **"Editar"** na parte inferior da tela para abrir o formulário com os dados e a foto atual da planta carregados para modificação.
+![Confirmação de Cancelamento de Cadastro](Prints%20Orquidário/TelaPlantas6.png)
+
+#### Cenário 5: Atualização de Planta Existente (Edição)
+* **Tentativa sem Seleção:** Se o usuário clicar no botão **"Editar"** sem marcar a caixa de seleção de nenhuma planta na tabela, o sistema impede o avanço através do aviso: **"Selecione uma planta para editar."**.
+
+![Alerta de Necessidade de Seleção para Edição](Prints%20Orquidário/TelaPlantas9.png)
+
+* **Abertura da Edição:** Com o registro devidamente marcado na coluna "Selecionar", o usuário clica em **"Editar"** para abrir o formulário com os dados e a foto atual da planta carregados.
+
+![Formulário de Edição Carregado com Dados da Planta](Prints%20Orquidário/TelaPlantas11.png)
+
+* **Cancelamento na Edição:** Se o operador clicar em **"Cancelar"** após ter realizado alguma alteração na janela de edição, o sistema exibe a caixa de diálogo protetiva para confirmar se deseja descartar as modificações.
+
+![Confirmação de Cancelamento de Edição](Prints%20Orquidário/TelaPlantas12.png)
+
+* **Sucesso na Atualização:** Ao concluir as edições e clicar em **"Salvar"**, a modal exibe a notificação de êxito: **"Planta updated com sucesso no estoque!"**.
+
+![Pop-up de Sucesso na Atualização da Planta](Prints%20Orquidário/TelaPlantas13.png)
+
+#### Cenário 6: Remoção de Registro (Exclusão)
+* **Tentativa sem Seleção:** Se o botão **"Excluir"** for acionado sem que haja algum registro marcado com a *checkbox* na tabela, o sistema bloqueia a ação exibindo o alerta: **"Selecione pelo menos uma planta na caixa para excluir."**.
+
+![Alerta de Necessidade de Seleção para Exclusão](Prints%20Orquidário/TelaPlantas10.png)
+
+* **Confirmação de Deleção:** Quando um item está selecionado e o botão **"Excluir"** é clicado, uma caixa de diálogo é aberta exibindo o aviso de segurança nominal antes de apagar o registro: **"Deseja realmente excluir o cadastro com nome Cattleya trianae?"**.
+
+![Pop-up de Confirmação Nominal de Exclusão](Prints%20Orquidário/TelaPlantas14.png)
 
 ---
 
