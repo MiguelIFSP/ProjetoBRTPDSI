@@ -142,11 +142,11 @@ Esta área é dedicada exclusivamente ao controle de estoque e arquivamento dos 
 
 * **Definição da Viabilidade:** No campo **Viabilidade**, aciona-se a lista suspensa (*dropdown*) para classificar o potencial de germinação do lote, escolhendo entre **Alta**, **Média** ou **Baixa**.
 
-![Seleção do Grau de Viabilidade](Prints%20Orquidário/TelaSementes5.jpg)
+![Seleção do Grau de Viabilidade](Prints%20Orquidário/TelaSementes5.png)
 
 * **Salvamento:** O usuário clica no botão amarelo **"Salvar"**. O sistema validará a transação e exibirá a caixa de confirmação com a mensagem: **"Semente cadastrada com sucesso no estoque!"**.
 
-![Pop-up de Sucesso no Cadastro](Prints%20Orquidário/TelaSementes5,5.jpg)
+![Pop-up de Sucesso no Cadastro](Prints%20Orquidário/TelaSementes5,5.png)
 
 * **Conclusão:** Ao clicar em **"OK"**, a janela modal é encerrada automaticamente e a tabela de estoque recarrega, passando a exibir o novo lote listado.
 
