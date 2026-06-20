@@ -62,61 +62,57 @@
       <Layout>
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
-              <Group type="102" alignment="1" attributes="0">
-                  <Group type="103" groupAlignment="1" attributes="0">
-                      <Group type="102" alignment="0" attributes="0">
-                          <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
+              <Group type="102" alignment="0" attributes="0">
+                  <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Component id="pnlLinhaDecorativa" min="-2" pref="76" max="-2" attributes="0"/>
+                      <Component id="lblNovaSemente" alignment="0" min="-2" max="-2" attributes="0"/>
+                  </Group>
+                  <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+              </Group>
+              <Group type="102" alignment="0" attributes="0">
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Group type="102" alignment="1" attributes="0">
+                          <EmptySpace max="32767" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="pnlLinhaDecorativa" min="-2" pref="76" max="-2" attributes="0"/>
-                              <Component id="lblNovaSemente" alignment="0" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblEspecie" alignment="1" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblSaude" alignment="1" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblOrigem" alignment="1" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblEstagio" alignment="1" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      </Group>
+                      <Group type="102" alignment="0" attributes="0">
+                          <EmptySpace min="-2" pref="42" max="-2" attributes="0"/>
+                          <Group type="103" groupAlignment="1" attributes="0">
+                              <Component id="lblColeta" min="-2" max="-2" attributes="0"/>
+                              <Component id="lblNome" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                          <EmptySpace max="32767" attributes="0"/>
+                      </Group>
+                  </Group>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Group type="102" attributes="0">
+                          <Component id="cmbEstagio" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
+                          <Component id="btnNovo" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="btnCancelar" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="83" max="-2" attributes="0"/>
+                      </Group>
+                      <Group type="102" alignment="0" attributes="0">
+                          <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                              <Component id="txtOrigem" alignment="0" max="32767" attributes="0"/>
+                              <Component id="txtDataAquisicao" alignment="0" max="32767" attributes="0"/>
+                              <Component id="txtSaude" alignment="0" max="32767" attributes="0"/>
+                              <Component id="txtEspecie" alignment="0" max="32767" attributes="0"/>
+                              <Component id="lblAlterarImagem" alignment="0" pref="313" max="32767" attributes="0"/>
+                              <Component id="txtNome" alignment="0" pref="313" max="32767" attributes="0"/>
+                              <Component id="lblFoto" alignment="0" pref="313" max="32767" attributes="0"/>
                           </Group>
                           <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                       </Group>
-                      <Group type="102" alignment="0" attributes="0">
-                          <Group type="103" groupAlignment="0" attributes="0">
-                              <Group type="102" alignment="1" attributes="0">
-                                  <EmptySpace max="32767" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lblEspecie" alignment="1" min="-2" max="-2" attributes="0"/>
-                                      <Component id="lblSaude" alignment="1" min="-2" max="-2" attributes="0"/>
-                                      <Component id="lblOrigem" alignment="1" min="-2" max="-2" attributes="0"/>
-                                      <Component id="lblEstagio" alignment="1" min="-2" max="-2" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              </Group>
-                              <Group type="102" alignment="0" attributes="0">
-                                  <EmptySpace min="-2" pref="42" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="1" attributes="0">
-                                      <Component id="lblColeta" min="-2" max="-2" attributes="0"/>
-                                      <Component id="lblNome" min="-2" max="-2" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace max="32767" attributes="0"/>
-                              </Group>
-                          </Group>
-                          <Group type="103" groupAlignment="0" attributes="0">
-                              <Group type="102" attributes="0">
-                                  <Component id="cmbEstagio" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace max="32767" attributes="0"/>
-                                  <Component id="btnNovo" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                  <Component id="btnCancelar" min="-2" max="-2" attributes="0"/>
-                              </Group>
-                              <Component id="txtOrigem" alignment="1" max="32767" attributes="0"/>
-                              <Component id="txtDataAquisicao" alignment="1" max="32767" attributes="0"/>
-                              <Component id="txtSaude" alignment="1" max="32767" attributes="0"/>
-                              <Component id="txtEspecie" max="32767" attributes="0"/>
-                              <Group type="102" attributes="0">
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="lblAlterarImagem" min="-2" pref="313" max="-2" attributes="0"/>
-                                      <Component id="txtNome" alignment="0" min="-2" pref="313" max="-2" attributes="0"/>
-                                      <Component id="lblFoto" alignment="0" min="-2" pref="313" max="-2" attributes="0"/>
-                                  </Group>
-                                  <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-                              </Group>
-                          </Group>
-                      </Group>
                   </Group>
-                  <EmptySpace min="-2" pref="133" max="-2" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -232,7 +228,7 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="1c" green="4e" red="6a" type="rgb"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Ex.: Sementes Cattleya labiata"/>
+            <Property name="text" type="java.lang.String" value="Ex.: Plantas Cattleya labiata"/>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                 <LineBorder roundedCorners="true">
@@ -310,7 +306,7 @@
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
               <Color blue="1c" green="4e" red="6a" type="rgb"/>
             </Property>
-            <Property name="text" type="java.lang.String" value="Ex.: 10"/>
+            <Property name="text" type="java.lang.String" value="Ex.: Normal"/>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
                 <LineBorder roundedCorners="true">

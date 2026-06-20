@@ -54,10 +54,16 @@ public class NovoCliente extends javax.swing.JDialog {
             txtNome.setFont(fonteTextField);
             
             lblCpf.setFont(fonteLabel);
-            txtCpf.setFont(fonteTextField);
+            ffCpf.setFont(fonteTextField);
             
             lblEmail.setFont(fonteLabel);
             txtEmail.setFont(fonteTextField);
+          
+            lblEndereco.setFont(fonteLabel);
+            txtEndereco.setFont(fonteTextField);
+          
+            lblTelefone.setFont(fonteLabel);
+            txtTelefone.setFont(fonteTextField);
           
             btnNovo.setFont(fonteTextField);
             btnCancelar.setFont(fonteTextField);
@@ -102,14 +108,14 @@ public class NovoCliente extends javax.swing.JDialog {
         lblNome = new javax.swing.JLabel();
         txtNome = new javax.swing.JTextField();
         lblCpf = new javax.swing.JLabel();
-        txtCpf = new javax.swing.JTextField();
+        ffCpf = new javax.swing.JFormattedTextField();
         lblEmail = new javax.swing.JLabel();
         txtEmail = new javax.swing.JTextField();
         btnNovo = new javax.swing.JButton();
         btnCancelar = new javax.swing.JButton();
-        lblEmail1 = new javax.swing.JLabel();
-        lblEmail2 = new javax.swing.JLabel();
+        lblTelefone = new javax.swing.JLabel();
         txtTelefone = new javax.swing.JTextField();
+        lblEndereco = new javax.swing.JLabel();
         txtEndereco = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -164,20 +170,14 @@ public class NovoCliente extends javax.swing.JDialog {
         lblCpf.setForeground(new java.awt.Color(212, 175, 55));
         lblCpf.setText("CPF:");
 
-        txtCpf.setBackground(new java.awt.Color(10, 10, 10));
-        txtCpf.setForeground(new java.awt.Color(106, 78, 28));
-        txtCpf.setText("Ex.: 12312312312");
-        txtCpf.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
-        txtCpf.setMinimumSize(new java.awt.Dimension(64, 26));
-        txtCpf.setPreferredSize(new java.awt.Dimension(70, 26));
-        txtCpf.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                txtCpfFocusGained(evt);
-            }
-            public void focusLost(java.awt.event.FocusEvent evt) {
-                txtCpfFocusLost(evt);
-            }
-        });
+        ffCpf.setBackground(new java.awt.Color(10, 10, 10));
+        ffCpf.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
+        ffCpf.setForeground(new java.awt.Color(212, 175, 55));
+        try {
+            ffCpf.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("###.###.###-##")));
+        } catch (java.text.ParseException ex) {
+            ex.printStackTrace();
+        }
 
         lblEmail.setBackground(new java.awt.Color(10, 10, 10));
         lblEmail.setForeground(new java.awt.Color(212, 175, 55));
@@ -215,17 +215,13 @@ public class NovoCliente extends javax.swing.JDialog {
         btnCancelar.setPreferredSize(new java.awt.Dimension(100, 25));
         btnCancelar.addActionListener(this::btnCancelarActionPerformed);
 
-        lblEmail1.setBackground(new java.awt.Color(10, 10, 10));
-        lblEmail1.setForeground(new java.awt.Color(212, 175, 55));
-        lblEmail1.setText("Telefone:");
-
-        lblEmail2.setBackground(new java.awt.Color(10, 10, 10));
-        lblEmail2.setForeground(new java.awt.Color(212, 175, 55));
-        lblEmail2.setText("Endereço:");
+        lblTelefone.setBackground(new java.awt.Color(10, 10, 10));
+        lblTelefone.setForeground(new java.awt.Color(212, 175, 55));
+        lblTelefone.setText("Telefone:");
 
         txtTelefone.setBackground(new java.awt.Color(10, 10, 10));
         txtTelefone.setForeground(new java.awt.Color(106, 78, 28));
-        txtTelefone.setText("(17) 992103768");
+        txtTelefone.setText("Ex.: (17) 992103768");
         txtTelefone.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(212, 175, 55), 1, true));
         txtTelefone.setMinimumSize(new java.awt.Dimension(64, 26));
         txtTelefone.setPreferredSize(new java.awt.Dimension(70, 26));
@@ -237,7 +233,10 @@ public class NovoCliente extends javax.swing.JDialog {
                 txtTelefoneFocusLost(evt);
             }
         });
-        txtTelefone.addActionListener(this::txtTelefoneActionPerformed);
+
+        lblEndereco.setBackground(new java.awt.Color(10, 10, 10));
+        lblEndereco.setForeground(new java.awt.Color(212, 175, 55));
+        lblEndereco.setText("Endereço:");
 
         txtEndereco.setBackground(new java.awt.Color(10, 10, 10));
         txtEndereco.setForeground(new java.awt.Color(106, 78, 28));
@@ -253,7 +252,6 @@ public class NovoCliente extends javax.swing.JDialog {
                 txtEnderecoFocusLost(evt);
             }
         });
-        txtEndereco.addActionListener(this::txtEnderecoActionPerformed);
 
         javax.swing.GroupLayout pnlBackgroundLayout = new javax.swing.GroupLayout(pnlBackground);
         pnlBackground.setLayout(pnlBackgroundLayout);
@@ -280,18 +278,18 @@ public class NovoCliente extends javax.swing.JDialog {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                                .addComponent(lblCpf)
+                                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(lblCpf)
+                                    .addComponent(lblEmail))
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtCpf, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(pnlBackgroundLayout.createSequentialGroup()
-                                .addComponent(lblEmail)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(ffCpf)
+                                    .addComponent(txtEmail, javax.swing.GroupLayout.DEFAULT_SIZE, 285, Short.MAX_VALUE)))))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlBackgroundLayout.createSequentialGroup()
                         .addContainerGap()
                         .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(lblEmail2)
-                            .addComponent(lblEmail1))
+                            .addComponent(lblEndereco)
+                            .addComponent(lblTelefone))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtTelefone, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -311,8 +309,8 @@ public class NovoCliente extends javax.swing.JDialog {
                     .addComponent(lblNome))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtCpf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblCpf))
+                    .addComponent(lblCpf)
+                    .addComponent(ffCpf, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -320,16 +318,16 @@ public class NovoCliente extends javax.swing.JDialog {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtTelefone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblEmail1, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblTelefone, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtEndereco, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblEmail2))
+                    .addComponent(lblEndereco))
                 .addGap(36, 36, 36)
                 .addGroup(pnlBackgroundLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnNovo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(34, Short.MAX_VALUE))
+                .addContainerGap(42, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -379,7 +377,7 @@ public class NovoCliente extends javax.swing.JDialog {
         try {
             // 1. Coleta os dados que o usuário digitou na tela
             String nome = txtNome.getText();
-            String cpf = txtCpf.getText();
+            String cpf = ffCpf.getText();
             String email = txtEmail.getText();
             
             // ATENÇÃO: Crie esses dois campos no NetBeans para o código funcionar!
@@ -387,7 +385,7 @@ public class NovoCliente extends javax.swing.JDialog {
             String endereco = txtEndereco.getText(); 
 
             // 2. Validações de segurança: Impede de salvar se os campos obrigatórios estiverem vazios ou com placeholder
-            if (nome.startsWith("Ex.:") || cpf.startsWith("Ex.:") || nome.trim().isEmpty() || cpf.trim().isEmpty()) {
+            if (nome.startsWith("Ex.:") || cpf.isEmpty() || nome.trim().isEmpty() || cpf.trim().isEmpty()) {
                 throw new Exception("Por favor, preencha os campos obrigatórios (Nome e CPF) com dados reais.");
             }
 
@@ -437,36 +435,6 @@ public class NovoCliente extends javax.swing.JDialog {
     }//GEN-LAST:event_txtEmailFocusGained
 
     /**
-     * Manipula o evento de perda de foco do campo CPF.
-     * <p>
-     * Restaura o placeholder numérico se nenhum dado for inserido.
-     * </p>
-     * @param evt Evento de foco.
-     */
-    private void txtCpfFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCpfFocusLost
-        // Adiciona novamente o Place Holder com a cor mais escura
-        if (txtCpf.getText().isEmpty()) {
-            txtCpf.setForeground(new java.awt.Color(106, 78, 28));
-            txtCpf.setText("Ex.: 12312312312");
-        }
-    }//GEN-LAST:event_txtCpfFocusLost
-
-    /**
-     * Manipula o evento de ganho de foco do campo CPF.
-     * <p>
-     * Remove o placeholder "Ex.: 12312312312" para permitir a digitação.
-     * </p>
-     * @param evt Evento de foco.
-     */
-    private void txtCpfFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtCpfFocusGained
-        // Tira o place Holder e volta a cor da fonte ao normal
-        if (txtCpf.getText().equals("Ex.: 12312312312")) {
-            txtCpf.setText("");
-            txtCpf.setForeground(new java.awt.Color(212, 175, 55));
-        }
-    }//GEN-LAST:event_txtCpfFocusGained
-
-    /**
      * Manipula o evento de perda de foco do campo Nome.
      * <p>
      * Retorna o texto de dica e a cor de fonte escura caso o campo fique vazio.
@@ -498,28 +466,32 @@ public class NovoCliente extends javax.swing.JDialog {
     }//GEN-LAST:event_txtNomeFocusGained
 
     private void txtTelefoneFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtTelefoneFocusGained
-        // TODO add your handling code here:
+        if (txtTelefone.getText().equals("Ex.: (17) 992103768")) {
+            txtTelefone.setText("");
+            txtTelefone.setForeground(new java.awt.Color(212, 175, 55));
+        }
     }//GEN-LAST:event_txtTelefoneFocusGained
 
     private void txtTelefoneFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtTelefoneFocusLost
-        // TODO add your handling code here:
+        if (txtTelefone.getText().isEmpty()) {
+            txtTelefone.setForeground(new java.awt.Color(106, 78, 28));
+            txtTelefone.setText("Ex.: (17) 992103768");
+        }
     }//GEN-LAST:event_txtTelefoneFocusLost
 
-    private void txtTelefoneActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtTelefoneActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtTelefoneActionPerformed
-
     private void txtEnderecoFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEnderecoFocusGained
-        // TODO add your handling code here:
+        if (txtEndereco.getText().equals("Ex.: Avenida C1")) {
+            txtEndereco.setText("");
+            txtEndereco.setForeground(new java.awt.Color(212, 175, 55));
+        }
     }//GEN-LAST:event_txtEnderecoFocusGained
 
     private void txtEnderecoFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtEnderecoFocusLost
-        // TODO add your handling code here:
+        if (txtEndereco.getText().isEmpty()) {
+            txtEndereco.setForeground(new java.awt.Color(106, 78, 28));
+            txtEndereco.setText("Ex.: Avenida C1");
+        }
     }//GEN-LAST:event_txtEnderecoFocusLost
-
-    private void txtEnderecoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtEnderecoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtEnderecoActionPerformed
 
     /**
      * Ponto de entrada independente para instanciar a janela.
@@ -563,15 +535,15 @@ public class NovoCliente extends javax.swing.JDialog {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnNovo;
+    private javax.swing.JFormattedTextField ffCpf;
     private javax.swing.JLabel lblCpf;
     private javax.swing.JLabel lblEmail;
-    private javax.swing.JLabel lblEmail1;
-    private javax.swing.JLabel lblEmail2;
+    private javax.swing.JLabel lblEndereco;
     private javax.swing.JLabel lblNome;
     private javax.swing.JLabel lblNovoUsuario;
+    private javax.swing.JLabel lblTelefone;
     private javax.swing.JPanel pnlBackground;
     private javax.swing.JPanel pnlLinhaDecorativa;
-    private javax.swing.JTextField txtCpf;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtEndereco;
     private javax.swing.JTextField txtNome;
