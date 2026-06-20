@@ -166,6 +166,7 @@ public class NovaPlanta extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(460, 316));
+        setResizable(false);
 
         pnlBackground.setBackground(new java.awt.Color(10, 10, 10));
         pnlBackground.setForeground(new java.awt.Color(212, 175, 55));
@@ -535,32 +536,6 @@ public class NovaPlanta extends javax.swing.JDialog {
     }//GEN-LAST:event_cmbEstagioItemStateChanged
 
     /**
-     * Manipula o evento de ganho de foco do campo Data de Coleta.
-     * Remove o placeholder de formatação de data ("Ex.: 10/02/2026").
-     *
-     * @param evt Evento de foco.
-     */
-    private void txtDataAquisicaoFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtDataAquisicaoFocusGained
-       if (txtDataAquisicao.getText().equals("Ex.: 10/02/2026")) {
-            txtDataAquisicao.setText("");
-            txtDataAquisicao.setForeground(new java.awt.Color(212, 175, 55));
-        }
-    }//GEN-LAST:event_txtDataAquisicaoFocusGained
-
-    /**
-     * Manipula o evento de perda de foco do campo Data de Coleta.
-     * Restaura o placeholder de formatação caso não haja preenchimento.
-     *
-     * @param evt Evento de foco.
-     */
-    private void txtDataAquisicaoFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtDataAquisicaoFocusLost
-        if (txtDataAquisicao.getText().isEmpty()) {
-            txtDataAquisicao.setForeground(new java.awt.Color(106, 78, 28));
-            txtDataAquisicao.setText("Ex.: 10/02/2026");
-        }
-    }//GEN-LAST:event_txtDataAquisicaoFocusLost
-
-    /**
      * Executa a rotina de validação e salvamento de uma nova semente.
      * <p>
      * O método extrai os textos dos campos, verifica se não são placeholders vazios, e
@@ -655,6 +630,32 @@ public class NovaPlanta extends javax.swing.JDialog {
     private void lblFotoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblFotoMouseClicked
         getFoto();   
     }//GEN-LAST:event_lblFotoMouseClicked
+
+    /**
+     * Manipula o evento de perda de foco do campo Data de Coleta.
+     * Restaura o placeholder de formatação caso não haja preenchimento.
+     *
+     * @param evt Evento de foco.
+     */
+    private void txtDataAquisicaoFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtDataAquisicaoFocusLost
+        if (txtDataAquisicao.getText().isEmpty()) {
+            txtDataAquisicao.setForeground(new java.awt.Color(106, 78, 28));
+            txtDataAquisicao.setText("Ex.: 10/02/2026");
+        }
+    }//GEN-LAST:event_txtDataAquisicaoFocusLost
+
+    /**
+     * Manipula o evento de ganho de foco do campo Data de Coleta.
+     * Remove o placeholder de formatação de data ("Ex.: 10/02/2026").
+     *
+     * @param evt Evento de foco.
+     */
+    private void txtDataAquisicaoFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtDataAquisicaoFocusGained
+        if (txtDataAquisicao.getText().equals("Ex.: 10/02/2026")) {
+            txtDataAquisicao.setText("");
+            txtDataAquisicao.setForeground(new java.awt.Color(212, 175, 55));
+        }
+    }//GEN-LAST:event_txtDataAquisicaoFocusGained
 
     
     /**
