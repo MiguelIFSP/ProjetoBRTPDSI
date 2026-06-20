@@ -103,7 +103,7 @@ A funcionalidade de alteração de senha permite que o usuário redefina seu ace
 
 A página inicial constitui a interface principal do sistema, sendo o ponto de partida central para a navegação em todos os módulos disponíveis. 
 
-![Tela Inicial Principal](Prints%20Orquidário/TelaInicial1.png)
+![Tela Inicial Principal](Prints%20Orquidário/PaginaInicial1.png)
 
 ### Cenários de Interação
 No centro da tela, sob o título "Controle de Sementes e Clientes", o sistema agora apresenta **quatro** grandes botões quadrados compostos por ícones ilustrativos dourados e textos indicativos. O usuário deve interagir com eles da seguinte forma:
@@ -117,31 +117,55 @@ No centro da tela, sob o título "Controle de Sementes e Clientes", o sistema ag
 
 ## 3. Tela de Sementes
 
-Esta área é dedicada exclusivamente ao controle de estoque e arquivamento dos lotes de sementes armazenados no orquidário. A interface disponibiliza um menu de navegação no topo, um campo de busca para localização rápida, uma tabela centralizada que lista os registros e botões de controle no rodapé.
+Esta área é dedicada exclusivamente ao controle de estoque e arquivamento dos lotes de sementes armazenados no orquidário. A interface disponibiliza um menu de navegação no topo, um campo de busca para localização rápida, uma tabela centralizada que lista os registros cadastrados e botões de controle e ação posicionados estrategicamente no rodapé.
+
+![Tela de Controle de Sementes Inicial](Prints%20Orquidário/TelaSementes1.png)
 
 ### Cenários de Interação
 
-#### 1. Navegação e Filtragem de Dados
-* **Menu Superior:** Permite o direcionamento imediato para os módulos de "Usuarios", "Cruzamentos" ou retornar para a "Pagina Inicial" por meio de cliques nos botões do canto superior direito.
-* **Listagem Central:** Exibe as informações das sementes guardadas. O operador pode digitar termos específicos no campo "Pesquise por nome ou espécie" para reduzir os resultados da tabela em tempo real.
+#### Cenário 1: Navegação e Filtragem de Dados
+* **Menu Superior:** Permite o direcionamento imediato para os módulos de "Usuarios", "Plantas", "Cruzamentos", "Clientes" ou o retorno para a "Pagina Inicial" por meio de cliques nos botões do canto superior direito.
+* **Listagem Central:** Exibe as informações detalhadas das sementes guardadas. O operador pode digitar termos específicos no campo **"Pesquise por nome ou espécie"** para reduzir os resultados e filtrar os dados exibidos na tabela em tempo real.
 
-#### 2. Inclusão de Nova Semente
-* **Abertura do Formulário:** O processo se inicia ao clicar no botão amarelo **"Nova Semente"** localizado na parte inferior da tela.
-* **Inserção de Imagem:** Na janela que se abre, há um quadro com a instrução *"Clique no campo acima para adicionar ou alterar a foto"*. Ao clicar nesta área com o botão esquerdo, o sistema abrirá o explorador de arquivos do computador. Navegue até a pasta correta, escolha a foto da semente (ou do lote) e clique em "Abrir". A imagem será carregada e exibida na parte superior do formulário.
-* **Preenchimento do Registro:** O usuário deve inserir as informações textuais nos campos correspondentes: **Nome**, **Espécie**, **Quantidade**, **Data de Coleta** e **Origem**. No item **"Viabilidade"**, deve-se acionar o menu de seleção (dropdown) para definir o status do lote entre *Alta*, *Média* ou *Baixa*.
-* **Conclusão do Cadastro:** Após preencher os campos e conferir a imagem, clica-se no botão **"Salvar"**. O sistema confirmará o sucesso da operação exibindo o pop-up: **"Semente cadastrada com sucesso no estoque!"**. Basta clicar em "OK" para fechar a janela e atualizar a listagem principal.
+#### Cenário 2: Inclusão de Nova Semente (Fluxo Perfeito)
+* **Abertura do Formulário:** O processo se inicia ao clicar no botão amarelo **"Nova Semente"** localizado na parte inferior da tela. O sistema abrirá uma janela modal centralizada.
 
-#### 3. Desistência e Descarte de Dados
-* **Ação:** Se o operador decidir interromper o preenchimento e clicar no botão **"Cancelar"** antes de salvar o registro.
-* **Segurança:** O sistema interceptará a ação gerando um alerta na tela: **"Deseja realmente cancelar o cadastro? Obs.: Os dados inseridos nesta tela serão perdidos!"**.
-    * Selecionar **"Sim"** fecha o formulário e descarta a imagem e os textos digitados.
-    * Selecionar **"Não"** ou **"Cancelar"** fecha o aviso e mantém a janela de cadastro aberta para continuação do trabalho.
+![Formulário de Nova Semente Vazio](Prints%20Orquidário/TelaSementes2.png)
 
-#### 4. Alteração de Registro (Edição)
-* **Marcação:** Para modificar um lote existente, localiza-se a semente na tabela e marca-se o quadrinho de seleção (checkbox) situado na coluna **"Selecionar"** à esquerda. 
-* **Modificação:** Com a linha destacada em azul, clica-se no botão **"Editar"** no rodapé da página. O formulário abrirá carregando a foto atual e o histórico da semente, permitindo a substituição da imagem ou a correção de qualquer dado em texto.
+* **Inserção de Imagem:** Na janela aberta, há um quadro com a instrução *"Clique no campo acima para adicionar ou alterar a foto"*. Ao clicar com o botão esquerdo sobre esta área, o sistema abre a janela de upload do explorador de arquivos local do computador. O usuário deve navegar até o diretório correspondente, selecionar a foto do lote de sementes e clicar em **"Abrir"**.
 
----
+![Explorador de Arquivos para Upload de Imagem](Prints%20Orquidário/TelaSementes4.png)
+
+* **Preenchimento do Registro:** A imagem selecionada será carregada na parte superior do formulário. Em seguida, o usuário preenche os campos textuais obrigatórios: **Nome**, **Espécie**, **Quantidade**, **Data de Coleta** (no formato DD/MM/AAAA) e **Origem**. 
+
+![Formulário de Nova Semente Preenchido](Prints%20Orquidário/TelaSementes5.png)
+
+* **Definição de Viabilidade:** No item **"Viabilidade"**, deve-se acionar o menu de seleção suspenso (*dropdown*) para classificar o status biológico do lote entre as opções disponíveis: **Alta**, **Média** ou **Baixa**.
+
+![Seleção de Menu Suspenso de Viabilidade](Prints%20Orquidário/TelaSementes5,5.jpg)
+
+* **Conclusão do Cadastro:** Após validar todas as informações inseridas, clica-se no botão amarelo **"Salvar"**. O sistema processa o armazenamento e exibe uma caixa de mensagem de sucesso: **"Semente cadastrada com sucesso no estoque!"**. O operador deve clicar em **"OK"** para encerrar a janela modal e retornar à listagem principal atualizada.
+
+#### Cenário 3: Validação de Dados e Tratamento de Erros
+* **Campos Obrigatórios Vazios:** Caso o operador clique no botão **"Salvar"** sem preencher todas as informações requeridas ou sem carregar a foto do lote, o sistema impede o envio e exibe um pop-up com ícone de alerta vermelho informando: **"Por favor, preencha todos os dados corretamente."**. O usuário deve clicar em **"OK"** e completar os campos pendentes.
+
+![Alerta de Campos Obrigatórios Incompletos](Prints%20Orquidário/TelaSementes8.png)
+
+* **Formato de Data Inválido:** Se o campo **"Data de Coleta"** for preenchido fora do padrão cronológico aceito pelo sistema, o mecanismo de validação interceptará o salvamento exibindo o alerta: **"Data inválida! Use o formato DD/MM/AAAA"**. A modal permanece aberta para que a correção seja efetuada.
+
+![Alerta de Data de Coleta Inválida](Prints%20Orquidário/TelaSementes9.png)
+
+#### Cenário 4: Desistência e Descarte de Dados (Cancelamento)
+* **Ação de Interrupção:** Se o operador decidir interromper o preenchimento ou edição e clicar no botão cinza **"Cancelar"** antes de concluir o salvamento do lote.
+* **Trava de Segurança:** Para evitar a perda acidental de dados digitados, o sistema exibe uma caixa de diálogo de confirmação com a mensagem: **"Deseja realmente cancelar o cadastro? Obs.: Os dados inseridos nesta tela serão perdidos!"**.
+    * Selecionar **"Sim"** fecha a janela modal definitivamente e descarta todas as alterações, imagens e textos inseridos.
+    * Selecionar **"Não"**, **"Cancelar"** ou clicar no botão fechar **'X'** superior oculta o aviso e mantém o formulário de cadastro intacto para a continuidade do trabalho.
+
+![Janela de Confirmação de Cancelamento](Prints%20Orquidário/TelaSementes7.png)
+
+#### Cenário 5: Alteração de Registro (Edição)
+* **Seleção do Item:** Para modificar os dados de um lote existente no estoque, o usuário deve localizar a semente correspondente na tabela central e marcar a caixa de seleção (*checkbox*) localizada na coluna **"Selecionar"** na extremidade esquerda da linha.
+* **Modificação:** Com o registro selecionado e destacado em azul, clica-se no botão cinza **"Editar"** no rodapé da página. O formulário modal será exibido trazendo a foto atual e todo o histórico da semente carregado em seus respectivos campos. O usuário poderá alterar a imagem clicando sobre ela ou corrigir as informações textuais antes de salvar a nova versão.
 
 ## 4. Tela de Plantas
 
@@ -173,23 +197,68 @@ Esta interface concentra o banco de dados e o gerenciamento das plantas do orqui
 
 ## 5. Tela de Controle de Cruzamentos
 
-Este módulo destina-se ao registro minucioso das hibridizações realizadas no orquidário. A tela principal exibe uma tabela detalhada com as colunas: **Selecionar, Código, Matriz, Doadora, Obs. Matriz, Obs. Doadora** e **Data de Cadastro**.
+Este módulo destina-se ao registro minucioso das hibridizações realizadas no orquidário. É importante destacar uma regra de negócio fundamental do sistema: **só é possível realizar o registro de um novo cruzamento se houver, no mínimo, 1 (uma) planta cadastrada previamente no estoque**.
+
+A tela principal exibe uma tabela de controle contendo as colunas: **Selecionar, Código, Matriz, Doadora, Obs. Matriz, Obs. Doadora** e **Data de Cadastro**, além dos botões de comando situados no rodapé.
+
+![Tela de Controle de Cruzamentos Inicial](Prints%20Orquidário/TelaCruzamento1.png)
 
 ### Cenários de Interação
 
 #### Cenário 1: Cadastro de Novo Cruzamento
-* **Ação de Abertura:** O usuário posiciona o cursor e clica com o botão esquerdo no botão amarelo **"Novo Cruzamento"**, localizado na parte inferior da tela.
-* **Seleção das Plantas:** A janela "Novo Cruzamento" será exibida, dividida em duas seções idênticas para a escolha das matrizes. O usuário deve clicar no menu suspenso **"Nome"** de cada lado para escolher as plantas envolvidas. 
-* **Preenchimento Automático e Observações:** Ao selecionar as plantas (ex: "Planta 1" e "Planta 2"), o sistema preenche automaticamente os campos **Espécie** (ex: *Plantus unos* e *Plantos segundhus*) e a **Viabilidade** (ex: *Alta*). O usuário deve então clicar dentro da grande caixa de **"Observação"** de cada planta para inserir dados de cultivo, como "Roxa, necessita regar diariamente" ou "Manter em um ambiente frio".
-* **Salvamento:** O usuário clica no botão amarelo **"Salvar"**.
-* **Confirmação:** Uma janela com um ícone azul de informação surgirá no centro da tela com a mensagem **"Cruzamento registrado!"**. O usuário deve clicar no botão **"OK"** para finalizar o processo e retornar à tabela principal.
+* **Ação de Abertura:** Clique com o botão esquerdo no botão amarelo **"Novo Cruzamento"**, localizado na parte inferior da tela. Uma janela modal sobreposta será aberta com os campos de entrada limpos.
 
-#### Cenário 2: Exclusão de Cruzamento
-* **Ação de Seleção:** Na tela principal de Controle de Cruzamentos, o usuário localiza o cruzamento que deseja remover e clica na caixa de marcação da coluna **"Selecionar"** (a linha ficará destacada em azul).
-* **Comando de Exclusão:** Com o item selecionado, o usuário clica no botão cinza **"Excluir"** na parte inferior da tela.
-* **Confirmação de Segurança:** O sistema interceptará a ação abrindo uma janela de confirmação com a pergunta: **"Deseja realmente cancelar e excluir este cruzamento?"**.
-    * O clique em **"Sim"** apagará o registro permanentemente do banco de dados.
-    * O clique em **"Não"** ou **"Cancelar"** abortará a operação, mantendo o registro intacto.
+![Formulário de Novo Cruzamento Vazio](Prints%20Orquidário/TelaCruzamento2.png)
+
+* **Seleção de Plantas e Preenchimento Automático:** A interface é dividida em duas seções idênticas para a definição da planta **Matriz** e da planta **Doadora**. Ao clicar no menu suspenso **"Nome"** e selecionar uma orquídea, **o sistema puxa e preenche automaticamente a sua respectiva Espécie e Viabilidade**, consultando o banco de dados em tempo real.
+
+![Seleção de Plantas e Carregamento Automático](Prints%20Orquidário/TelaCruzamento3.png)
+
+* **Datas e Observações:** O operador preenche as datas de acompanhamento e utiliza as caixas de **"Observação"** de cada planta para registrar particularidades do cultivo (ex: *"Roxa, necessita regar diariamente"* ou *"Manter em ambiente frio"*).
+* **Salvamento:** Com os dados definidos, clique no botão amarelo **"Salvar"**. O sistema validará as informações e emitirá o pop-up de confirmação: **"Cruzamento registrado!"**.
+
+![Cruzamento Registrado com Sucesso](Prints%20Orquidário/TelaCruzamento4.png)
+
+* **Finalização:** Clique em **"OK"** na mensagem de sucesso. A janela modal será fechada e a tabela principal recarregará imediatamente, exibindo o novo cruzamento na lista.
+
+![Novo Cruzamento Listado na Tabela](Prints%20Orquidário/TelaCruzamento5.png)
+
+#### Cenário 2: Abandono e Cancelamento do Cadastro
+* **Ação de Cancelamento:** Se durante a criação de um cruzamento o operador decidir desistir do processo, basta clicar no botão cinza **"Cancelar"**.
+* **Trava de Segurança:** Um alerta de confirmação surgirá no centro da interface: **"Deseja realmente cancelar o cadastro? Obs.: Os dados inseridos nesta tela serão perdidos!"**.
+  * Clicar em **"Sim"** descarta as informações preenchidas e fecha a modal.
+  * Clicar em **"Não"**, **"Cancelar"** ou no **'X'** oculta o aviso e mantém o formulário aberto para a continuação da digitação.
+
+![Confirmação de Cancelamento de Cadastro](Prints%20Orquidário/TelaCruzamento7.png)
+
+#### Cenário 3: Edição de Cruzamento Existente
+* **Tentativa sem Seleção Prévia:** Caso o usuário clique no botão cinza **"Editar"** sem ter assinalado nenhum item na tabela, o sistema impedirá a ação e exibirá a advertência: **"Selecione um cruzamento na caixa para editar."**. Pressione "OK" para fechar.
+
+![Aviso - Editar sem Selecionar Item](Prints%20Orquidário/TelaCruzamento9.png)
+
+* **Edição Concluída:** Marque a *checkbox* da linha correspondente ao cruzamento que deseja alterar e clique em **"Editar"**. O formulário reabrirá carregando as observações e datas atuais. Faça as modificações e acione **"Salvar"**, disparando a notificação: **"Edição do cruzamento salva com sucesso!"**.
+
+![Sucesso na Edição do Registro](Prints%20Orquidário/TelaCruzamento8.png)
+
+* **Cancelamento da Edição:** Se o usuário abrir a tela de edição de um registro e clicar em **"Cancelar"**, a mesma trava de segurança será acionada: **"Deseja realmente cancelar o cadastro? Obs.: Os dados inseridos nesta tela serão perdidos!"**. Optar por "Sim" ignora as edições em andamento e devolve o usuário à tabela principal.
+
+![Confirmação de Cancelamento de Edição](Prints%20Orquidário/TelaCruzamento6.png)
+
+#### Cenário 4: Exclusão de Cruzamento
+* **Tentativa de Exclusão sem Seleção:** Acionar o botão cinza **"Excluir"** com a tabela inteiramente desmarcada gerará o alerta impeditivo: **"Selecione pelo menos um cruzamento na caixa para excluir."**. Dê "OK" para fechar.
+
+![Aviso - Excluir sem Selecionar Item](Prints%20Orquidário/TelaCruzamento10.png)
+
+* **Comando de Exclusão:** Marque a caixa de seleção da linha que deverá ser removida e clique em **"Excluir"**. 
+* **Confirmação de Segurança:** O sistema exigirá a validação da transação através da pergunta: **"Deseja realmente cancelar e excluir este cruzamento?"**.
+  * Escolher **"Não"** ou fechar no **'X'** aborta a ordem e mantém o registro intacto no banco.
+  * Confirmar clicando em **"Sim"** prossegue com a deleção.
+
+![Pop-up de Confirmação de Exclusão](Prints%20Orquidário/TelaCruzamento11.png)
+
+* **Confirmação de Êxito:** Imediatamente após o "Sim", o sistema exibirá a notificação final confirmando a exclusão definitiva do cruzamento.
+
+![Cruzamento Excluído com Sucesso](Prints%20Orquidário/TelaCruzamento12.png)
 
 ---
 
@@ -203,24 +272,35 @@ Esta interface é responsável por listar todos os clientes cadastrados no siste
 
 #### Cenário 1: Cadastro de Novo Cliente
 * **Abertura do Formulário:** Para adicionar um cliente ao sistema, posicione o cursor e clique com o botão esquerdo no botão amarelo **"Novo Cliente"**, localizado na parte inferior da tela. Um pop-up será aberto para o registro das informações.
+
 ![Formulário de Novo Cliente Vazio](Prints%20Orquidário/TelaGestaoClientes2.png)
+
 * **Preenchimento de Dados:** O usuário deve clicar nas caixas de texto e preencher as informações solicitadas. 
 * **Validação Obrigatória:** Os campos **Nome** e **CPF** são estritamente obrigatórios e devem ser preenchidos para que o sistema permita o prosseguimento.
+
 ![Formulário de Novo Cliente Preenchido](Prints%20Orquidário/TelaGestaoClientes3.png)
+
 * **Finalização:** Após o preenchimento, o usuário deve selecionar o botão amarelo **"Salvar"**. O sistema validará a ação e exibirá uma mensagem de confirmação: **"Cliente cadastrado com sucesso no sistema!"**. Ao clicar em "OK", o usuário retorna à tela inicial, onde o cliente recém-criado já constará na tabela.
+
 ![Mensagem de Sucesso](Prints%20Orquidário/TelaGestaoClientes4.png)
 ![Cliente Adicionado na Lista](Prints%20Orquidário/TelaGestaoClientes5.png)
 
 #### Cenário 2: Erro ao Não Preencher Campos Obrigatórios
 * **Ação:** Caso o usuário deixe de preencher os campos obrigatórios (Nome e CPF) e tente clicar no botão **"Salvar"**.
 * **Resultado:** O sistema interceptará a ação e subirá um pop-up de erro com a mensagem: **"Por favor, preencha os campos obrigatórios (Nome e CPF) com dados reais."**. Não será possível realizar o cadastro até que a pendência seja resolvida. O usuário deve clicar em "OK" para fechar o aviso e completar os dados.
+
 ![Erro - Campos Obrigatórios Vazios](Prints%20Orquidário/TelaGestaoClientes7.png)
+
+* Caso o nível de acesso não seja informado o sistema subirá um pop-up de erro com a mensagem: "Por favor, selecione o nível de acesso". O usuário deve clicar em "OK" para fechar o aviso e selecionar o nível de acesso para que possa realizar o cadastro.
+
+![Erro - Campo de nivel de acesso vazio](Prints%20Orquidário/TelaGestaoClientes15.png)
 
 #### Cenário 3: Cancelamento e Descarte de Dados
 * **Ação:** Caso o usuário decida abortar o processo de cadastro de um cliente, ele deve clicar no botão cinza **"Cancelar"** no rodapé do formulário.
 * **Segurança:** Para evitar a perda acidental de dados, o sistema exibirá um pop-up de confirmação alertando: **"Deseja realmente cancelar o cadastro? Obs.: Os dados inseridos nesta tela serão perdidos!"**.
     * Ao clicar em **"Sim"**, o formulário é fechado e todas as informações digitadas são apagadas.
     * Ao clicar em **"Não"**, **"Cancelar"** ou no **'X'** da janela, o aviso se fecha e o usuário retorna exatamente de onde parou no formulário.
+
 ![Confirmação de Cancelamento](Prints%20Orquidário/TelaGestaoClientes6.png)
 
 #### Cenário 4: Edição de Registro Existente
@@ -237,7 +317,6 @@ Esta interface é responsável por listar todos os clientes cadastrados no siste
 * **Seleção vazia:** Clicando no botão **'Editar'** sem selecionar um cliente resultará em um pop up informando ao usuário para selecionar o cliente desejado antes de tentar editar.
 
 ![Editar sem Selecionar Cliente](Prints%20Orquidário/TelaGestaoClientes14.png)
-
 
 #### Cenário 5: Exclusão de Registro
 * **Ação de Seleção:** Marque a caixa de seleção ao lado do cliente que deseja remover do banco de dados.
