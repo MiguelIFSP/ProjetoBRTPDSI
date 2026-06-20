@@ -88,7 +88,7 @@ public class AlterarSenhaController {
                 JOptionPane.showMessageDialog(parentComponent,
                     "Não foi encontrado um usuário com esse e-mail no sistema!\n"
                     + "\nPor favor, corrija o e-mail inserido na tela de Login e\n"
-                    + "caso o erro perista entre em contato com um usuário\n"
+                    + "caso o erro persista entre em contato com um usuário\n"
                     + "Administrador do Sistema!");
                 retorno = false;
                 
