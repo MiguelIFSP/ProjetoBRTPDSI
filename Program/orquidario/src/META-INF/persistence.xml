@@ -12,10 +12,10 @@
         <properties>
             <property name="javax.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
             
-            <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/orquidario_db?useTimezone=true&amp;serverTimezone=UTC"/>
+            <property name="javax.persistence.jdbc.url" value="jdbc:mysql://localhost:3306/orquidario?createDatabaseIfNotExist=true"/>
             
             <property name="javax.persistence.jdbc.user" value="root"/>
-            <property name="javax.persistence.jdbc.password" value=""/>
+            <property name="javax.persistence.jdbc.password" value="B7:\Ca_£5OM53g[a"/>
 
             <property name="hibernate.dialect" value="org.hibernate.dialect.MySQL8Dialect"/>
             

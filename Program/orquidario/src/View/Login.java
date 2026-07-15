@@ -80,6 +80,9 @@ public class Login extends javax.swing.JFrame {
         initComponents();
         setLocationRelativeTo(null);
         aplicarFonteCustomizada();
+        
+        LoginController controller = new LoginController();
+        controller.verificarECriarAdminPadrao();
     }
 
     /**

@@ -128,4 +128,33 @@ public class LoginController {
             throw new RuntimeException("Erro ao gerar criptografia da senha pelo BCrypt.", ex);
         }
     }
+    
+    /**
+     * Verifica se o banco de dados está vazio (primeiro acesso do sistema).
+     * Se estiver, cria automaticamente um usuário Administrador padrão.
+     */
+    public void verificarECriarAdminPadrao() {
+        try {
+            // Busca todos os usuários no banco
+            List<Usuario> usuarios = dao.listarTodos();
+            
+            // Se a lista estiver vazia, significa que é a primeira vez que o sistema abre
+            if (usuarios.isEmpty()) {
+                
+                // Usamos o seu próprio método de cadastro para garantir que a senha seja encriptada!
+                // ATENÇÃO: Verifique se o seu Enum se chama NivelAcesso.ADMINISTRADOR mesmo.
+                cadastrarUsuario(
+                        "Administrador do Sistema", 
+                        "admin",                   // Login simples para o primeiro acesso
+                        "admin123",                // Senha provisória
+                        model.NivelAcesso.ADMINISTRADOR, 
+                        "00000000000"              // Um CPF genérico apenas para preencher o requisito unique
+                );
+                
+                System.out.println("Primeiro acesso detectado: Usuário 'admin' criado com sucesso.");
+            }
+        } catch (Exception e) {
+            System.err.println("Erro ao tentar verificar ou criar o usuário padrão: " + e.getMessage());
+        }
+    }
 }
