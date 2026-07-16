@@ -42,7 +42,7 @@ public class Clientes extends javax.swing.JFrame {
         try {
             // 1. Aponta para o caminho onde a fonte está no seu projeto
             // O caminho deve começar com "/" seguido da estrutura de pacotes
-            InputStream playFair = getClass().getResourceAsStream("/fonts/PlayFairDisplay-VariableFont_wght.ttf");
+            InputStream playFair = getClass().getResourceAsStream("/fonts/PlayfairDisplay-VariableFont_wght.ttf");
             InputStream montSerrat = getClass().getResourceAsStream("/fonts/Montserrat-VariableFont_wght.ttf");
             
             // 2. Cria a fonte a partir do arquivo

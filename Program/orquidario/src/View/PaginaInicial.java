@@ -34,7 +34,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         try {
             // 1. Aponta para o caminho onde a fonte está no seu projeto
             // O caminho deve começar com "/" seguido da estrutura de pacotes
-            InputStream playFair = getClass().getResourceAsStream("/fonts/PlayFairDisplay-VariableFont_wght.ttf");
+            InputStream playFair = getClass().getResourceAsStream("/fonts/PlayfairDisplay-VariableFont_wght.ttf");
             InputStream montSerrat = getClass().getResourceAsStream("/fonts/Montserrat-VariableFont_wght.ttf");
             
             // 2. Cria a fonte a partir do arquivo
@@ -444,7 +444,8 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnUsuarios.add(lblSubtituloBtnUsuarios, gridBagConstraints);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
         gridBagConstraints.insets = new java.awt.Insets(20, 10, 20, 10);
         pnlBotoesTelas.add(pnlBtnUsuarios, gridBagConstraints);
 
@@ -480,7 +481,8 @@ public class PaginaInicial extends javax.swing.JFrame {
         pnlBtnRelatorios.add(lblSubtituloBtnRelatorios, gridBagConstraints);
 
         gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 1;
         gridBagConstraints.insets = new java.awt.Insets(20, 10, 20, 20);
         pnlBotoesTelas.add(pnlBtnRelatorios, gridBagConstraints);
 
@@ -648,7 +650,8 @@ public class PaginaInicial extends javax.swing.JFrame {
 
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, 
-                "Não foi possível abrir o programa de e-mail padrão. \nErro: " + e.getMessage());
+                "Não foi possível abrir o programa de e-mail padrão."
+                + "\nEmail para contato: novasoft.contato@gmail.com" + e.getMessage());
         }
     }//GEN-LAST:event_lblCreditosDesenvolvimentoMouseClicked
 
