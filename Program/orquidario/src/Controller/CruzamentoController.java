@@ -1,6 +1,7 @@
 package Controller;
 
 import dao.GenericDAO;
+import java.time.LocalDate;
 import model.Cruzamento;
 import java.util.List;
 
@@ -132,12 +133,25 @@ public class CruzamentoController {
      * @throws Exception Se o cruzamento não for encontrado no banco ou se houver falha na atualização.
      */
     public void atualizarCruzamento(Integer id, String p1Nome, String p1Esp, String p1Viab, String p1Obs,
-                                    String p2Nome, String p2Esp, String p2Viab, String p2Obs) throws Exception {
+                                    String p2Nome, String p2Esp, String p2Viab, String p2Obs,
+                                    String strDataCruzamento, String strDataEnvio, String strDataRecebimento) throws Exception {
         Cruzamento c = dao.buscarPorId(id);
         if (c == null) throw new Exception("Cruzamento não encontrado.");
 
+        // Conversão de String para LocalDate
+        java.time.format.DateTimeFormatter fmt = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        java.time.LocalDate dataCruzamento = java.time.LocalDate.parse(strDataCruzamento, fmt);
+        java.time.LocalDate dataEnvio = java.time.LocalDate.parse(strDataEnvio, fmt);
+
+        // A data de recebimento é opcional, então só convertemos se o usuário digitou algo completo
+        java.time.LocalDate dataRecebimento = null;
+        if (strDataRecebimento != null && strDataRecebimento.trim().length() == 10) {
+            dataRecebimento = java.time.LocalDate.parse(strDataRecebimento, fmt);
+        }
+        
         c.setPlanta1Nome(p1Nome); c.setPlanta1Especie(p1Esp); c.setPlanta1Viabilidade(p1Viab); c.setPlanta1Observacao(p1Obs);
         c.setPlanta2Nome(p2Nome); c.setPlanta2Especie(p2Esp); c.setPlanta2Viabilidade(p2Viab); c.setPlanta2Observacao(p2Obs);
+        c.setDataCruzamento(dataCruzamento); c.setDataEnvioLaboratorio(dataEnvio); c.setDataRecebimentoLaboratorio(dataRecebimento);
         dao.atualizar(c);
     }
 

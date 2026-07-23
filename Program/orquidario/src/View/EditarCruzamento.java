@@ -8,6 +8,7 @@ import java.awt.Font;
 import java.awt.Image;
 import java.io.File;
 import java.io.InputStream;
+import java.time.format.DateTimeFormatter;
 import javax.swing.ImageIcon;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -191,6 +192,40 @@ public class EditarCruzamento extends javax.swing.JDialog {
             cmbPlanta2.setSelectedItem(cruzamento.getPlanta2Nome());
 
             // Preenche o resto
+            if (cruzamento.getDataCruzamento()!= null) {
+                // Criando o formatador com a mesma máscara do seu JFormattedTextField
+                DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+                // Transformando a data do banco em uma String formatada
+                String dataFormatada = cruzamento.getDataCruzamento().format(formatador);
+
+                // Injetando a String perfeitamente formatada no campo da tela
+                txtDataCruzamento1.setText(dataFormatada);
+            }
+            
+            if (cruzamento.getDataEnvioLaboratorio()!= null) {
+                // Criando o formatador com a mesma máscara do seu JFormattedTextField
+                DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+                // Transformando a data do banco em uma String formatada
+                String dataFormatada = cruzamento.getDataEnvioLaboratorio().format(formatador);
+
+                // Injetando a String perfeitamente formatada no campo da tela
+                txtDataEnvio1.setText(dataFormatada);
+            }
+            
+            if (cruzamento.getDataRecebimentoLaboratorio()!= null) {
+                // Criando o formatador com a mesma máscara do seu JFormattedTextField
+                DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+                // Transformando a data do banco em uma String formatada
+                String dataFormatada = cruzamento.getDataRecebimentoLaboratorio().format(formatador);
+
+                // Injetando a String perfeitamente formatada no campo da tela
+                txtDataRecebimento1.setText(dataFormatada);
+            }
+
+                    
             txtEspecie1.setText(cruzamento.getPlanta1Especie());
             txtViabilidade1.setText(cruzamento.getPlanta1Viabilidade());
             txtAreaObservacao1.setText(cruzamento.getPlanta1Observacao());
@@ -699,9 +734,15 @@ public class EditarCruzamento extends javax.swing.JDialog {
         String v2 = txtViabilidade2.getText();
         String o2 = txtAreaObservacao2.getText();
 
+        // Coleta as novas datas
+        String dtCruzamento = txtDataCruzamento1.getText();
+        String dtEnvio = txtDataEnvio1.getText();
+        String dtRecebimento = txtDataRecebimento1.getText();
+
+            
         // Manda pro Controller (Note que NÃO TEM mais o Local aqui)
         Controller.CruzamentoController controller = new Controller.CruzamentoController();
-        controller.atualizarCruzamento(idEdicao, n1, e1, v1, o1, n2, e2, v2, o2);
+        controller.atualizarCruzamento(idEdicao, n1, e1, v1, o1, n2, e2, v2, o2, dtCruzamento, dtEnvio, dtRecebimento);
 
         JOptionPane.showMessageDialog(this, "Edição do cruzamento salva com sucesso!");
         this.dispose();

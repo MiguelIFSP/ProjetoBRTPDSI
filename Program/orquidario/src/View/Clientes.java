@@ -103,7 +103,8 @@ public class Clientes extends javax.swing.JFrame {
                     false,                  // Coluna 0: Checkbox
                     u.getNome(),            // Coluna 1: Nome
                     u.getEmail(),           // Coluna 2: Email/Login
-                    u.getCpf()              // Coluna 4: CPF
+                    u.getCpf(),             // Coluna 4: CPF
+                    u.getEndereco()         // Coluna 5: Endereço
                 });
             }
         } catch (Exception e) {
@@ -454,20 +455,20 @@ public class Clientes extends javax.swing.JFrame {
         tblClientes.setForeground(new java.awt.Color(212, 175, 55));
         tblClientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
             },
             new String [] {
-                "Selecionar", "Nome", "Email", "CPF"
+                "Selecionar", "Nome", "Email", "CPF", "Endereço"
             }
         ) {
             Class[] types = new Class [] {
-                java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
+                java.lang.Boolean.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class
             };
             boolean[] canEdit = new boolean [] {
-                true, false, false, false
+                true, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
